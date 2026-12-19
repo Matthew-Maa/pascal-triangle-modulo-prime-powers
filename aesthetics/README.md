@@ -1,13 +1,33 @@
-# Mathematical beauty: a small experiment
+# Which Pascal's triangle picture looks best? A questionnaire
 
-Can a simple number computed from a picture predict which picture someone finds more beautiful? I tried this with eight pictures of Pascal's triangle.
+Eight pictures of Pascal's triangle modulo m were shown to respondents under blind labels, in a shuffled order. 31 answers were collected in December 2026; the rules fixed in advance removed 7, leaving 24 valid rankings. This folder has the de-identified data, the charts and a 5-page Chinese report (`aesthetics.pdf`).
 
-The pictures are complete blocks: m = 2, 4, 8, 16, 32 with N = 256 for base 2, and m = 3, 9, 27 with N = 243 for base 3. Their dimension and their ink density are known exactly. In the questionnaire the pictures had blind labels and a shuffled order, and the rules were written down before any data came in.
+## The pictures
 
-One person ranked the eight pictures four times. The ranking was very stable: Spearman ρ = 0.81, 0.90, 0.95 between rounds. Three structural indicators did not predict it (ρ = −0.14, −0.12). A prediction made from the average of the first two rounds reached ρ = 0.976 against the third, but that is only remembering this person's taste, not understanding beauty. One multiscale indicator reached ρ = −0.905 and looked like a success. It was not: self-similarity holds at powers of the base, and using powers of 2 for every modulus gave the wrong sign. With the right ruler, ρ = +0.643, and I withdrew the claim.
+All are complete blocks, N = p^k: base 2 is m = 2, 4, 8, 16, 32 at N = 256; base 3 is m = 3, 9, 27 at N = 243. Their dimension and their ink density (the fraction of black cells) are known exactly (see `data/stimuli.csv`). The pair m = 8 and m = 9 has the same ink density (0.5245 against 0.5246) and different bases.
 
-The questionnaire got 18 answers. The rules fixed in advance removed 6, leaving n = 12. That is too few to test anything, so I only report descriptive numbers. The mean ranking puts m = 8 first, but the order changes when one exclusion rule is changed. For the ink-matched pair (base 2 against base 3), 9 of 12 chose base 2, with exact 95% interval [0.43, 0.95]; that is inconclusive. A two-class Plackett–Luce fit (ΔBIC = −29.8) hints that the average hides two opposite tastes: seven people prefer denser pictures, five prefer sparser ones. This is a guess for a second batch, not a result.
+## What was found (n = 24, exploratory)
 
-What I take from it: a picture at N = 256 is cut off in the middle of a period unless m divides N. An indicator that ignores this reads the cut as a property of the pattern. Other practical lessons: fix the rules first, prepare 1.5 times the sample size you need, show each person's line, include the ink-density-only baseline, and equalise ink before claiming structure.
+* **Mean rank** (1 = best): m = 8 is first (3.42), m = 4 and m = 9 tie at 3.96, then m = 32 (4.25), m = 16 (4.33), m = 2 (5.25), m = 27 (5.29), m = 3 last (5.54). Friedman chi-square = 16.50, p = 0.021; Kendall W = 0.098. Only one pairwise comparison survives Holm correction: m = 4 above m = 3.
+* **Ink density.** The five base-2 pictures go 5.25, 3.96, 3.42, 4.33, 4.25 with density: a U in rank. A quadratic fit has its vertex at 0.556, bootstrap 95% interval [0.377, 0.872]; the linear fit has R2 = 0.15 against 0.78 for the quadratic. Shape only — with 24 answers the vertex cannot be pinned down.
+* **Matched pair m = 8 vs m = 9.** 13 of 24 rank m = 8 first, 11 rank m = 9 first; exact 95% interval [0.328, 0.744]. Inconclusive.
+* **People disagree.** For each respondent, rho = Spearman(rank, density). Mean -0.08, SD 0.710, range -1.00 to 0.98. 10 respondents have rho <= -0.5 (prefer denser), 7 have rho >= 0.5 (prefer sparser), 7 are in between. D = 0.710 exceeds the pre-fixed threshold 0.43 for n = 24. In an exploratory two-class Plackett-Luce fit, delta BIC = -45.4 for two classes against one: 10 people with mean rho -0.76, 14 with mean rho +0.41. Two classes do not mean there are two kinds of people; this is a lead, not a result.
+* **The mean ranking represents nobody well.** A person's rho with the mean ranking has median 0.35 (IQR 0.09-0.59); 1 of 24 reaches 0.7, 6 of 24 are <= 0. Yet the mean ranking is repeatable: a random split into two halves gives median rho 0.60.
 
-The full report is in Chinese: `aesthetics.pdf` (5 pages). The LaTeX source and the figure are here too.
+Because 24 is below the planned 40, all tests are exploratory. The eight pictures differ in dimension only slightly (1.585 or 1.631), so these data cannot test the inverted-U story about dimension.
+
+## Files
+
+- `aesthetics.pdf` — the Chinese report (5 pages).
+- `analysis.py` — reads `data/stimuli.csv` and `data/responses.csv`, writes `data/figure_stats.csv`, `data/tests.json`, `data/batch_compare.csv` and the four charts in `figures/`.
+- `mixture.py` — the two-class fit, writes `data/mixture.json`.
+- `data/responses.csv` — all 31 answers, de-identified: id, batch, seconds, number ranked, kept, exclusion reason, ranks by m, rho, direction, free-text theme code. No IP addresses, no submission times, no verbatim free text.
+- `data/stimuli.csv`, `data/figure_stats.csv`, `data/tests.json`, `data/batch_compare.csv`, `data/mixture.json` — parameters and results.
+- `figures/` — `fig_mean_rank.png`, `fig_individual_rho.png`, `fig_rank_distribution.png`, `fig_batch.png`.
+
+Run from the repository root:
+
+    python aesthetics/analysis.py
+    python aesthetics/mixture.py
+
+The seeds are fixed, so the bootstrap intervals and permutation p-values reproduce. The raw workbook (which contains IP addresses and submission times) is not published; `responses.csv` is derived from it.

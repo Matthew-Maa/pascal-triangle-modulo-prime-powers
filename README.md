@@ -22,7 +22,11 @@ The map t ↦ Φ_q(t) is injective. For 1 ≤ s < t ≤ p its sharp Lipschitz co
 
 ## A question about the beauty of Pascal's triangle
 
-Does a simple number computed from a picture of Pascal's triangle predict which picture someone finds beautiful? I tried this with eight of these pictures, one person ranking them four times, and a small questionnaire. The rankings were stable (ρ = 0.81, 0.90, 0.95) but the structural indicators did not predict them. The one apparent success, ρ = −0.905, came from using a wrong sampling ruler and was withdrawn. The questionnaire left 12 valid answers, which is only enough to describe. Details and the report (in Chinese, 5 pages) are in `aesthetics/`.
+Which of these pictures do people find beautiful? In December 2026 I ran a small anonymous questionnaire with eight of them: m = 2, 4, 8, 16, 32 at N = 256 and m = 3, 9, 27 at N = 243, shown under blind labels in a shuffled order.
+
+31 answers came back. The rules were fixed in advance (incomplete, under 20 seconds, or a repeated IP), which left 24 valid ones. The mean ranking puts m = 8 first (3.42) and m = 3 last (5.54); Friedman chi-square = 16.5, p = 0.02, Kendall W = 0.10. The rankings disagree with one another: the SD of a person's rho between rank and ink density is 0.71; 10 of 24 prefer denser pictures, 7 prefer sparser, 7 are in between. For the ink-matched pair (m = 8 against m = 9), 13 of 24 chose m = 8, exact 95% interval [0.33, 0.74] — inconclusive. With 24 answers below the planned 40, everything is exploratory.
+
+The de-identified data, the charts, the two scripts that recompute every number, and the Chinese report (5 pages) are in `aesthetics/`.
 
 ## Files
 
@@ -30,7 +34,7 @@ Does a simple number computed from a picture of Pascal's triangle predict which 
 - `paper/zh/` — Chinese version (30 pages) and LaTeX source.
 - `code/` — Python checks: `kummer.py`, `counting.py`, `slices.py`, `shapes.py`, and `verify_all.py` to run them.
 - `figures/` — three pictures drawn by `code/shapes.py`.
-- `aesthetics/` — the beauty experiment: short English note and the 5-page Chinese report.
+- `aesthetics/` — the questionnaire: data, charts, scripts, and the 5-page Chinese report.
 - `timestamp/` — SHA-256 manifest and timestamps.
 
 ## Running the checks

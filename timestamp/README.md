@@ -1,11 +1,11 @@
 # Timestamps
 
-`MANIFEST.sha256` lists the SHA-256 of the 39 files in this repository outside this folder. Its own SHA-256 is `190c664cda15c6ffcdd271b574ea83a9426950e73487f3a2278693a9f436eddc`.
+`MANIFEST.sha256` lists the SHA-256 of the 50 files in this repository outside this folder. Its own SHA-256 is `897ca3ec258dbfbac5ca732b035b383f4b29e5cbbe0d41efe130a52a6299fe75`.
 
 Two independent timestamps were made for it on 19 December 2026:
 
-- OpenTimestamps: `MANIFEST.sha256.ots`, submitted to four public calendars at 16:49 (UTC+8). It is pending a Bitcoin block; after the block confirms, `ots upgrade` adds the block header.
-- DigiCert (RFC 3161): `MANIFEST.sha256.digicert.tsr`, 08:49:23 UTC. The request is `MANIFEST.sha256.tsq`.
+- OpenTimestamps: `MANIFEST.sha256.ots`, submitted to four public calendars at 18:44 (UTC+8). It is pending a Bitcoin block; after the block confirms, `ots upgrade` adds the block header.
+- DigiCert (RFC 3161): `MANIFEST.sha256.digicert.tsr`, 10:44:55 UTC. The request is `MANIFEST.sha256.tsq`.
 
 ## Verify
 
