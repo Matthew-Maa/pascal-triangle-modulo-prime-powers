@@ -4,7 +4,7 @@
 
 Two independent timestamps were made for it on 19 December 2026:
 
-- OpenTimestamps: `MANIFEST.sha256.ots`, submitted to four public calendars at 18:44 (UTC+8). It is pending a Bitcoin block; after the block confirms, `ots upgrade` adds the block header.
+- OpenTimestamps: `MANIFEST.sha256.ots`, submitted to four public calendars at 18:44 (UTC+8). The proof carries two Bitcoin block-header attestations for block **980788** (`ots upgrade` added them); two other calendars are still pending and do not affect verification.
 - DigiCert (RFC 3161): `MANIFEST.sha256.digicert.tsr`, 10:44:55 UTC. The request is `MANIFEST.sha256.tsq`.
 
 ## Verify
