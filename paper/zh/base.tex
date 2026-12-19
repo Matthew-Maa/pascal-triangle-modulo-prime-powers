@@ -1,0 +1,117 @@
+\section{从有限图形到周期族}\label{sec:shapes}
+
+记 $q=p^e$。对 $t>0$ 与整数 $N\ge1$，令
+\[
+ \Delta_t=\{(u,v)\in[0,\infty)^2:u+v\le t\},\qquad
+ F_M(N)=\{(a/N,b/N):(a,b)\in\Omega_M,\ a+b<N\}.
+\]
+严格截断计数的是第 $0$ 行到第 $N-1$ 行。为了模拟素数幂 $q$ 的一切可能尺度，令
+\begin{equation}\label{eq:Lambda}
+ D_q=\bigcup_{j\ge0}p^{-j}\Omega_q,\qquad
+ \Lambda_q=\overline{D_q}.
+\end{equation}
+在两条 $p$ 进制数字串末尾各添一个零不改变进位次数。因此这个并中的集合是嵌套的，只保留 $e$ 的倍数编号也给出同一个并。特别地，
+\begin{equation}\label{eq:inv}
+ p\Lambda_q=\Lambda_q.
+\end{equation}
+由缩放后的坐标轴点的稠密性，两条非负坐标轴都包含在 $\Lambda_q$ 中。该集合无界，但下面这些归一化截口是 $\Delta_1$ 的非空紧子集：
+\begin{equation}\label{eq:Phi}
+ \Phi_q(t)=t^{-1}(\Lambda_q\cap\Delta_t),\qquad \Phi_q(pt)=\Phi_q(t).
+\end{equation}
+我们可以用 $1\le t<p$ 或用模 $1$ 的 $\log_p t$ 表示相位。相位之间的距离为
+\[
+ \rho(t,s)=\min_{n\in\Z}|\log_p(t/s)-n|.
+\]
+对非空紧集 $B,C$，令 $d_{H,r}(B,C)$ 为 $\max_{x\in B}\min_{y\in C}\|x-y\|_r$ 与交换 $B,C$ 后的同一表达式两者中的较大者。记 $\dH=d_{H,2}$。
+
+\begin{proposition}[对每个截断的逼近]\label{prop:finite}
+令 $t_p(N)=Np^{-\lfloor\log_p N\rfloor}$。对 $r=1,2,\infty$，
+\[
+ F_q(N)\subset\Phi_q(t_p(N)),\qquad
+ d_{H,r}(F_q(N),\Phi_q(t_p(N)))\le 2/N.
+\]
+\end{proposition}
+\begin{proof}
+由周期性，比较集合是 $\Phi_q(N)$，因此包含关系显然。给定 $z\in\Lambda_q\cap\Delta_N$，取 $y_j\in D_q$ 趋于 $z$。坐标逐项取整所得的 $b_j=\lfloor y_j\rfloor$ 属于 $\Omega_q$：删去两个整数加数的低位数字会丢掉它们产生的进位，并使保留下来的各列以零传入进位开始。由于每个传出的进位关于传入进位单调不减，不会产生新的进位。有界的整数向量 $b_j$ 沿某个子列取常值，记为 $b$。于是每个坐标都有 $0\le z_i-b_i\le1$。若 $b_1+b_2<N$，这就给出 $\ell^1$ 中所需的估计。否则 $b_1+b_2=N$ 且 $z=b$。由杨辉三角的递推恒等式，至少有一个前驱（把某个正坐标减去 $1$ 得到）属于 $\Omega_q$：如果所有前驱的系数都被 $q$ 整除，那么它们的和也会被 $q$ 整除（越界项为零）。这只花费一个单位。除以 $N$，再利用 $\|\cdot\|_r\le\|\cdot\|_1$。
+\end{proof}
+
+\begin{lemma}[阶梯引理]\label{lem:stair}
+对 $z\in\Lambda_q$ 与 $0\le t\le z_1+z_2$，存在 $w\in\Lambda_q$，使得 $w\le z$（逐坐标）且 $w_1+w_2=t$。
+\end{lemma}
+\begin{proof}
+从 $D_q$ 中选取 $z_j=p^{-m_j}(a_j,b_j)\to z$，通过添零可取 $m_j\to\infty$。反复取命题~\ref{prop:finite} 中那样容许的前驱，停在整数层 $\min(a_j+b_j,\lfloor p^{m_j}t\rfloor)$。重标度之后，所得点逐坐标不超过 $z_j$，且坐标和趋于 $t$。任何子列极限都具有所需性质。
+\end{proof}
+
+\section{空洞与最佳 Lipschitz 界}\label{sec:lip}
+
+\begin{lemma}[一个空洞及其竖直边]\label{lem:hole}
+设整数 $A\ge1$，$m$ 为整数，$c=Ap^{-m}$，$h=p^{1-e-m}$。则
+\[
+ \Lambda_q\cap\{(u,v):u<c,\ v<h,\ u+v>c\}=\varnothing,
+ \qquad \{c\}\times[0,p^{-m}]\subset\Lambda_q.
+\]
+\end{lemma}
+\begin{proof}
+由~\eqref{eq:inv}，不妨取 $m=0$。若 $D_q$ 中有一点 $(a,b)/p^K$ 落在该开区域中（不妨设 $K\ge e$），则它满足
+\[
+ Ap^K-b<a<Ap^K,\qquad b<p^{K-e+1}.
+\]
+对每个 $j=K-e+1,\ldots,K$，整数 $Ap^K$ 是 $p^j$ 的倍数，且 $0<Ap^K-a<b<p^j$。因此 $(a\bmod p^j)+(b\bmod p^j)>p^j$。这给出跨越数位边界的 $e$ 次互不相同的进位，矛盾。由开性，闭包中的点也被排除。至于那条边，$Ap^K$ 与任意整数 $0\le b<p^K$ 占据互不相交的数位。重标度后取闭包，包括上端点。
+\end{proof}
+
+\begin{theorem}[最佳 Lipschitz 常数]\label{thm:lip}
+令 $C_r=\|(1,-1)\|_r$，于是 $C_1=2$，$C_2=\sqrt2$，$C_\infty=1$。对 $0<t<s$ 与 $r=1,2,\infty$，
+\begin{equation}\label{eq:lipstrong}
+ d_{H,r}(\Phi_q(t),\Phi_q(s))\le C_r\frac{s-t}{s}.
+\end{equation}
+在 $1\le t<s\le p$ 上，距离除以 $s-t$ 的上确界为 $C_r$，且永不取到。在相位圆周上，以 $\rho(t,s)>0$ 为分母的相应上确界为 $C_r\log p$，同样取不到。
+\end{theorem}
+\begin{proof}
+记 $d=(s-t)/s$。对 $w\in\Lambda_q\cap\Delta_t$，把 $w/t$ 与 $w/s$ 配对，其 $\ell^1$ 代价至多为 $d$。反过来，设 $x\in\Lambda_q\cap\Delta_s$。若 $x\in\Delta_t$，使用同一对点；否则由引理~\ref{lem:stair} 取 $w\le x$ 使其坐标和为 $t$。于是
+\[
+ \frac{x}{s}-\frac{w}{t}=\frac{x-w}{s}-\frac{(s-t)w}{st}.
+\]
+右端两个向量都非负，各自的 $\ell^1$ 范数至多为 $d$。它们的差的上确界范数至多为 $d$，$\ell^1$ 范数至多为 $2d$，且由于内积非负，其欧氏范数的平方至多为 $2d^2$。这证明了~\eqref{eq:lipstrong}。对 $1\le t<s$，由于 $s>1$，有 $d=(s-t)/s<s-t$，所以把右端写成 $s-t$ 的形式时不等式是严格的。对相位不同的提升取 $s/t=p^{\rho(t,s)}$，得到 $d=1-p^{-\rho(t,s)}<\rho(t,s)\log p$；当 $\rho>0$ 时同样严格。因此这些上确界都取不到。
+
+为证明最佳性，令 $h=p^{1-e}$，$0<\theta<h/4$，$s=1+\theta$，$t=1+3\theta/4$。由引理~\ref{lem:hole}，$x=(1,\theta)$ 属于 $\Lambda_q$。把 $y=tx/s=(1-d,t-1+d)$ 与 $z\in\Lambda_q\cap\Delta_t$ 比较。以下至少有一条成立：
+\begin{itemize}
+\item $z_1\ge1$。则 $z_2\le t-1$，两个坐标的绝对差都至少为 $d$；$(1,t-1)$ 达到等号。
+\item $z_2\ge h$。则 $z_2-y_2\ge h-\theta>2d$。
+\item $z_1+z_2\le1$。则 $\|y-z\|_1\ge t-1>2d$，故 $\|y-z\|_r\ge C_r\|y-z\|_1/2>C_rd$。
+\end{itemize}
+因此 $x/s$ 到 $\Phi_q(t)$ 的距离为 $C_rd/t$。当 $\theta\downarrow0$ 时，$d/(t(s-t))=1/(st)\to1$，且 $(s-t)/\rho(t,s)\to\log p$，这就给出两个上确界。
+\end{proof}
+
+特别地，只要 $N_j\to\infty$ 的相位趋于 $t$ 的相位，命题~\ref{prop:finite} 与定理~\ref{thm:lip} 就给出 $F_q(N_j)\to\Phi_q(t)$。每个相位都以这种方式出现：对 $1\le t<p$ 取 $N_j=\lfloor tp^j\rfloor$。
+
+\section{竖直线段确定相位}\label{sec:fibres}
+
+对紧集 $K\subset\R^2$，定义
+\[
+ X(K)=\{x:\{x\}\times[a,b]\subset K\text{ 对某 }a<b\},\qquad
+ \Z[1/p]=\{A/p^m:A\in\Z,\ m\ge0\text{ 为整数}\}.
+\]
+这里检验的是一整条线段，而不只是纤维上两个不同的点。
+
+\begin{proposition}[纤维支撑]\label{prop:fibre}
+对每个 $t>0$，
+\[
+ X(\Phi_q(t))=t^{-1}\Z[1/p]\cap[0,1).
+\]
+\end{proposition}
+\begin{proof}
+在归一化之前、横坐标为 $u=tx$ 处讨论。坐标轴覆盖 $u=0$；若 $0<u=Ap^{-m}<t$，引理~\ref{lem:hole} 在截断后的纤维中给出一条从零到 $\min(p^{-m},t-u)$ 的线段。在 $u=t$ 处只剩下零点。
+
+设 $0<u<t$ 且 $u\notin\Z[1/p]$。在任意假设的非退化竖直区间内部，选取一个闭网格单元 $[k p^{-L},(k+1)p^{-L}]$，其中 $k,L\ge0$ 为整数。选取 $L<j_1<\cdots<j_e=J$，使得 $u$ 在 $p^{-j_i}$ 这些位上的数字 $a_i$ 非零；这样的位置有无穷多个。令
+\[
+ v=k p^{-L}+\sum_{i=1}^e(p-a_i)p^{-j_i}+p^{-J-1}.
+\]
+这个点位于单元内部，且 $u$ 与 $v$ 都不属于 $p^{-J}\Z$。在 $(u,v)$ 的一个邻域内，两个坐标直到 $p^{-J}$ 位的数字都是固定的（在网格点处采用有限展开）。该邻域中任何 $D_q$ 的点，若写成公分母 $p^K$（$K>J$），都会在每一个选定的数位上强制产生一次进位，无论传入进位是什么。因此这个邻域不与 $D_q$ 相交，故 $(u,v)\notin\Lambda_q$。这就排除了该区间。
+\end{proof}
+
+\begin{theorem}[单射性]\label{thm:inj}
+把 $\log_p t\bmod1\in\R/\Z$ 映为 $\Phi_q(t)$ 的映射是到 $\Delta_1$ 的非空紧子集空间中的拓扑嵌入。其像在配备 Hausdorff 度量的该空间中是一条 Jordan 曲线。
+\end{theorem}
+\begin{proof}
+$G=t^{-1}\Z[1/p]$ 落在 $(0,1)$ 中的部分在加法下生成 $G$：把任意正元素除以充分大的 $p$ 的幂，再取整数倍与负元即可。因此由命题~\ref{prop:fibre}，相等的图形给出相等的群。对两个参数 $t,s$，这意味着 $t/s$ 与 $s/t$ 都属于 $\Z[1/p]$。因此 $t/s$ 的分子与分母在约分后都是 $p$ 的幂，从而相位相等。连续性由定理~\ref{thm:lip} 得出；从紧空间到度量空间的连续单射是到其像上的同胚。
+\end{proof}

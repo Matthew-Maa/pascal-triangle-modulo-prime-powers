@@ -1,0 +1,36 @@
+\section{局部运动与曲线的长度}\label{sec:length}
+
+对 $t\ge1$，令 $V(t)$ 为曲线 $s\mapsto\Phi_{p^e}(s)$ 在 $[1,t]$ 上按 Hausdorff 度量计的长度：
+\[
+ V(t)=\sup_{1=t_0<\cdots<t_N=t}\ \sum_{j=0}^{N-1}\dH(\Phi_{p^e}(t_j),\Phi_{p^e}(t_{j+1})) .
+\]
+\begin{theorem}\label{prop:length}
+对每个素数 $p$ 与 $e\ge1$，令 $F(t)=\Phi_{p^e}(t)$，$t>0$。在欧氏 Hausdorff 距离下，
+\[
+ \log p\le D(t):=\liminf_{\lambda\to1}\frac{\dH(F(t),F(\lambda t))}{|\log_p\lambda|}\le\sqrt2\log p.
+\]
+对几乎处处的 $t$，该极限存在且等于 $\sqrt2\log p$。$F$ 在 $[1,p]$ 上的长度为 $\sqrt2\log p$。
+\end{theorem}
+\begin{proof}
+对 $0<r<s$，定理~\ref{thm:lip} 与缩放给出
+\[
+ \dH(F(r),F(s))\le\sqrt2(s-r)/s\le\sqrt2\log(s/r).
+\]
+这就证明了两个上界，其中长度上界由求和得到。
+
+使用引理~\ref{lem:hole} 的空洞，取右边界 $u=A$、上边界 $v=H$、下边界 $u+v=A$，其中 $A=jp^{-m}>0$，$H=p^{1-e-m}$。线段 $(A,v)$（$0\le v\le H$）属于 $\Lambda_{p^e}$。先固定 $A<t$ 与 $0<v<\min(H,t-A)$。对都趋于 $t$ 的 $r<s$，有 $(A,v)/s\in F(s)$。以 $r$ 为单位，这个点是 $(r/s)(A,v)$，当参数足够接近时，它落在空洞内部。它到上边界与对角线的距离在极限中保持为正，而到右边界的距离为 $A(1-r/s)$。因此
+\[
+ \dH(F(r),F(s))\ge A(s-r)/(rs).
+\]
+让其中一个参数等于 $t$，取下极限，再让 $A\uparrow t$ 沿网格值取极限。这就证明了 $D$ 的下界。
+
+为得到更精细的界，设 $A<t<A+H$。现在对接近 $t$ 的 $r<s$ 使用 $(A,s-A)/s\in F(s)$。乘以 $r$ 后其坐标和为 $r$，所以到上边界与对角线的距离再次具有正极限。$\Lambda_{p^e}\cap\Delta_r$ 中一个不越过这两条直线的竞争点，其第一个坐标至少为 $A$，第二个坐标至多为 $r-A$。因此两个坐标与检验点的差都至少为 $A(1-r/s)$。由此，对充分接近的 $r,s$（$A$ 固定），有
+\[
+ \dH(F(r),F(s))\ge\sqrt2 A(s-r)/(rs)
+\]
+
+几乎每个 $t$ 都有任意大的 $m$，使得位置 $m$ 之后紧接着的 $e$ 个小数数字为零，而其后的尾部非零。事实上，考察 $n$ 个互不相交、每个长度为 $e$ 的连续数字块：其中没有一块是全零词的概率为 $(1-p^{-e})^n\to0$。让起始位置与 $n$ 变动，几乎必然得到任意大的 $m$；再排除可数个有限展开，就使尾部非零。对这样的 $m$，$A=p^{-m}\lfloor p^mt\rfloor$ 满足 $0<t-A\le p^{-m-e}<H$。在取局部极限之后，让这些 $A$ 趋于 $t$，就得到原参数下的速率 $\sqrt2/t$。
+
+回顾定义，$V(t)$ 是 $[1,t]$ 上分割和的上确界。追加一个区间表明 $V(s)-V(r)\ge\dH(F(r),F(s))$；把 $r$ 插入分割则给出该差的上界 $\sqrt2\log(s/r)$。因此 $V$ 是 Lipschitz 的，且几乎处处 $V'(t)=\sqrt2/t$。积分即得所述长度。
+\end{proof}
+

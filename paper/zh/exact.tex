@@ -1,0 +1,55 @@
+\section{任意截断下的精确计数}\label{sec:exact}
+
+对素数模，$A_p(N)$ 对每个 $N$ 都有精确公式。
+
+把 $N=\sum_{i\ge0}N_ip^i$ 写成 $p$ 进制，并令 $T=T_p=p(p+1)/2$。在下面的公式中，求和取遍所有满足 $N_i>0$ 的位置（零项不贡献任何东西）。
+
+\begin{theorem}[素数模下的精确计数]\label{thm:count}
+设 $p$ 为素数，$N\ge1$。则
+\begin{equation}\label{eq:AN}
+ A_p(N)=\sum_i\frac{N_i(N_i+1)}2\,T^{\,i}\prod_{j>i}(N_j+1).
+\end{equation}
+因此，对每个 $N\ge1$，
+\begin{equation}\label{eq:ANbound}
+ \frac{N^{\log_pT}}{T}\ \le\ A_p(N)\ \le\ T\,N^{\log_pT}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+对行 $n=\sum_jn_jp^j$，Lucas 定理说明第 $n$ 行中不被 $p$ 整除的元素正是那些在每个数位上都满足 $k_j\le n_j$ 的元素。它们的个数为 $\prod_j(n_j+1)$。
+
+按 $n$ 与 $N$ 不同的最高位置 $i$ 对行 $n<N$ 分类：位置 $j>i$ 的数字等于 $N_j$，位置 $i$ 的数字是某个满足 $0\le c<N_i$ 的 $c$，而下面 $i$ 个低位数字任意。固定的高位数字贡献 $\prod_{j>i}(N_j+1)$。当 $c$ 从 $0$ 取到 $N_i-1$ 时，位置 $i$ 的数字贡献 $\sum_{c=0}^{N_i-1}(c+1)=N_i(N_i+1)/2$。在下面 $i$ 个位置的每一位，
+\[
+ \sum_{n_j=0}^{p-1}(n_j+1)=1+2+\cdots+p=T,
+\]
+所以自由的下位数字总共贡献 $T^i$。把三个因子相乘并对 $i$ 求和即得~\eqref{eq:AN}。
+
+为证~\eqref{eq:ANbound}，令 $m=\lfloor\log_pN\rfloor$，于是 $p^m\le N<p^{m+1}$。由于 $A_p$ 单调不减，且 $A_p(p^k)=T^k$（由定理~\ref{prop:primecount}，或在公式中取全部 $k$ 位数字都等于 $p-1$），我们有 $T^m\le A_p(N)\le T^{m+1}$。另一方面，$\log_pN\in[m,m+1)$，所以 $T^m\ge N^{\log_pT}/T$ 且 $T^{m+1}\le T N^{\log_pT}$。这就证明了这些界。
+\end{proof}
+
+\begin{remark}[有限截断处的涨落]\label{rem:osc}
+在 $N=p^k$ 处，计数恰为 $T^k$。在 $N=p^k+1$ 处，多出的行 $n=p^k$ 只有两个端点元素模 $p$ 非零，所以对每个 $p$ 有 $A_p(p^k+1)=T^k+2$。因此相邻截断处的计数并不是纯粹的幂，而增长定理用的是双边不等式~\eqref{eq:ANbound}。
+\end{remark}
+
+\begin{remark}[有限验证]\label{rem:verifycount}
+对 $p=2$，$N=5=101_2$，公式给出 $2+9=11$，而行 $0,1,2,3,4$ 贡献 $1+2+2+4+2=11$。对 $p=2$ 与 $N=4=100_2$，公式给出 $9$，与 $1+2+2+4=9$ 相符。一个独立的数位动态规划检验不直接使用~\eqref{eq:AN}，而是按进位直接计数数对 $(a,b)$，它对 $p\in\{2,3,5\}$ 且 $1\le N\le300$，以及 $p\in\{7,11,13\}$ 且 $1\le N\le120$ 验证了~\eqref{eq:AN} 与~\eqref{eq:ANbound}：共 $1260$ 种情形，没有发现差异。
+\end{remark}
+
+
+\subsection{任意 $e$ 的幂次行公式}
+
+对每个素数 $p$、$e\ge1$ 与 $k\ge1$，
+\begin{equation}\label{eq:Sefull}
+ \frac{A_{p^e}(p^k)}{A_p(p^k)}
+ =1+\sum_{j=1}^{e-1}\sum_{r=1}^{j}
+ \binom{j-1}{r-1}\binom{k-j}{r}\Bigl(\frac UT\Bigr)^{2r},
+\end{equation}
+其中约定：只要 $m<r$ 就有 $\binom{m}{r}=0$（特别地，$m<0$ 时也是）。当 $k\ge e-1$ 时，这个有限二重和是 $k$ 的 $e-1$ 次多项式，首项系数为
+\[
+ \bigl((U/T)^2\bigr)^{e-1}/(e-1)!.
+\]
+当 $e=2$ 时，所展示的公式变成
+\[
+ \frac{A_{p^2}(p^k)}{A_p(p^k)}=1+(k-1)\Bigl(\frac{p-1}{p+1}\Bigr)^2,
+ \qquad\text{特别地}\qquad
+ \frac{A_4(2^k)}{A_2(2^k)}=1+\frac{k-1}{9}.
+\]

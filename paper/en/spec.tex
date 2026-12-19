@@ -1,0 +1,276 @@
+\section{Multinomial shapes}\label{sec:multi}
+
+Let $k\ge2$, $q=p^e$ and $|a|_1=\sum_i a_i$ for nonnegative vectors. Put
+\[
+ C(a)=\frac{|a|_1!}{\prod_i a_i!},\qquad
+ \Omega_q^{(k)}=\{a\in\Z_{\ge0}^k:v_p(C(a))<e\},\qquad
+ \Lambda_q^{(k)}=\overline{\bigcup_{m\ge0}q^{-m}\Omega_q^{(k)}}.
+\]
+Write $\Delta_t^{(k)}=\{x\in[0,\infty)^k:|x|_1\le t\}$ and
+$\Phi_q^{(k)}(t)=t^{-1}(\Lambda_q^{(k)}\cap\Delta_t^{(k)})$ for $t>0$.
+Counting multiples of $p^j$ in each factorial gives
+\begin{equation}\label{eq:legendre}
+ v_p(C(a))=\sum_{j\ge1}\left(\left\lfloor\frac{|a|_1}{p^j}\right\rfloor
+ -\sum_i\left\lfloor\frac{a_i}{p^j}\right\rfloor\right)
+ =\sum_{j\ge1}\left\lfloor\sum_i\frac{a_i\bmod p^j}{p^j}\right\rfloor .
+\end{equation}
+The $j$th term is the carry out of the lowest $j$ columns, counted with its
+full value, possibly greater than one. Multiplication by $p$ inserts a zero
+term. Thus the union is unchanged if $q^{-m}$ is replaced by $p^{-m}$
+(pad the numerators with zeros), and $p\Lambda_q^{(k)}=\Lambda_q^{(k)}$.
+
+The dimension formula in the last line of the next theorem is due to Reiter \cite{Reiter}; the proof below is included for completeness and also yields the dimension of the normalized sections. The other assertions are proved here.
+\begin{theorem}\label{thm:multi}
+For $1\le t<s\le p$ the sharp, unattained Lipschitz constants for $\Phi_q^{(k)}$
+with respect to $|s-t|$ are $\sqrt2,1,2$ for the Hausdorff distances induced
+respectively by $\ell^2,\ell^\infty,\ell^1$; with respect to the circular
+distance $\rho$ on the phase circle the constants are $\sqrt2\log p,\log p,2\log p$.
+The map is injective on $[1,p)$.
+The set $\Lambda_q^{(k)}$ misses the open region
+\[
+ x_1<1,\qquad \sum_{i=2}^k x_i<p^{1-e},\qquad \sum_{i=1}^k x_i>1.
+\]
+Moreover, for all $t>0$,
+\[
+ \dimH\Lambda_q^{(k)}=\dimH\Phi_q^{(k)}(t)=\log_p D,
+ \qquad D=\binom{p+k-1}{k}.
+\]
+\end{theorem}
+
+\begin{proof}
+The descent in Lemma~\ref{lem:stair} works in any dimension. Indeed,
+$C(a)=\sum_{i:a_i>0}C(a-\mathbf e_i)$ for $a\ne0$, with $\mathbf e_i$ the
+coordinate vectors. At least one parent of an admissible vector is admissible.
+Approximate $x\in\Lambda_q^{(k)}$ by $p^{-m}a$ with $m\to\infty$; for
+$0\le u\le |x|_1$ descend to level $\min(|a|_1,\lfloor p^m u\rfloor)$.
+A convergent subsequence after rescaling gives $y\le x$ in $\Lambda_q^{(k)}$
+with $|y|_1=u$.
+
+Take $1\le t<t'$ and $d=(t'-t)/t'$. A point $x/t$ in the smaller cutoff
+shape is within $d$ of $x/t'$ in every indicated norm. Conversely, given
+$x/t'$ in the larger cutoff shape, descend to $y$ at level
+$\min(t,|x|_1)$. Then
+\[
+ \frac{x}{t'}-\frac y t=A-B,\qquad A=\frac{x-y}{t'},\qquad
+ B=\frac{(t'-t)y}{tt'}.
+\]
+Both vectors are nonnegative and each has $\ell^1$ norm at most $d$.
+Hence $\|A-B\|_\infty\le d$, $\|A-B\|_1\le2d$, and
+$\|A-B\|_2^2\le\|A-B\|_1\|A-B\|_\infty\le2d^2$. Here $d<t'-t$.
+
+Projection onto the first two coordinates takes $\Omega_q^{(k)}$ into
+$\Omega_q^{(2)}$, since $\binom{a_1+a_2}{a_1}$ divides $C(a)$.
+The zero extension gives the reverse inclusion in the image. By continuity
+and the cutoff inequality this yields exactly the planar shape upon projecting
+$\Phi_q^{(k)}(t)$. Projection is nonexpanding in all three norms, hence also
+for the corresponding Hausdorff distances. Sharpness and injectivity now follow
+from Theorems~\ref{thm:lip} and~\ref{thm:inj}.
+
+For the excluded region put $B_0=\sum_{i\ge2}a_i$. At a scaled lattice point
+$a/p^m$ in that region, pad zeros so that $m\ge e$. Then $a_1<p^m$,
+$B_0<p^{m-e+1}$ and $a_1+B_0>p^m$. For every $m-e+1\le j\le m$,
+$a_1\bmod p^j\ge a_1-(p^m-p^j)>p^j-B_0$, and the other residues sum to
+$B_0$. Thus at least $e$ terms in \eqref{eq:legendre} are positive. Openness
+excludes all limit points as well.
+
+For dimension, let $\mathcal D$ consist of digit vectors with sum at most
+$p-1$. Introducing a slack digit gives $\#\mathcal D=D$. The series
+$\sum_{j\ge1}p^{-j}d_j$, $d_j\in\mathcal D$, lie in
+$\Lambda_q^{(k)}\cap\Delta_1^{(k)}$ by truncation. Under independent uniform
+choices each word of length $n$ has mass $D^{-n}$ and lies in its closed
+mesh cube of side $p^{-n}$. A ball of radius $p^{-n}$ meets at most $4^k$
+such cubes. Comparing arbitrary radii with adjacent mesh sizes gives a bound
+$O(r^{\log_p D})$ on ball masses, hence the lower bound by summing over any
+cover. Scaling down by powers of $p$ handles every $t>0$.
+
+For the upper bound consider $\Lambda_q^{(k)}\cap[0,1)^k$. Its points are
+limits of scaled admissible vectors in the same half-open cube. For such a
+vector with denominator $p^m$, pad to $m\ge n$ and read the first $n$
+fractional columns. Each column outside $\mathcal D$ forces a positive
+outgoing carry, irrespective of the incoming carry. Thus at most $e-1$
+columns are exceptional. The resulting closed cubes cover the limits too,
+since at fixed $n$ there are only finitely many. Their number is at most
+\[
+ \sum_{j=0}^{\min(n,e-1)}\binom nj (p^k-D)^j D^{n-j}
+ =O_{p,k,e}(n^{e-1}D^n).
+\]
+This gives the upper bound in the cube and hence everywhere by the countable
+union of its dilates by $p^m$, $m\ge0$.
+
+It remains to pass from $\Lambda_q^{(k)}$ to the normalized sections. Since
+$\Phi_q^{(k)}(t)\subset t^{-1}\Lambda_q^{(k)}$, the upper bound follows from
+scaling. For the lower bound, if $t\ge1$ then the digit box $K$ above lies in
+$\Delta_t^{(k)}$. If $0<t<1$, choose $m$ with $p^{-m}\le t$; multiplying the
+digit box by $p^{-m}$ simply prepends $m$ zero digit columns, so it stays
+inside the same convex digit box and inside $\Delta_t^{(k)}$. Dividing by $t$
+is bi-Lipschitz, and therefore $\dimH\Phi_q^{(k)}(t)\ge\log_pD$ for every
+$t>0$. This completes the proof.
+\end{proof}
+
+\section{The spectrum of mean carries}\label{sec:spec}
+
+For $x\in[0,1)^k$ write $x=\sum_{j\ge1}p^{-j}d_j$, using the expansion
+not eventually $p-1$ in each coordinate. Set $K=k-1$ and
+\[
+ c_j(x)=\left\lfloor\sum_{i=1}^k\{p^j x_i\}\right\rfloor\quad(j\ge0),
+ \qquad E^{(k)}_\alpha=\left\{x:\lim_{n\to\infty}\frac1n
+ \sum_{j=1}^n c_{j-1}(x)=\alpha\right\},
+\]
+where braces denote fractional parts. The carry out of column $j$ is
+$c_{j-1}=\lfloor(|d_j|_1+c_j)/p\rfloor$. The floor definition fixes the
+value even when a tail sum is an integer.
+
+For $0\le a,b\le K$ let $N_k(u)$ count digit vectors of sum $u$ (zero
+outside the possible range), and define
+\[
+ M_{ab}=\sum_{u=pb-a}^{pb+p-1-a}N_k(u),\qquad
+ M(s)_{ab}=M_{ab}e^{sb},\qquad P(s)=\log\lambda(s),
+\]
+where $\lambda(s)$ is the spectral radius of $M(s)$. Here $a$ is the
+incoming carry from the right and $b$ the outgoing carry to the left.
+
+\begin{theorem}[Geometric spectrum]\label{thm:spec-geo}
+For $0\le\alpha\le K$,
+\[
+ \dimH E^{(k)}_\alpha=\dimH(E^{(k)}_\alpha\cap\Delta_1^{(k)})
+ = F_{p,k}(\alpha):=\frac1{\log p}\inf_{s\in\R}\bigl(P(s)-s\alpha\bigr).
+\]
+The spectrum is continuous, concave and symmetric about $K/2$, with
+endpoint values $\log_p D$ and unique maximum $k$ at $K/2$. Outside
+$[0,K]$ the level sets are empty.
+\end{theorem}
+
+\begin{proof}
+\emph{Pressure.} For $p^m>K$, a block of $m$ digits in each coordinate
+can take any incoming $a$ to any outgoing $b$: choose $k$ integers in
+$[0,p^m-1]$ summing to $bp^m$ (possible since $Kp^m\le k(p^m-1)$).
+Then $\lfloor(bp^m+a)/p^m\rfloor=b$. Thus $M(s)$ is primitive.
+By Perron--Frobenius its leading eigenvalue is positive and simple, so $P$
+is differentiable by the implicit function theorem. Summing over all
+length-$n$ labelled paths, with $S_n=\sum_{j=1}^n c_{j-1}$, gives
+\[
+ Z_n(s)=\sum_{\rm paths} e^{sS_n}=\mathbf 1^{\mathsf T}M(s)^n\mathbf 1
+ =e^{nP(s)+o(n)}.
+\]
+Indeed one can bound the rightmost vector above and below by positive multiples
+of a positive right eigenvector. Hence $P=\lim_n n^{-1}\log Z_n$ is convex
+by H\"older's inequality. Complementing all digits and replacing each state
+$a$ by $K-a$ gives $P(s)=Ks+P(-s)$. Row sums at $s=0$ give $P(0)=k\log p$.
+As $s\to-\infty$, the entries in columns $b>0$ tend to zero; the limiting
+matrix has first column $M_{00}=D$ in row zero (and nonnegative entries in
+other rows), so its spectral radius tends to $D$, and $P(s)\to\log D$.
+Consequently $P'$ has limits $0$ and $K$ at the two ends: by convexity the
+left limit exists, and it cannot be positive because $P$ has a finite limit
+at $-\infty$; symmetry gives the limit $K$ at $+\infty$. Every
+$0<\alpha<K$ therefore equals $P'(s)$ for some finite $s$, which minimizes
+$P(s)-s\alpha$.
+
+\emph{Upper bound.} For fixed $\delta>0$ the number of labelled paths with
+$|S_n-n\alpha|\le n\delta$ is at most
+\[
+ Z_n(s)\exp\{n(-s\alpha+|s|\delta)\}.
+\]
+Each path determines a mesh cube of diameter $\sqrt{k}\,p^{-n}$. For each
+$N$ these cubes cover the points satisfying the tolerance for every $n\ge N$
+at each such scale. Taking the countable union over $N$, then letting
+$\delta\downarrow0$ for fixed $s$, bounds the dimension by
+$(P(s)-s\alpha)/\log p$.
+
+\emph{A measure in the order of the fractional digits.} Fix an interior
+$\alpha=P'(s)$. Let $l,r$ be positive left and right eigenvectors of $M(s)$,
+normalized by $l^{\mathsf T}r=1$. Start at $c_0$ with law $\pi_b=l_b r_b$.
+From $c_{j-1}=b$ choose $c_j=a$ and a particular compatible digit vector
+$d_j$ with probability
+\[
+ \frac{e^{sb}l_a}{\lambda(s)l_b}.
+\]
+Summation over $a$ and the $M_{ab}$ labels gives one by the left
+eigenvector equation; the right equation gives stationarity. Differentiating
+the eigenvalue equation gives
+$P'(s)=l^{\mathsf T}M'(s)r/\lambda(s)=\sum_b b\pi_b$.
+The finite state chain is irreducible, and the ergodic theorem gives
+$S_n/n\to\alpha$. In particular, the zero-labelled loop at state zero occurs
+infinitely often almost surely: the chain on labelled edges is also finite
+and irreducible, and this edge has positive probability.
+
+To check that the labels represent the stated carries, put
+$z_j=|d_j|_1+c_j-pc_{j-1}\in\{0,\ldots,p-1\}$. Telescoping gives
+\[
+ \sum_{i\ge1}p^{-i}|d_{j+i}|_1=c_j+\sum_{i\ge1}p^{-i}z_{j+i}.
+\]
+The recurring zero loop prevents an eventual tail of $p-1$ in any coordinate
+or in the $z$ digits. Thus the left side is the sum of the fractional parts
+and the last series is strictly below one. Taking floors proves consistency
+simultaneously for all $j$.
+
+\emph{Projection.} A labelled path cylinder of length $n$ has probability
+$\pi_{c_0}(l_{c_n}/l_{c_0})\exp(sS_n-nP(s))$. Its negative log probability
+divided by $n$ converges almost surely to $h=P(s)-s\alpha$. For any
+$0<\varepsilon<h$, restrict the path law, \emph{before projecting}, to a
+positive-mass set of consistent canonical paths of mean $\alpha$ on which
+every prefix of length $n\ge N$ has probability at most
+$\exp(-n(h-\varepsilon))$. Such an $N$ exists by almost sure convergence.
+Normalize this restriction and map it to the digit series. Each half-open
+mesh cube fixes its digit word, and for each of the $k$ possible values of
+$c_n$ the recursion determines the whole preceding path. Thus a cube has
+mass at most $Ck\exp(-n(h-\varepsilon))$, with $C$ the normalization
+factor. A radius-$p^{-n}$ ball meets at most $4^k$ cubes. As in the proof
+of Theorem~\ref{thm:multi}, this yields the dimension lower bound
+$(h-\varepsilon)/\log p$. Let $\varepsilon\downarrow0$ (if $h=0$ the
+bound is automatic).
+
+\emph{Endpoints.} The infimum at zero is $\log D$ before normalization,
+since $P$ is nondecreasing; symmetry gives the other endpoint. Fix the
+state constantly equal to $0$ or $K$ and choose the loop labels independently
+and uniformly. There are $D$ labels in either case by complementation.
+At zero the all-zero label occurs infinitely often. At $K$ the labels have
+sum at least $K(p-1)$; for each coordinate the label with that digit zero
+and all others $p-1$ occurs infinitely often. It has $z_j=0$. Thus in both
+cases the telescoping argument gives canonical coordinates and genuine carries
+almost surely. Each word has mass at most $D^{-n}$, giving dimension at least
+$\log_p D$ by the same ball estimate.
+
+Finally the infimum of affine functions is concave and upper semicontinuous;
+concavity gives the complementary one-sided lower limits at the endpoints
+by comparison with the chord. Symmetry follows from that of $P$.
+The choice $s=0$ gives the upper bound $k$, with equality exactly when
+$P'(0)=\alpha$, i.e. $\alpha=K/2$. The similarity $x\mapsto p^{-m}x$
+with $p^m\ge k$ inserts only finitely many leading columns and places the
+whole cube in the simplex. This proves the simplex assertion.
+\end{proof}
+
+\begin{corollary}[Two summands]\label{thm:spec}
+Write $f_p=F_{p,2}$, $T=p(p+1)/2$, $U=p(p-1)/2$ and
+$H(x)=-x\log x-(1-x)\log(1-x)$, with $0\log0=0$. Then
+\[
+ M(s)=\begin{pmatrix}T&Ue^s\\ U&Te^s\end{pmatrix},\qquad
+ f_p(\alpha)=\frac1{\log p}\max_{0\le\rho\le\min(\alpha,1-\alpha)}g_\alpha(\rho),
+\]
+where, with zero-weight terms interpreted as zero,
+\[
+ g_\alpha(\rho)=\alpha H(\rho/\alpha)+(1-\alpha)H(\rho/(1-\alpha))
+ +2\rho\log U+(1-2\rho)\log T.
+\]
+The maximizer is $\rho^*=(\sqrt{1+4\kappa\alpha(1-\alpha)}-1)/(2\kappa)$,
+where $\kappa=4p/(p-1)^2$.
+\end{corollary}
+
+\begin{proof}
+Counting pairs gives the displayed matrix. For interior $\alpha$ use the
+stationary law from Theorem~\ref{thm:spec-geo}. The two directed switching
+flows are equal, say to $\rho$ each, since the marginals are both
+$(1-\alpha,\alpha)$. The mean negative log probability of one labelled
+transition equals $P(s)-s\alpha$ by stationarity. Conditioning first on the
+next state and then on the uniform label gives the same mean as
+$g_\alpha(\rho)$. The product of the two switching probabilities divided by
+the product of the two staying probabilities is $(U/T)^2$, since the tilt
+and eigenvector factors cancel. Hence
+\[
+ (\alpha-\rho)(1-\alpha-\rho)=(T/U)^2\rho^2.
+\]
+This is precisely $g'_\alpha(\rho)=0$, since the derivative is the log of
+$U^2(\alpha-\rho)(1-\alpha-\rho)/(T^2\rho^2)$. It decreases strictly
+from $+\infty$ to $-\infty$. Solving the quadratic gives the stated root.
+At either endpoint the only choice is $\rho=0$ and $g_\alpha(0)=\log T$,
+as required.
+\end{proof}

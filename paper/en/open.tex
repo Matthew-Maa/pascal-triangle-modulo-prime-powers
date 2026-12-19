@@ -1,0 +1,45 @@
+\section{Open problems}\label{sec:open}
+
+\begin{enumerate}[leftmargin=2.2em,itemsep=0.8em]
+\item \textbf{The exact value of $c_q$.} For fixed $p$ and $e$,
+\[
+ c_{p^e}=\inf_{t\ne s}\frac{\dH(\Phi_{p^e}(t),\Phi_{p^e}(s))}{\rho(t,s)} .
+\]
+Theorem~\ref{thm:c} gives
+\[
+ \frac{p^{-e-1}}{2(1+\sqrt2)}\le c_{p^e}\le 2\sqrt2\,p^{1/2-e}\quad(e\ge1),
+\]
+and Theorem~\ref{thm:cup} improves the upper side, for fixed $p$ as $e\to\infty$, to
+\[
+ \limsup_{e\to\infty}p^ec_{p^e}\le K_p,
+ \qquad
+ K_p=
+ \begin{cases}
+ (2-\sqrt2)\sqrt p,&p\le7,\\
+ (1-1/\sqrt2)\exp(1)\log p,&p\ge11.
+ \end{cases}
+\]
+Here $K_p$ is the minimum of the covering-radius envelope $a_0p^{1-x}/\min(x,1-x)$, where $a_0=1-1/\sqrt2$.
+For fixed $p$ and all sufficiently large $e$ the infimum is attained, and its minimisers stay a uniform circular distance away from the diagonal (Corollary~\ref{cor:moderate}).
+
+A scan at $(p,e)=(2,2)$ (lattice levels through $6$, a $1024^2$ raster, chamfer distance) found a minimum near $c\,p^e\approx0.73$, below $K_2=0.8284\ldots$, with circular distance near $0.45$--$0.5$ and both phases away from $1$. Whether $\lim_{e\to\infty}p^ec_{p^e}$ exists, and what its value is, are open.
+
+\item \textbf{The arithmetic intersection of two no-carry sets.} For a prime $p$ let $\mathcal E_p$ be the set of $(u,v)\in[0,1]^2$ admitting base-$p$ expansions $u=\sum_{i\ge1}u_ip^{-i}$, $v=\sum_{i\ge1}v_ip^{-i}$ with $u_i,v_i\in\{0,\dots,p-1\}$ and $u_i+v_i\le p-1$ for every $i$. Its dimension is $\log_p\frac{p(p+1)}2$ (the $k=2$ case of Theorem~\ref{thm:multi}); the boundary edges $u=1$ or $v=1$ do not change the dimension. The value of
+\[
+ \dimH(\mathcal E_2\cap\mathcal E_3)
+\]
+is open. A commonly quoted heuristic is
+\[
+ \log_2 3+\log_3 6-2=1.215892\ldots,
+\]
+while the trivial upper bound is $\min(\log_23,\log_36)=\log_23=1.58496\ldots$.
+The intersection results for multiplicatively independent bases cited in the introduction do not determine this arithmetic intersection.
+
+\item \textbf{Second-order counting for composite moduli and coefficients coprime to $6$.} The leading exponent in Theorem~\ref{thm:growth} does not give a second-order asymptotic for $A_M(N)$. For $M=6$ let $C_6(N)$ be the number of pairs $(a,b)$ with $a+b<N$ and $\binom{a+b}{a}$ coprime to $6$. Then
+\[
+ A_6(N)=A_2(N)+A_3(N)-C_6(N).
+\]
+Here $A_6$ counts the entries not divisible by $6$, whereas $C_6$ counts those coprime to $6$. Since $A_2(N)=o(A_3(N))$, the leading term of $A_6$ is that of $A_3$; the difference $A_6-A_3$ and the growth rate of $C_6$ are open. Jelinek \cite{Jelinek} gives a non-trivial upper bound for the number of binomial coefficients coprime to $6$.
+
+The set $\mathcal E_2\cap\mathcal E_3$ is the geometric analogue of $C_6$: a pair counted by $C_6(N)$ has no carry both in base $2$ and in base $3$, while the point $(a/N,b/N)$ need not lie in $\mathcal E_2\cap\mathcal E_3$ because the two conditions use different scalings. Whether the growth exponent of $C_6$ equals $\dimH(\mathcal E_2\cap\mathcal E_3)$ is open.
+\end{enumerate}

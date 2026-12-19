@@ -1,0 +1,135 @@
+\section{多项系数图形}\label{sec:multi}
+
+令 $k\ge2$，$q=p^e$，并对非负向量记 $|a|_1=\sum_i a_i$。令
+\[
+ C(a)=\frac{|a|_1!}{\prod_i a_i!},\qquad
+ \Omega_q^{(k)}=\{a\in\Z_{\ge0}^k:v_p(C(a))<e\},\qquad
+ \Lambda_q^{(k)}=\overline{\bigcup_{m\ge0}q^{-m}\Omega_q^{(k)}}.
+\]
+记 $\Delta_t^{(k)}=\{x\in[0,\infty)^k:|x|_1\le t\}$，对 $t>0$ 令 $\Phi_q^{(k)}(t)=t^{-1}(\Lambda_q^{(k)}\cap\Delta_t^{(k)})$。在每个阶乘中计数 $p^j$ 的倍数，得到
+\begin{equation}\label{eq:legendre}
+ v_p(C(a))=\sum_{j\ge1}\left(\left\lfloor\frac{|a|_1}{p^j}\right\rfloor
+ -\sum_i\left\lfloor\frac{a_i}{p^j}\right\rfloor\right)
+ =\sum_{j\ge1}\left\lfloor\sum_i\frac{a_i\bmod p^j}{p^j}\right\rfloor .
+\end{equation}
+第 $j$ 项是从最低 $j$ 列传出的进位，按它的完整值计，可能大于一。乘以 $p$ 相当于添入一个零项。因此把 $q^{-m}$ 换成 $p^{-m}$ 并不改变这个并（把分子用零补齐），且 $p\Lambda_q^{(k)}=\Lambda_q^{(k)}$。
+
+下一个定理最后一行中的维数公式归功于 Reiter \cite{Reiter}；下面收入其证明以求完整，并且该证明也给出归一化截口的维数。其余论断在本文证明。
+\begin{theorem}\label{thm:multi}
+对 $1\le t<s\le p$，关于 $|s-t|$，$\Phi_q^{(k)}$ 关于分别由 $\ell^2,\ell^\infty,\ell^1$ 诱导的 Hausdorff 距离的最佳且不可达到的 Lipschitz 常数分别为 $\sqrt2,1,2$；关于相位圆周上的距离 $\rho$，这些常数分别为 $\sqrt2\log p,\log p,2\log p$。该映射在 $[1,p)$ 上是单射。集合 $\Lambda_q^{(k)}$ 不与下面的开区域相交：
+\[
+ x_1<1,\qquad \sum_{i=2}^k x_i<p^{1-e},\qquad \sum_{i=1}^k x_i>1
+\]
+此外，对所有 $t>0$，
+\[
+ \dimH\Lambda_q^{(k)}=\dimH\Phi_q^{(k)}(t)=\log_p D,
+ \qquad D=\binom{p+k-1}{k}.
+\]
+\end{theorem}
+
+\begin{proof}
+引理~\ref{lem:stair} 中的下降对任意维数都成立。事实上，对 $a\ne0$，有 $C(a)=\sum_{i:a_i>0}C(a-\mathbf e_i)$，其中 $\mathbf e_i$ 是坐标向量。可容许向量的至少一个父向量是可容许的。用 $p^{-m}a$（$m\to\infty$）逼近 $x\in\Lambda_q^{(k)}$；对 $0\le u\le|x|_1$，下降到层 $\min(|a|_1,\lfloor p^mu\rfloor)$。重标度后的收敛子列给出 $y\le x$ 属于 $\Lambda_q^{(k)}$，且 $|y|_1=u$。
+
+取 $1\le t<t'$，令 $d=(t'-t)/t'$。较小截断图形中的点 $x/t$ 在每种指定范数下与 $x/t'$ 的距离都不超过 $d$。反过来，给定较大截断图形中的 $x/t'$，在层 $\min(t,|x|_1)$ 下降到 $y$。则
+\[
+ \frac{x}{t'}-\frac y t=A-B,\qquad A=\frac{x-y}{t'},\qquad
+ B=\frac{(t'-t)y}{tt'}.
+\]
+两个向量都非负，且各自的 $\ell^1$ 范数至多为 $d$。因此 $\|A-B\|_\infty\le d$，$\|A-B\|_1\le2d$，且 $\|A-B\|_2^2\le\|A-B\|_1\|A-B\|_\infty\le2d^2$。这里 $d<t'-t$。
+
+投影到前两个坐标把 $\Omega_q^{(k)}$ 映入 $\Omega_q^{(2)}$，因为 $\binom{a_1+a_2}{a_1}$ 整除 $C(a)$。零延拓给出像中的反向包含。由连续性与截断不等式，投影 $\Phi_q^{(k)}(t)$ 恰好得到平面图形。投影在三种范数下都不扩张，因而对相应的 Hausdorff 距离也不扩张。最佳性与单射性现在由定理~\ref{thm:lip} 与~\ref{thm:inj} 得出。
+
+对排除的区域，令 $B_0=\sum_{i\ge2}a_i$。对该区域中的缩放格点 $a/p^m$，补零使 $m\ge e$。则 $a_1<p^m$，$B_0<p^{m-e+1}$，且 $a_1+B_0>p^m$。对每个 $m-e+1\le j\le m$，有 $a_1\bmod p^j\ge a_1-(p^m-p^j)>p^j-B_0$，而其他余数之和为 $B_0$。因此~\eqref{eq:legendre} 中至少 $e$ 项为正。由开性，所有极限点也被排除。
+
+对维数，令 $\mathcal D$ 由坐标和至多为 $p-1$ 的数字向量组成。引入一个松弛数字给出 $\#\mathcal D=D$。级数 $\sum_{j\ge1}p^{-j}d_j$（$d_j\in\mathcal D$）由截断可知落在 $\Lambda_q^{(k)}\cap\Delta_1^{(k)}$ 中。在独立均匀选择下，每个长度为 $n$ 的词有质量 $D^{-n}$，并落在边长为 $p^{-n}$ 的闭网格立方体中。半径为 $p^{-n}$ 的球至多与 $4^k$ 个这样的立方体相交。把任意半径与相邻网格尺寸比较，得到球质量的上界 $O(r^{\log_p D})$，从而对任意覆盖求和即得下界。按 $p$ 的幂缩小可处理每个 $t>0$。
+
+对上界，考虑 $\Lambda_q^{(k)}\cap[0,1)^k$。它的点是同一半开立方体中缩放后可容许向量的极限。对分母为 $p^m$ 的这样的向量，补零到 $m\ge n$，并读取前 $n$ 个小数位。每个不属于 $\mathcal D$ 的列都强制产生一个正的传出进位，无论传入进位是什么。因此至多有 $e-1$ 列例外。所得的闭立方体也覆盖极限点，因为在固定 $n$ 下只有有限多个。它们的个数至多为
+\[
+ \sum_{j=0}^{\min(n,e-1)}\binom nj (p^k-D)^j D^{n-j}
+ =O_{p,k,e}(n^{e-1}D^n).
+\]
+这给出立方体中的上界，再由它按 $p^m$（$m\ge0$）的伸缩之可数并得到处处的上界。
+
+剩下的是从 $\Lambda_q^{(k)}$ 过渡到归一化截口。由于 $\Phi_q^{(k)}(t)\subset t^{-1}\Lambda_q^{(k)}$，上界由缩放得出。对下界，若 $t\ge1$，则上面的数字盒 $K$ 落在 $\Delta_t^{(k)}$ 中。若 $0<t<1$，取 $m$ 使 $p^{-m}\le t$；把数字盒乘以 $p^{-m}$ 只是在前端添加 $m$ 列零数字，所以它仍位于同一个凸数字盒中，并且仍在 $\Delta_t^{(k)}$ 中。除以 $t$ 是双 Lipschitz 的，因此对每个 $t>0$ 有 $\dimH\Phi_q^{(k)}(t)\ge\log_pD$。这就完成了证明。
+\end{proof}
+
+\section{平均进位的多重分形谱}\label{sec:spec}
+
+对 $x\in[0,1)^k$，写 $x=\sum_{j\ge1}p^{-j}d_j$，在每个坐标上使用不最终为 $p-1$ 的展开。令 $K=k-1$，并置
+\[
+ c_j(x)=\left\lfloor\sum_{i=1}^k\{p^j x_i\}\right\rfloor\quad(j\ge0),
+ \qquad E^{(k)}_\alpha=\left\{x:\lim_{n\to\infty}\frac1n
+ \sum_{j=1}^n c_{j-1}(x)=\alpha\right\},
+\]
+其中花括号表示小数部分。从第 $j$ 列传出的进位为 $c_{j-1}=\lfloor(|d_j|_1+c_j)/p\rfloor$。取整的定义使得即使某个尾部之和为整数，该值也被固定。
+
+对 $0\le a,b\le K$，令 $N_k(u)$ 计数坐标和为 $u$ 的数字向量（在可能范围之外取零），并定义
+\[
+ M_{ab}=\sum_{u=pb-a}^{pb+p-1-a}N_k(u),\qquad
+ M(s)_{ab}=M_{ab}e^{sb},\qquad P(s)=\log\lambda(s),
+\]
+其中 $\lambda(s)$ 是 $M(s)$ 的谱半径。这里 $a$ 是从右侧传来的进位，$b$ 是传向左侧的进位。
+
+\begin{theorem}[几何谱]\label{thm:spec-geo}
+对 $0\le\alpha\le K$，
+\[
+ \dimH E^{(k)}_\alpha=\dimH(E^{(k)}_\alpha\cap\Delta_1^{(k)})
+ = F_{p,k}(\alpha):=\frac1{\log p}\inf_{s\in\R}\bigl(P(s)-s\alpha\bigr).
+\]
+该谱连续、凹，且关于 $K/2$ 对称，端点值为 $\log_p D$，在 $K/2$ 处有唯一最大值 $k$。在 $[0,K]$ 之外，水平集为空。
+\end{theorem}
+
+\begin{proof}
+\emph{压力函数。} 当 $p^m>K$ 时，每个坐标中长度为 $m$ 的一块数字可以把任意传入的 $a$ 送到任意传出的 $b$：选取 $k$ 个 $[0,p^m-1]$ 中的整数，使它们的和为 $bp^m$（由于 $Kp^m\le k(p^m-1)$，这是可能的）。于是 $\lfloor(bp^m+a)/p^m\rfloor=b$。因此 $M(s)$ 是本原的。由 Perron--Frobenius 定理，其主特征值为正且单，所以由隐函数定理 $P$ 可微。对所有长度为 $n$ 的带标号路径求和，记 $S_n=\sum_{j=1}^n c_{j-1}$，得到
+\[
+ Z_n(s)=\sum_{\rm paths} e^{sS_n}=\mathbf 1^{\mathsf T}M(s)^n\mathbf 1
+ =e^{nP(s)+o(n)}.
+\]
+事实上，可以用一个正右特征向量的正倍数从上下两侧来控制最右端的向量。因此 $P=\lim_n n^{-1}\log Z_n$，由 Hölder 不等式它是凸的。把所有权数字取补，并把每个状态 $a$ 换成 $K-a$，得到 $P(s)=Ks+P(-s)$。$s=0$ 时的行和给出 $P(0)=k\log p$。当 $s\to-\infty$ 时，列 $b>0$ 中的元素趋于零；极限矩阵在第零行有第一列元素 $M_{00}=D$（其他行也有非负元素），所以其谱半径趋于 $D$，且 $P(s)\to\log D$。因此 $P'$ 在两端有极限 $0$ 与 $K$：由凸性，左极限存在；它不可能为正，因为 $P$ 在 $-\infty$ 处有有限极限；对称性给出 $+\infty$ 处的极限 $K$。所以每个 $0<\alpha<K$ 都等于某个有限 $s$ 处的 $P'(s)$，而这个 $s$ 极小化 $P(s)-s\alpha$。
+
+\emph{上界。} 对固定 $\delta>0$，满足 $|S_n-n\alpha|\le n\delta$ 的带标号路径个数至多为
+\[
+ Z_n(s)\exp\{n(-s\alpha+|s|\delta)\}.
+\]
+每条路径确定一个直径为 $\sqrt{k}\,p^{-n}$ 的网格立方体。对每个 $N$，这些立方体在每个这样的尺度上覆盖了所有对每个 $n\ge N$ 都满足容差的点。对 $N$ 取可数并，然后对固定 $s$ 令 $\delta\downarrow0$，就把维数上界控制在 $(P(s)-s\alpha)/\log p$。
+
+\emph{按小数位顺序构造测度。} 固定内部的 $\alpha=P'(s)$。令 $l,r$ 为 $M(s)$ 的正的左、右特征向量，并归一化 $l^{\mathsf T}r=1$。初始 $c_0$ 服从分布 $\pi_b=l_br_b$。从 $c_{j-1}=b$ 出发，以概率
+\[
+ \frac{e^{sb}l_a}{\lambda(s)l_b}.
+\]
+选择 $c_j=a$ 以及一个特定的相容数字向量 $d_j$。利用左特征向量方程，对 $a$ 与 $M_{ab}$ 个标签求和得到一；右特征向量方程给出平稳性。对特征值方程求导得 $P'(s)=l^{\mathsf T}M'(s)r/\lambda(s)=\sum_b b\pi_b$。这个有限状态链不可约，遍历定理给出 $S_n/n\to\alpha$。特别地，状态零处的零标签自环几乎必然出现无穷多次：带标签边的链也是有限且不可约的，而这条边的概率为正。
+
+为检验这些标签确实表示所述的进位，令 $z_j=|d_j|_1+c_j-pc_{j-1}\in\{0,\ldots,p-1\}$。伸缩求和给出
+\[
+ \sum_{i\ge1}p^{-i}|d_{j+i}|_1=c_j+\sum_{i\ge1}p^{-i}z_{j+i}.
+\]
+反复出现的零自环防止任何坐标或 $z$ 数字的尾部最终为 $p-1$。因此左端是各小数部分之和，而最后一个级数严格小于一。取整即同时对所有 $j$ 证明了一致性。
+
+\emph{投影。} 长度为 $n$ 的带标号路径柱的概率为 $\pi_{c_0}(l_{c_n}/l_{c_0})\exp(sS_n-nP(s))$。其负对数概率除以 $n$ 几乎必然收敛到 $h=P(s)-s\alpha$。对任意 $0<\varepsilon<h$，在投影\emph{之前}把路径分布限制到一个正质量的集合上，该集合由平均为 $\alpha$ 的相容典范路径组成，且其中每个长度为 $n\ge N$ 的前缀的概率至多为 $\exp(-n(h-\varepsilon))$。这样的 $N$ 由几乎必然收敛性存在。归一化这一限制，并把它映到数字级数。每个半开网格立方体固定其数字词，而对 $c_n$ 的 $k$ 个可能取值中的每一个，递推都确定整条前面的路径。因此一个立方体的质量至多为 $Ck\exp(-n(h-\varepsilon))$，其中 $C$ 是归一化因子。半径为 $p^{-n}$ 的球至多与 $4^k$ 个立方体相交。与定理~\ref{thm:multi} 的证明一样，这给出维数下界 $(h-\varepsilon)/\log p$。令 $\varepsilon\downarrow0$（若 $h=0$，该界自动成立）。
+
+\emph{端点。} 归一化之前，零处的下确界为 $\log D$，因为 $P$ 单调不减；对称性给出另一个端点。把状态固定为恒等于 $0$ 或 $K$，并独立均匀地选取自环标签。由互补性，两种情形下都有 $D$ 个标签。在零处，全零标签出现无穷多次。在 $K$ 处，标签的各坐标和至少为 $K(p-1)$；对每个坐标，使该位数字为零而其余位全为 $p-1$ 的标签出现无穷多次。它有 $z_j=0$。因此在两种情形下，伸缩论证都几乎必然给出典范坐标与真正的进位。每个词的质量至多为 $D^{-n}$，由同样的球估计给出维数至少为 $\log_pD$。
+
+最后，仿射函数的下确界是凹且上半连续的；凹性通过与弦比较，给出端点处互补的单侧下极限。对称性由 $P$ 的对称性推出。取 $s=0$ 给出上界 $k$，且等号成立当且仅当 $P'(0)=\alpha$，即 $\alpha=K/2$。当 $p^m\ge k$ 时，相似变换 $x\mapsto p^{-m}x$ 只插入有限多个前导列，并把整个立方体放进单纯形中。这就证明了关于单纯形的断言。
+\end{proof}
+
+\begin{corollary}[两个加数]\label{thm:spec}
+写 $f_p=F_{p,2}$，$T=p(p+1)/2$，$U=p(p-1)/2$ 以及 $H(x)=-x\log x-(1-x)\log(1-x)$，其中 $0\log0=0$。则
+\[
+ M(s)=\begin{pmatrix}T&Ue^s\\ U&Te^s\end{pmatrix},\qquad
+ f_p(\alpha)=\frac1{\log p}\max_{0\le\rho\le\min(\alpha,1-\alpha)}g_\alpha(\rho),
+\]
+其中零权重的项按零解释，
+\[
+ g_\alpha(\rho)=\alpha H(\rho/\alpha)+(1-\alpha)H(\rho/(1-\alpha))
+ +2\rho\log U+(1-2\rho)\log T.
+\]
+最大值点为 $\rho^*=(\sqrt{1+4\kappa\alpha(1-\alpha)}-1)/(2\kappa)$，其中 $\kappa=4p/(p-1)^2$。
+\end{corollary}
+
+\begin{proof}
+计数数字对即得所展示的矩阵。对内部的 $\alpha$，使用定理~\ref{thm:spec-geo} 中的平稳分布。两个有向切换流相等，设各为 $\rho$，因为两个边缘分布都是 $(1-\alpha,\alpha)$。由平稳性，一次带标号转移的平均负对数概率等于 $P(s)-s\alpha$。先对下一个状态条件化，再对均匀标签条件化，得到与 $g_\alpha(\rho)$ 相同的平均。两个切换概率之积除以两个保持概率之积等于 $(U/T)^2$，因为倾斜因子与特征向量因子相消。因此
+\[
+ (\alpha-\rho)(1-\alpha-\rho)=(T/U)^2\rho^2.
+\]
+这恰好就是 $g'_\alpha(\rho)=0$，因为导数正是 $U^2(\alpha-\rho)(1-\alpha-\rho)/(T^2\rho^2)$ 的对数。它从 $+\infty$ 严格递减到 $-\infty$。解这个二次方程即得所述的根。在两个端点处，唯一的选择是 $\rho=0$，且 $g_\alpha(0)=\log T$，符合要求。
+\end{proof}

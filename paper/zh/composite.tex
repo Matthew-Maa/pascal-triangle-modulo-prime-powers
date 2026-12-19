@@ -1,0 +1,155 @@
+\section{合数模：有限图形及其极限}\label{sec:composite}
+
+设 $M=\prod_{i=1}^r q_i$，其中 $q_i=p_i^{e_i}$，$p_1<\cdots<p_r=P$ 为互不相同的素数。沿用第~\ref{sec:shapes}~节的有限图形
+\[
+ F_M(N)=\{(a/N,b/N):(a,b)\in\Omega_M,\ a+b<N\}
+\]
+（这就是在严格截断 $a+b<N$ 下重标度后的有限图形。）归一化后的紧集都是固定三角形 $\Delta_1$ 的子集。
+
+由于被 $M$ 整除等价于被每个 $q_i$ 整除，
+\begin{equation}\label{eq:Omega-union}
+ \Omega_M=\bigcup_{i=1}^r\Omega_{q_i},\qquad F_M(N)=\bigcup_{i=1}^rF_{q_i}(N).
+\end{equation}
+第二个等式对每个 $N$ 成立；因此取 Hausdorff 极限与取有限并相容。
+
+\begin{proposition}[有限图形的收敛]\label{prop:limit}
+对素数幂 $q=p^e$ 与 $N\ge1$，令 $t_p(N)=Np^{-\lfloor\log_p N\rfloor}\in[1,p)$。则
+\[
+ F_q(N)\subset\Phi_q(t_p(N)),\qquad \dH(F_q(N),\Phi_q(t_p(N)))\le2/N,
+\]
+且 $t\mapsto\Phi_q(t)$ 在 Hausdorff 度量下连续。
+
+因此，对每个序列 $N_j\to\infty$，存在子列与点 $t_i\in[1,p_i)$，使得
+\begin{equation}\label{eq:composite-limit}
+ F_M(N_j)\longrightarrow\Psi(t_1,\ldots,t_r):=\bigcup_{i=1}^r\Phi_{q_i}(t_i),
+ \qquad
+ \dH(F_{q_i}(N_j),\Phi_{q_i}(t_i))\longrightarrow0 .
+\end{equation}
+反过来，子列的极限必定具有这种形式。
+\end{proposition}
+\begin{proof}
+估计已在第~\ref{sec:shapes}~节（命题~\ref{prop:finite}）证明；连续性由定理~\ref{thm:lip} 与 $\Phi_q(pt)=\Phi_q(t)$ 得出。为证第二个论断，令 $t_i(N)=t_{p_i}(N)\in[1,p_i)$。乘积 $\prod_i[1,p_i]$ 是紧的。取子列后，对每个 $i$ 有 $t_i(N_j)\to\tau_i\in[1,p_i]$。若某个 $\tau_i=p_i$，把它换成 $1$，并利用 $\Phi_{q_i}(p_i)=\Phi_{q_i}(1)$。此时 $t_i=\tau_i$ 即满足要求。事实上，Hausdorff 度量中的三角不等式给出
+\[
+ \dH(F_M(N_j),\Psi(t_1,\ldots,t_r))
+ \le\max_i\dH(F_{q_i}(N_j),\Phi_{q_i}(t_i)),
+\]
+它趋于零。最后一个论断是对任意收敛子列作同样的紧性论证。
+\end{proof}
+
+当 $r=2$ 时，每对相位都能取到。记 $t\in[1,p_1)$，$s\in[1,p_2)$。由于 $\log p_1/\log p_2$ 是无理数（否则存在正整数 $a,b$ 使 $p_1^a=p_2^b$），克罗内克定理给出实数 $u_j\to\infty$，使
+\[
+ u_j/\log p_1\equiv\log_{p_1}t\pmod1,\qquad
+ u_j/\log p_2\equiv\log_{p_2}s\pmod1
+\]
+沿某个序列渐近成立。取 $N_j=\lfloor e^{u_j}\rfloor$，并利用 $\log_{p_i}N_j=u_j/\log p_i+o(1)$，即得所需收敛性。
+
+\subsection{有限并的竖直纤维}
+
+对紧集 $K\subset\R^2$，$X(K)$ 表示 $K$ 中包含的非退化竖直线段的横坐标集合。我们需要下面这个初等事实。
+
+\begin{lemma}\label{lem:Xunion}
+若 $A,B\subset\R^2$ 都是闭集，则 $X(A\cup B)=X(A)\cup X(B)$。
+\end{lemma}
+\begin{proof}
+一个包含关系是显然的。设 $S=\{x\}\times[y_1,y_2]$ 是 $A\cup B$ 中的非退化线段，且 $S\not\subset A$。则 $S\setminus A$ 是区间 $S$ 的非空相对开子集。它包含一个正长度的区间。该区间中每一点都属于 $B$，所以 $B$ 包含一条横坐标为 $x$ 的非退化竖直线段。因此 $x\in X(B)$。
+\end{proof}
+
+\begin{proposition}[复原参数]\label{prop:recover}
+设 $t_i\in[1,p_i)$，并令
+\[
+ S_i=t_i^{-1}\Z[1/p_i]\cap[0,1),\qquad
+ \Psi(t_1,\ldots,t_r)=\bigcup_{i=1}^r\Phi_{p_i^{e_i}}(t_i).
+\]
+则 $X(\Psi)=\bigcup_i S_i$，且元组 $(t_1,\ldots,t_r)$ 由 $\Psi$ 唯一确定。从紧环面 $\prod_i\R/\log p_i\,\Z$ 到配备 Hausdorff 度量的紧子集空间的映射连续且单射，因而是拓扑嵌入。
+\end{proposition}
+\begin{proof}
+由命题~\ref{prop:fibre}，$\Phi_{p_i^{e_i}}(t_i)$ 的纤维支撑为 $S_i$。把引理~\ref{lem:Xunion} 对有限并归纳，即得 $X(\Psi)=\bigcup_i S_i$。
+
+固定 $i$ 与 $x\in(0,1)$。我们断言
+\begin{equation}\label{eq:saturation}
+ x\in S_i\quad\Longleftrightarrow\quad xp_i^{-n}\in X(\Psi)\ \text{对每个 }n\ge0.
+\end{equation}
+前向蕴涵成立，因为 $S_i$ 对除以 $p_i$ 封闭，且它的所有点都在 $X(\Psi)$ 中。反之，设 $x\notin S_i$。由于 $x\in X(\Psi)$ 且 $x>0$，存在 $j\ne i$ 使 $x\in S_j$。对固定的 $k\ne i$，考虑满足 $xp_i^{-n}\in S_k=t_k^{-1}\Z[1/p_k]$ 的 $n\ge0$；等价地，$z_k:=xt_k$ 满足 $z_kp_i^{-n}\in G_k:=\Z[1/p_k]$。若对某个 $n$ 成立，则 $z_k\in G_k$（乘以 $p_i^n$）。当 $z_k\in G_k$ 时，这样的 $n$ 只有有限多个，因为 $p_i$ 在 $G_k$ 中不可逆：$G_k$ 的每个非零元都是 $p_k$ 的幂乘以一个整数，其 $p_i$-进赋值是一个非负整数，每除以一次 $p_i$ 就减一。而 $xp_i^{-n}$ 也不可能属于 $S_i$，否则会推出 $x\in S_i$。满足 $k\ne i$ 的 $k$ 只有有限多个，所以对充分大的 $n$，$xp_i^{-n}\notin\bigcup_kS_k=X(\Psi)$。这证明了~\eqref{eq:saturation}。
+
+因此 $S_i$ 由 $X(\Psi)$ 确定。事实上，它由 $S_i\cap(0,1)$ 确定：对每个大到使 $t_i^{-1}p_i^{-N}<1$ 的整数 $N$，数 $t_i^{-1}p_i^{-N}$ 属于这个交；而且只要 $N\ge K$，$S_i$ 的任意元素 $t_i^{-1}ap_i^{-K}$ 都是 $t_i^{-1}p_i^{-N}$ 的整数倍（针对眼前这个元素取足够大的 $N$ 即可）。
+
+若还有 $\Psi(t_1',\ldots,t_r')=\Psi(t_1,\ldots,t_r)$，则对每个 $i$ 有 $S_i=S_i'$。于是，$S_i$ 与 $S_i'$ 生成的加法群相同，即 $t_i^{-1}G_i=t_i'^{-1}G_i$；下面的单位论证只用到这一关于群的断言。因此 $\lambda=t_i'/t_i$ 满足 $\lambda G_i=G_i$。$\Z[1/p_i]$ 的正单位都是 $p_i$ 的幂，所以 $\lambda=p_i^k$，其中 $k\in\Z$。由于 $t_i,t_i'\in[1,p_i)$，该比值落在 $(1/p_i,p_i)$ 中，迫使 $k=0$，故 $t_i'=t_i$。
+
+连续性由每个因子的连续性得出。事实上，两个有限并之间的 Hausdorff 距离至多为对应成员之间距离的最大值：
+\[
+ \dH\Bigl(\bigcup_i A_i,\bigcup_i B_i\Bigr)\le\max_i\dH(A_i,B_i).
+\]
+从紧空间到度量空间的连续单射是到其像上的同胚。这就证明了本命题以及下面的定理~\ref{thm:composite}。
+\end{proof}
+
+\begin{theorem}[合数模]\label{thm:composite}
+设 $p_1,\ldots,p_r$ 为互不相同的素数，$e_1,\ldots,e_r\ge1$，$M=\prod_i p_i^{e_i}$。重标度图形 $F_M(N)$ 的任意子列的 Hausdorff 极限都具有形式
+\[
+ \Psi(t_1,\ldots,t_r)=\bigcup_{i=1}^r\Phi_{p_i^{e_i}}(t_i),\qquad t_i\in[1,p_i).
+\]
+映射 $(t_1,\ldots,t_r)\mapsto\Psi$ 是单射，且在紧环面 $\prod_i\R/\log p_i\,\Z$ 上诱导的映射是拓扑嵌入。当 $r=2$ 时，每对相位都沿某个子列出现。
+\end{theorem}
+\begin{proof}
+这是命题~\ref{prop:recover} 与命题~\ref{prop:limit} 的收敛性陈述合在一起的结果。
+\end{proof}
+
+\subsection{极限集的维数}
+
+下一个结果表明，极限相位的歧义不影响这两种维数中的任何一种。
+
+\begin{proposition}[一个极限的维数]\label{prop:limitdim}
+对每个 $i$、每个 $e_i\ge1$、每个 $t_i\in[1,p_i)$，以及每个如上形式的有限并
+$\Psi=\bigcup_{i=1}^r\Phi_{p_i^{e_i}}(t_i)$，
+\[
+ \dimH\Psi=\dimB\Psi=\log_P\frac{P(P+1)}2,
+\]
+其中 $P=\max_i p_i$，$\dimB$ 表示上盒计数维数。
+\end{proposition}
+\begin{proof}
+\emph{单个素数幂的下界。} 令 $T_p=p(p+1)/2$。令 $\mathcal D$ 为满足 $a+b\le p-1$ 的数字对 $(a,b)\in\{0,\ldots,p-1\}^2$ 的集合；它有 $T_p$ 个元素。数字盒
+\[
+ K_p=\Bigl\{\Bigl(\sum_{j\ge1}a_jp^{-j},\sum_{j\ge1}b_jp^{-j}\Bigr):(a_j,b_j)\in\mathcal D\Bigr\}
+\]
+是紧的，并且包含在 $\Lambda_{p^e}\cap\Delta_1$ 中：截断没有进位，因此赋值为 $0<e$。当 $t_i\ge1$ 时它也在 $\Delta_{t_i}$ 中。因此 $t_i^{-1}K_p\subset\Phi_{p_i^{e_i}}(t_i)$。
+
+给 $\mathcal D$ 上每个长度为 $n$ 的词赋予概率 $T_p^{-n}$。半径为 $p^{-n}$ 的球至多与固定个数（例如 $4^2$ 个）边长为 $p^{-n}$ 的网格正方形相交，而在相邻网格尺寸之间过渡就给出球上的 Frostman 界。与第~\ref{sec:converse}~节相同的五倍覆盖论证（现在用正方形）给出 $\dimH K_p\ge\log_pT_p$。反向不等式由每一层用 $T_p^n$ 个边长为 $p^{-n}$ 的闭正方形覆盖得到。因此 $\dimH K_p=\log_pT_p$，而缩放保持维数。于是
+\[
+ \dimH\Phi_{p_i^{e_i}}(t_i)\ge\log_{p_i}T_{p_i}=\beta(p_i).
+\]
+
+\emph{单个素数幂的上界。} 令 $q=p^e$，$x,y\in\Lambda_q\cap\Delta_t$，其中 $1\le t<p$。由数字引理（引理~\ref{lem:digits}），把个位记为位置 $0$，一点的前 $n$ 个小数位数字对必是那些在这 $n$ 列中至多有 $e-1$ 列传出 $1$ 的数字对；任何数字和至少为 $p$ 的列，无论传入进位是什么，都会传出进位。数字和至多为 $p-1$ 的列有 $T_p$ 种可能，其余列有 $p^2-T_p$ 种。个位数字只贡献一个固定因子。因此，覆盖 $\Lambda_q\cap\Delta_t$ 所需的边长为 $p^{-n}$ 的闭网格正方形个数至多为
+\[
+ C_{p,e}\sum_{j=0}^{\min(n,e-1)}\binom nj(p^2-T_p)^jT_p^{n-j}
+ \le C'_{p,e}\,n^{e-1}T_p^n .
+\]
+它们的并也覆盖闭包，因为这个覆盖由有限个闭正方形组成。因此
+\[
+ \overline{\dim}_B(\Lambda_q\cap\Delta_t)\le\log_pT_p,\qquad
+ \dimH(\Lambda_q\cap\Delta_t)\le\log_pT_p.
+\]
+乘以 $t^{-1}$ 给出 $\Phi_q(t)$ 的相同上界。结合下界即得
+\[
+ \dimH\Phi_{p_i^{e_i}}(t_i)=\overline{\dim}_B\Phi_{p_i^{e_i}}(t_i)=\beta(p_i).
+\]
+
+\emph{有限并。} 对 Hausdorff 维数，有限并的维数等于各成员维数的最大值。由于 $\beta$ 严格递增（引理~\ref{lem:betainc}），关于 $i$ 的最大值是 $\beta(P)$。对盒维数，分别覆盖每个成员即得
+\[
+ \overline{\dim}_B\Psi\le\max_i\overline{\dim}_B\Phi_{p_i^{e_i}}(t_i)=\beta(P).
+\]
+反过来，$\Psi$ 包含 $\Phi_{p_r^{e_r}}(t_r)$，而覆盖数在包含关系下单调，所以 $\overline{\dim}_B\Psi\ge\beta(P)$。这就证明了关于上盒维数与 Hausdorff 维数的论断。由于对每个有界集都有 $\dimH\le\underline{\dim}_B\le\overline{\dim}_B$，下盒维数也等于 $\beta(P)$。
+\end{proof}
+
+\begin{theorem}[增长维数与 Reiter 预测的值]\label{thm:growth-reiter}
+设 $P$ 为 $M$ 的最大素因子，$A_M(N)$ 如第~\ref{sec:setup}~节所定义。则
+\[
+ \lim_{N\to\infty}\frac{\log A_M(N)}{\log N}=\log_P\frac{P(P+1)}2=\beta(P).
+\]
+此外，定理~\ref{thm:composite} 中的每个极限集的 Hausdorff 维数与上盒维数都等于 $\beta(P)$。
+\end{theorem}
+\begin{proof}
+第一个论断是定理~\ref{thm:growth}；第二个论断是命题~\ref{prop:limitdim}。
+\end{proof}
+
+\begin{remark}[与 Reiter 猜想的关系]\label{rem:reiter}
+Reiter \cite[第~5 节]{Reiter} 用三角形覆盖对素数模构造了一个极限紧集，计算了它的盒计数维数，并猜想合数模给出对应于其最大素因子的维数。该文没有为一般合数模指定单一的重标度方案。定理~\ref{thm:growth-reiter} 证明了所预测的值，既针对子格点计数指数，也针对有限图形 $F_M(N)$ 的每个 Hausdorff 子列极限的 Hausdorff 维数与上盒维数。
+\end{remark}

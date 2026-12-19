@@ -1,0 +1,258 @@
+\section{按进位计数}\label{sec:setup}
+
+杨辉三角第 $n$ 行第 $a$ 列的元素是 $\binom na$，两个下标都从零开始；令 $b=n-a$。于是前 $N$ 行对应格点 $a,b\ge0$，$a+b<N$。记 $\N=\{0,1,2,\dots\}$；除非特别说明底数，对数均取自然对数。
+
+对整数 $q\ge2$，令
+\[
+ \Omega_q=\Bigl\{(a,b)\in\N^2:\ q\nmid\binom{a+b}{a}\Bigr\},\qquad
+ A_q(N)=\#\bigl\{(a,b)\in\Omega_q:\ a+b<N\bigr\}.
+\]
+
+\begin{theorem}[Reiter]\label{thm:growth}
+设 $M=p_1^{e_1}\cdots p_r^{e_r}$，其中 $p_1,\dots,p_r$ 是互不相同的素数，$e_i\ge1$；记 $P$ 为其中最大的素数。则
+\[
+ \lim_{N\to\infty}\frac{\log A_M(N)}{\log N}=\log_P\frac{P(P+1)}2.
+\]
+\end{theorem}
+
+对素数 $p$ 记
+\[
+ \beta(p)=\log_p\frac{p(p+1)}2=1+\log_p\frac{p+1}2 .
+\]
+
+\subsection*{预备}
+
+对素数 $p$ 与正整数 $m$，记 $v_p(m)$ 为满足 $p^h\mid m$ 的最大 $h\in\N$；约定 $v_p(1)=0$。每个 $n\in\N$ 有唯一的展开
+\[
+ n=\sum_{i\ge0}n_ip^i,\qquad n_i\in\{0,1,\dots,p-1\},
+\]
+其中只有有限多个 $n_i$ 非零；记 $s_p(n)=\sum_i n_i$。由 Legendre 公式与 Kummer 定理~\cite{Kummer}，
+\[
+ v_p(n!)=\sum_{h\ge1}\Bigl\lfloor\frac{n}{p^h}\Bigr\rfloor=\frac{n-s_p(n)}{p-1},\qquad
+ v_p\binom{a+b}{a}=\frac{s_p(a)+s_p(b)-s_p(a+b)}{p-1},
+\]
+后者正是 $a$ 与 $b$ 在 $p$ 进制相加时的进位次数。
+
+具体地，记 $c_i$ 为从第 $i$ 位进到第 $i+1$ 位的进位，并令 $c_{-1}=0$；记 $n_i$ 为 $n=a+b$ 在第 $i$ 位的数字。则
+\[
+ a_i+b_i+c_{i-1}=n_i+p\,c_i,\qquad c_i=\Bigl\lfloor\frac{a_i+b_i+c_{i-1}}{p}\Bigr\rfloor\in\{0,1\}.
+\]
+于是 $(a,b)\in\Omega_{p^e}$ 当且仅当 $a$ 与 $b$ 相加时的进位次数不超过 $e-1$。
+
+\section{模素数}\label{sec:prime}
+
+令
+\[
+ T=T_p=\frac{p(p+1)}2,\qquad U=U_p=\frac{p(p-1)}2 .
+\]
+
+\begin{lemma}\label{lem:nocarry}
+设 $p$ 为素数。满足 $0\le x,y\le p-1$ 且 $x+y\le p-1$ 的有序对 $(x,y)$ 有 $T$ 个。
+\end{lemma}
+
+\begin{proof}
+对固定的和 $s\in\{0,\dots,p-1\}$，满足 $x+y=s$ 的有序对 $(x,y)$ 有 $s+1$ 个。所以总数为
+\[
+ \sum_{s=0}^{p-1}(s+1)=1+2+\cdots+p=\frac{p(p+1)}2=T. \qedhere
+\]
+\end{proof}
+
+\begin{proposition}\label{prop:primecount}
+对每个 $k\in\N$，$A_p(p^k)=T^k$。
+\end{proposition}
+
+\begin{proof}
+由 $a+b<p^k$ 得 $a,b<p^k$，故 $a$ 与 $b$ 各有 $k$ 位 $p$ 进制数字（允许前导零）。由 Kummer 定理，需要所有进位为零。从进位 $0$ 出发，这等价于逐位有 $a_i+b_i\le p-1$；反之这些不等式推出所有 $c_i=0$。由引理~\ref{lem:nocarry}，$k$ 个位置各有 $T$ 种选择，彼此独立。数字串唯一确定 $(a,b)$，每个 $(a,b)$ 也这样得到。$k=0$ 时，空数字串给出 $(0,0)$。
+\end{proof}
+
+对 $k\ge1$，这给出 $\log A_p(p^k)/\log(p^k)=\beta(p)$。为允许进位，把进位的两个可能值作为状态保留。
+
+
+\section{模素数幂}\label{sec:pp}
+
+固定 $e,k\ge1$。设 $a,b<p^k$，其 $p$ 进制数字为 $a_0,\dots,a_{k-1}$ 与 $b_0,\dots,b_{k-1}$。
+
+\subsection{进位串}
+
+设 $c_0,\dots,c_{k-1}\in\{0,1\}$ 是 $a$ 与 $b$ 相加的进位，即 $c_i$ 是从第 $i$ 位进到第 $i+1$ 位的进位，并令 $c_{-1}=0$。$a+b$ 在第 $k$ 位的数字就是 $c_{k-1}$，所以
+\[
+ a+b<p^k\quad\Longleftrightarrow\quad c_{k-1}=0.
+\]
+进位次数为 $j:=\sum_{i=0}^{k-1}c_i$。由 Kummer 定理，
+\[
+ p^e\nmid\binom{a+b}{a}\quad\Longleftrightarrow\quad j\le e-1.
+\]
+
+\subsection{给定转移的数字对个数}
+
+\begin{lemma}\label{lem:transition}
+设 $x,y\in\{0,\dots,p-1\}$，$c\in\{0,1\}$ 是进来的进位，$c'=\lfloor(x+y+c)/p\rfloor$ 是出去的进位。四种转移对应的数字对 $(x,y)$ 的个数如下：
+\begin{center}
+\begin{tabular}{c|c|c}
+$(c,c')$ & 条件 & 数字对个数\\ \hline
+$(0,0)$ & $x+y\le p-1$ & $T=\dfrac{p(p+1)}{2}$\\[1mm]
+$(0,1)$ & $x+y\ge p$ & $U=\dfrac{p(p-1)}{2}$\\[1mm]
+$(1,0)$ & $x+y\le p-2$ & $U$\\[1mm]
+$(1,1)$ & $x+y\ge p-1$ & $T$
+\end{tabular}
+\end{center}
+\end{lemma}
+
+\begin{proof}
+$(0,0)$ 即引理~\ref{lem:nocarry}。对 $(1,0)$，条件是 $x+y\le p-2$，个数为 $\sum_{s=0}^{p-2}(s+1)=1+\cdots+(p-1)=U$。对 $(0,1)$，要求 $x+y\ge p$，在全部 $p^2$ 对中排除 $(0,0)$ 的 $T$ 对：$p^2-T=U$。对 $(1,1)$，要求 $x+y\ge p-1$，排除 $(1,0)$ 的 $U$ 对：$p^2-U=T$。
+\end{proof}
+
+\subsection{进位串的权}
+
+\begin{lemma}\label{lem:pattern}
+设 $c=(c_0,\dots,c_{k-1})\in\{0,1\}^k$，$c_{k-1}=0$，并令 $c_{-1}=0$。记
+\[
+ s(c)=\#\{i\in\{0,\dots,k-1\}:\ c_i\ne c_{i-1}\}.
+\]
+则恰有 $U^{s(c)}T^{k-s(c)}$ 对 $(a,b)$（$0\le a,b<p^k$）产生进位串 $c$。
+\end{lemma}
+
+\begin{proof}
+给定 $c$，第 $i$ 位的数字对 $(a_i,b_i)$ 须满足 $\lfloor(a_i+b_i+c_{i-1})/p\rfloor=c_i$。这是引理~\ref{lem:transition} 的四种转移之一：$c_i=c_{i-1}$ 时有 $T$ 种选择，$c_i\ne c_{i-1}$ 时有 $U$ 种选择。各位相互独立，故总数为 $U^{s(c)}T^{k-s(c)}$。
+\end{proof}
+
+\subsection{数进位串}
+
+\begin{lemma}\label{lem:strcount}
+满足 $c_{-1}=0$、$c_{k-1}=0$、恰有 $j\ge1$ 个 $1$、且这些 $1$ 排成 $r$ 段的串 $c_0,\dots,c_{k-1}\in\{0,1\}$ 的个数为
+\[
+ \binom{j-1}{r-1}\binom{k-j}{r}.
+\]
+\end{lemma}
+
+\begin{proof}
+记各段长度为 $l_1,\dots,l_r\ge1$。则 $l_1+\cdots+l_r=j$；在 $j$ 个 $1$ 之间的 $j-1$ 条缝里选 $r-1$ 条断开，得到 $\binom{j-1}{r-1}$ 组 $(l_1,\dots,l_r)$。
+
+$j$ 个 $1$ 留下 $k-j$ 个 $0$。设第一个 $1$ 段之前有 $z_0\ge0$ 个 $0$，第 $i$ 段与第 $i+1$ 段之间有 $z_i\ge1$ 个 ($1\le i\le r-1$)，最后一段之后有 $z_r\ge1$ 个。最后一个不等式成立是因为串以 $c_{k-1}=0$ 结尾。于是 $z_0+\cdots+z_r=k-j$。令 $z_i'=z_i-1$（$1\le i\le r$），得到 $r+1$ 个非负整数 $z_0,z_1',\dots,z_r'$，和为 $k-j-r$。其个数为
+\[
+ \binom{(k-j-r)+(r+1)-1}{(r+1)-1}=\binom{k-j}{r}.
+\]
+两处相乘即得结论。特别地，$k-j\ge r$。
+\end{proof}
+
+有 $j$ 个 $1$、$r$ 段的串满足 $s(c)=2r$：由于 $c_{-1}=0$ 且 $c_{k-1}=0$，每段都以一次 $0\to1$ 切换开始、以一次 $1\to0$ 切换结束。
+
+\subsection{幂次行上的精确计数}
+
+\begin{proposition}\label{prop:mass}
+对每个 $k\ge1$，
+\begin{equation}\label{eq:Se}
+ A_{p^e}(p^k)=T^k+\sum_{j=1}^{e-1}\sum_{r=1}^{j}
+ \binom{j-1}{r-1}\binom{k-j}{r}U^{2r}T^{k-2r},
+\end{equation}
+其中当 $k-j<r$ 时 $(j,r)$ 项定义为 $0$。
+\end{proposition}
+
+\begin{proof}
+进位串是满足 $c_{-1}=0$、$c_{k-1}=0$ 且至多有 $e-1$ 个 $1$ 的串 $c_0\cdots c_{k-1}$。由引理~\ref{lem:pattern}，它的权为 $U^{s(c)}T^{k-s(c)}$，其中 $s(c)$ 是满足 $c_i\ne c_{i-1}$ 的下标 $i$ 的个数。设 $1$ 的个数为 $j$，段数为 $r$。
+
+全零串对 $A_{p^e}(p^k)$ 贡献 $T^k$。固定 $j\ge1$；则 $j\le e-1$，且由于 $c_{k-1}=0$ 有 $j\le k-1$。再固定 $r\ge1$。由引理~\ref{lem:strcount}，这种 $j,r$ 的串有 $\binom{j-1}{r-1}\binom{k-j}{r}$ 个，每个满足 $s(c)=2r$。故这一类的贡献为
+\[
+ \binom{j-1}{r-1}\binom{k-j}{r}U^{2r}T^{k-2r}.
+\]
+对 $j,r$ 求和并加上 $T^k$，即得~\eqref{eq:Se}。\end{proof}
+
+\subsection{多项式界}
+
+\begin{lemma}\label{lem:polybound}
+存在只依赖 $p$ 与 $e$ 的常数 $C_e$，使对一切 $k\ge1$ 有
+\[
+ T^k\ \le\ A_{p^e}(p^k)\ \le\ C_e\,k^{e-1}T^k .
+\]
+\end{lemma}
+
+\begin{proof}
+下界来自 $A_{p^e}(p^k)\ge A_p(p^k)=T^k$。对上界，\eqref{eq:Se} 中每项非负，且
+\[
+ \binom{k-j}{r}\le k^r\le k^{e-1},\qquad
+ \binom{j-1}{r-1}\le2^{j-1}\le2^{e-1},\qquad
+ U^{2r}T^{k-2r}\le T^k .
+\]
+至多有 $1+\frac{e(e+1)}2$ 项，所以
+\[
+ A_{p^e}(p^k)\le T^k\Bigl[1+\frac{e(e+1)}2\,2^{e-1}k^{e-1}\Bigr]\le C_e k^{e-1}T^k .
+\]
+\end{proof}
+
+\subsection{过渡到一般行截断}
+
+\begin{corollary}\label{cor:primepower}
+对固定的素数 $p$ 与整数 $e\ge1$，
+\[
+ \lim_{N\to\infty}\frac{\log A_{p^e}(N)}{\log N}=\beta(p).
+\]
+\end{corollary}
+
+\begin{proof}
+$A_{p^e}(N)$ 关于 $N$ 单调不减。任给 $N\ge1$，取 $k$ 使 $p^k\le N<p^{k+1}$（即 $k=\lfloor\log_pN\rfloor$）。则
+\[
+ A_{p^e}(p^k)\le A_{p^e}(N)\le A_{p^e}(p^{k+1}).
+\]
+由引理~\ref{lem:polybound}，
+\[
+ T^k\le A_{p^e}(N)\le C_e(k+1)^{e-1}T^{k+1}.
+\]
+取对数并除以 $\log N$。由
+\[
+ \frac{k\log p}{\log N}\ge\frac{\log N-\log p}{\log N}\to1,\qquad
+ \frac{(k+1)\log p}{\log N}\le\frac{\log N+\log p}{\log N}\to1,
+\]
+得到 $\log T^k/\log N\to\log T/\log p=\beta(p)$ 与 $\log T^{k+1}/\log N\to\beta(p)$。又因 $k+1\le N$，有 $\log\bigl(C_e(k+1)^{e-1}\bigr)/\log N\to0$。比较两边即得结论。
+\end{proof}
+
+
+\section{一般模数}\label{sec:modulus}
+
+设 $M=p_1^{e_1}\cdots p_r^{e_r}$，其中 $p_i$ 为互不相同的素数，$e_i\ge1$。
+
+\begin{lemma}\label{lem:split}
+$M\mid\binom{a+b}{a}$ 当且仅当对每个 $i$ 有 $p_i^{e_i}\mid\binom{a+b}{a}$。
+\end{lemma}
+
+\begin{proof}
+$\Rightarrow$ 方向是显然的。反之，各 $p_i^{e_i}$ 两两互素；若它们都整除一个整数，则其乘积 $M$ 也整除该整数。
+\end{proof}
+
+取补集，
+\[
+ \Omega_M=\bigcup_{i=1}^{r}\Omega_{p_i^{e_i}},\qquad
+ \max_i A_{p_i^{e_i}}(N)\le A_M(N)\le\sum_{i=1}^{r}A_{p_i^{e_i}}(N).
+\]
+
+\begin{lemma}\label{lem:betainc}
+函数 $\beta(x)=1+\log((x+1)/2)/\log x$ 在 $x>1$ 上严格递增。
+\end{lemma}
+
+\begin{proof}
+记 $F(x)=\log\frac{x+1}{2}/\log x$。其导数为
+\[
+ F'(x)=\frac{\frac1{x+1}\log x-\frac1x\log\frac{x+1}{2}}{(\log x)^2}.
+\]
+乘以 $x(x+1)$ 后，分子为
+\[
+ A(x)=x\log x-(x+1)\log\frac{x+1}{2}.
+\]
+现在 $A(2)=2\log2-3\log\frac32=\log\frac{32}{27}>0$，且
+\[
+ A'(x)=(\log x+1)-\Bigl(\log\frac{x+1}{2}+1\Bigr)=\log\frac{2x}{x+1}>0\quad(x\ge2).
+\]
+所以 $A(x)>0$ 于 $[2,\infty)$，从而 $F'(x)>0$，于是 $F$ 从而 $\beta$ 严格递增。
+\end{proof}
+
+\begin{proof}[定理~\ref{thm:growth} 的证明]
+由推论~\ref{cor:primepower}，对每个 $i$ 有 $\log A_{p_i^{e_i}}(N)/\log N\to\beta(p_i)$。由引理~\ref{lem:betainc}，$\beta(p_i)\le\beta(P)$，等号只在 $p_i=P$ 时成立，故 $\max_i\beta(p_i)=\beta(P)$。
+
+由并集夹逼，
+\[
+ \max_i A_{p_i^{e_i}}(N)\le A_M(N)\le\sum_i A_{p_i^{e_i}}(N).
+\]
+取对数并除以 $\log N$，左端趋于 $\max_i\beta(p_i)=\beta(P)$。对右端，$\log\sum_iA_{p_i^{e_i}}(N)\le\log r+\log\max_iA_{p_i^{e_i}}(N)$，故也趋于 $\beta(P)$。于是
+\[
+ \lim_{N\to\infty}\frac{\log A_M(N)}{\log N}=\beta(P)=\log_P\frac{P(P+1)}{2}. \qedhere
+\]
+\end{proof}

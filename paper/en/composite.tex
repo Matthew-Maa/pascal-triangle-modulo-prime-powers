@@ -1,0 +1,157 @@
+\section{Composite moduli: finite pictures and their limits}\label{sec:composite}
+
+Let $M=\prod_{i=1}^r q_i$, where $q_i=p_i^{e_i}$ and $p_1<\cdots<p_r=P$ are distinct primes. We keep the finite pictures
+\[
+ F_M(N)=\{(a/N,b/N):(a,b)\in\Omega_M,\ a+b<N\}
+\]
+from Section~\ref{sec:shapes}. (This is the rescaled finite picture with the strict cutoff $a+b<N$.) The normalized compact sets are subsets of the fixed triangle $\Delta_1$.
+
+Since divisibility by $M$ is equivalent to divisibility by every $q_i$,
+\begin{equation}\label{eq:Omega-union}
+ \Omega_M=\bigcup_{i=1}^r\Omega_{q_i},\qquad F_M(N)=\bigcup_{i=1}^rF_{q_i}(N).
+\end{equation}
+The second identity holds for every $N$; passing to Hausdorff limits is therefore compatible with finite unions.
+
+\begin{proposition}[Convergence of finite pictures]\label{prop:limit}
+For a prime power $q=p^e$ and $N\ge1$ put $t_p(N)=Np^{-\lfloor\log_p N\rfloor}\in[1,p)$. Then
+\[
+ F_q(N)\subset\Phi_q(t_p(N)),\qquad \dH(F_q(N),\Phi_q(t_p(N)))\le2/N,
+\]
+and $t\mapsto\Phi_q(t)$ is continuous in the Hausdorff metric.
+
+Consequently, for every sequence $N_j\to\infty$ there is a subsequence and points $t_i\in[1,p_i)$ such that
+\begin{equation}\label{eq:composite-limit}
+ F_M(N_j)\longrightarrow\Psi(t_1,\ldots,t_r):=\bigcup_{i=1}^r\Phi_{q_i}(t_i),
+ \qquad
+ \dH(F_{q_i}(N_j),\Phi_{q_i}(t_i))\longrightarrow0 .
+\end{equation}
+Conversely, a limit of a subsequence is necessarily of this form.
+\end{proposition}
+\begin{proof}
+The estimate was proved in Section~\ref{sec:shapes} (Proposition~\ref{prop:finite}); continuity follows from Theorem~\ref{thm:lip} and $\Phi_q(pt)=\Phi_q(t)$. For the second assertion let $t_i(N)=t_{p_i}(N)\in[1,p_i)$. The product $\prod_i[1,p_i]$ is compact. After passing to a subsequence, $t_i(N_j)\to\tau_i\in[1,p_i]$ for every $i$. If some $\tau_i=p_i$, replace it by $1$ and use $\Phi_{q_i}(p_i)=\Phi_{q_i}(1)$. Then $t_i=\tau_i$ works. Indeed, the triangle inequality in the Hausdorff metric gives
+\[
+ \dH(F_M(N_j),\Psi(t_1,\ldots,t_r))
+ \le\max_i\dH(F_{q_i}(N_j),\Phi_{q_i}(t_i)),
+\]
+which tends to zero. The last assertion is the same compactness argument applied to any convergent subsequence.
+\end{proof}
+
+For $r=2$ every pair of phases is attained. Write $t\in[1,p_1)$ and $s\in[1,p_2)$. Since $\log p_1/\log p_2$ is irrational (otherwise $p_1^a=p_2^b$ for positive integers $a,b$), Kronecker's theorem produces real $u_j\to\infty$ with
+\[
+ u_j/\log p_1\equiv\log_{p_1}t\pmod1,\qquad
+ u_j/\log p_2\equiv\log_{p_2}s\pmod1
+\]
+asymptotically along a sequence. Taking $N_j=\lfloor e^{u_j}\rfloor$ and using
+$\log_{p_i}N_j=u_j/\log p_i+o(1)$ gives the required convergence.
+
+\subsection{Vertical fibres of a finite union}
+
+For a compact set $K\subset\R^2$, $X(K)$ denotes the set of abscissae of nondegenerate vertical segments contained in $K$. We need the following elementary fact.
+
+\begin{lemma}\label{lem:Xunion}
+If $A,B\subset\R^2$ are closed, then $X(A\cup B)=X(A)\cup X(B)$.
+\end{lemma}
+\begin{proof}
+One inclusion is trivial. Let $S=\{x\}\times[y_1,y_2]$ be a nondegenerate segment in $A\cup B$ and suppose $S\not\subset A$. Then $S\setminus A$ is a nonempty relatively open subset of the interval $S$. It contains an interval of positive length. Every point of that interval lies in $B$, so $B$ contains a nondegenerate vertical segment with abscissa $x$. Thus $x\in X(B)$.
+\end{proof}
+
+\begin{proposition}[Recovering the parameters]\label{prop:recover}
+Let $t_i\in[1,p_i)$ and put
+\[
+ S_i=t_i^{-1}\Z[1/p_i]\cap[0,1),\qquad
+ \Psi(t_1,\ldots,t_r)=\bigcup_{i=1}^r\Phi_{p_i^{e_i}}(t_i).
+\]
+Then $X(\Psi)=\bigcup_i S_i$, and the tuple $(t_1,\ldots,t_r)$ is uniquely determined by $\Psi$. The map from the compact torus $\prod_i\R/\log p_i\,\Z$ to the space of compact subsets with the Hausdorff metric is continuous and injective, hence a topological embedding.
+\end{proposition}
+\begin{proof}
+By Proposition~\ref{prop:fibre}, the fibre support of $\Phi_{p_i^{e_i}}(t_i)$ is $S_i$. Lemma~\ref{lem:Xunion}, inducted over a finite union, gives $X(\Psi)=\bigcup_i S_i$.
+
+Fix $i$ and $x\in(0,1)$. We claim that
+\begin{equation}\label{eq:saturation}
+ x\in S_i\quad\Longleftrightarrow\quad xp_i^{-n}\in X(\Psi)\ \text{for every }n\ge0.
+\end{equation}
+The forward implication holds because $S_i$ is closed under division by $p_i$ and all its points lie in $X(\Psi)$. For the converse assume $x\notin S_i$. Since $x\in X(\Psi)$ and $x>0$, we have $x\in S_j$ for some $j\ne i$. For a fixed $k\ne i$, consider the set of $n\ge0$ with $xp_i^{-n}\in S_k=t_k^{-1}\Z[1/p_k]$; equivalently,
+$z_k:=x t_k$ satisfies $z_kp_i^{-n}\in G_k:=\Z[1/p_k]$. If this happens for one $n$, then $z_k\in G_k$ (multiply by $p_i^n$). For $z_k\in G_k$ there are only finitely many such $n$, because $p_i$ is not invertible in $G_k$: every nonzero element of $G_k$ is a power of $p_k$ times an integer, and its $p_i$-adic valuation is a nonnegative integer that decreases by one on division by $p_i$. Nor can $xp_i^{-n}$ belong to $S_i$, since that would imply $x\in S_i$. There are only finitely many $k\ne i$, so for all sufficiently large $n$, $xp_i^{-n}\notin\bigcup_kS_k=X(\Psi)$. This proves \eqref{eq:saturation}.
+
+Hence $S_i$ is determined by $X(\Psi)$. In fact it is determined by $S_i\cap(0,1)$: for every integer $N$ large enough that $t_i^{-1}p_i^{-N}<1$, the number $t_i^{-1}p_i^{-N}$ belongs to this intersection; and an arbitrary element $t_i^{-1}ap_i^{-K}$ of $S_i$ is an integer multiple of $t_i^{-1}p_i^{-N}$ once $N\ge K$ (take $N$ large enough for the element at hand).
+
+If also $\Psi(t_1',\ldots,t_r')=\Psi(t_1,\ldots,t_r)$, then $S_i=S_i'$ for every $i$. Hence the additive groups generated by $S_i$ and by $S_i'$ coincide, that is, $t_i^{-1}G_i=t_i'^{-1}G_i$; the claim about the group is the only point used in the unit argument below. Thus $\lambda=t_i'/t_i$ satisfies $\lambda G_i=G_i$. The positive units of $\Z[1/p_i]$ are powers of $p_i$, so $\lambda=p_i^k$ with $k\in\Z$. Since $t_i,t_i'\in[1,p_i)$, the ratio lies in $(1/p_i,p_i)$, which forces $k=0$ and $t_i'=t_i$.
+
+Continuity follows from that of each factor. Indeed, the Hausdorff distance between two finite unions is at most the maximum of the distances between corresponding members:
+\[
+ \dH\Bigl(\bigcup_i A_i,\bigcup_i B_i\Bigr)\le\max_i\dH(A_i,B_i).
+\]
+A continuous injection from a compact space into a metric space is a homeomorphism onto its image. This proves the proposition and Theorem~\ref{thm:composite} below.
+\end{proof}
+
+\begin{theorem}[Composite moduli]\label{thm:composite}
+Let $p_1,\ldots,p_r$ be distinct primes, $e_1,\ldots,e_r\ge1$, and $M=\prod_i p_i^{e_i}$. Every Hausdorff limit of a subsequence of the rescaled pictures $F_M(N)$ has the form
+\[
+ \Psi(t_1,\ldots,t_r)=\bigcup_{i=1}^r\Phi_{p_i^{e_i}}(t_i),\qquad t_i\in[1,p_i).
+\]
+The map $(t_1,\ldots,t_r)\mapsto\Psi$ is injective, and the induced map on the compact torus $\prod_i\R/\log p_i\,\Z$ is a topological embedding. For $r=2$, every pair of phases occurs along a subsequence.
+\end{theorem}
+\begin{proof}
+This is Proposition~\ref{prop:recover}, together with the convergence statement of Proposition~\ref{prop:limit}.
+\end{proof}
+
+\subsection{Dimensions of the limit sets}
+
+The next result shows that the ambiguity of the limiting phase does not affect either dimension.
+
+\begin{proposition}[Dimensions of a limit]\label{prop:limitdim}
+For every $i$, every $e_i\ge1$, every $t_i\in[1,p_i)$, and every finite union
+$\Psi=\bigcup_{i=1}^r\Phi_{p_i^{e_i}}(t_i)$ as above,
+\[
+ \dimH\Psi=\dimB\Psi=\log_P\frac{P(P+1)}2,
+\]
+where $P=\max_i p_i$ and $\dimB$ denotes upper box-counting dimension.
+\end{proposition}
+\begin{proof}
+\emph{Lower bound for one prime power.} Let $T_p=p(p+1)/2$. Let $\mathcal D$ be the set of digit pairs $(a,b)\in\{0,\ldots,p-1\}^2$ with $a+b\le p-1$; it has $T_p$ elements. The digit box
+\[
+ K_p=\Bigl\{\Bigl(\sum_{j\ge1}a_jp^{-j},\sum_{j\ge1}b_jp^{-j}\Bigr):(a_j,b_j)\in\mathcal D\Bigr\}
+\]
+is compact and lies in $\Lambda_{p^e}\cap\Delta_1$: truncations have no carries and hence valuation $0<e$. It also lies in $\Delta_{t_i}$ for $t_i\ge1$. Therefore $t_i^{-1}K_p\subset\Phi_{p_i^{e_i}}(t_i)$.
+
+Give every word of length $n$ over $\mathcal D$ probability $T_p^{-n}$. A ball of radius $p^{-n}$ meets at most a fixed number (for instance $4^2$) of mesh squares of side $p^{-n}$, and passing between adjacent mesh sizes gives a Frostman bound for balls. The same five-times cover argument as in Section~\ref{sec:converse}, now with squares, gives $\dimH K_p\ge\log_pT_p$. The reverse inequality follows by covering with the $T_p^n$ closed squares of side $p^{-n}$ at each level. Hence $\dimH K_p=\log_pT_p$, and scaling preserves dimension. Thus
+\[
+ \dimH\Phi_{p_i^{e_i}}(t_i)\ge\log_{p_i}T_{p_i}=\beta(p_i).
+\]
+
+\emph{Upper bound for one prime power.} Let $q=p^e$ and $x,y\in\Lambda_q\cap\Delta_t$ with $1\le t<p$. By the digit lemma (Lemma~\ref{lem:digits}), with positions starting at $0$ for the units digit, the first $n$ fractional digit pairs of a point are among the pairs for which at most $e-1$ of the $n$ columns carry out a $1$; any column whose digit sum is at least $p$ carries irrespective of the incoming carry. Columns whose digit sum is at most $p-1$ number $T_p$ possibilities, and the others number $p^2-T_p$. The units digits contribute only a fixed factor. Hence the number of closed grid squares of side $p^{-n}$ needed to cover $\Lambda_q\cap\Delta_t$ is at most
+\[
+ C_{p,e}\sum_{j=0}^{\min(n,e-1)}\binom nj(p^2-T_p)^jT_p^{n-j}
+ \le C'_{p,e}\,n^{e-1}T_p^n .
+\]
+Their union covers the closure as well because the cover is by finitely many closed squares. Therefore
+\[
+ \overline{\dim}_B(\Lambda_q\cap\Delta_t)\le\log_pT_p,\qquad
+ \dimH(\Lambda_q\cap\Delta_t)\le\log_pT_p.
+\]
+Scaling by $t^{-1}$ gives the same upper bounds for $\Phi_q(t)$. Together with the lower bound this proves
+\[
+ \dimH\Phi_{p_i^{e_i}}(t_i)=\overline{\dim}_B\Phi_{p_i^{e_i}}(t_i)=\beta(p_i).
+\]
+
+\emph{Finite unions.} For Hausdorff dimension, a finite union has dimension equal to the maximum of the dimensions of its members. Since $\beta$ is strictly increasing (Lemma~\ref{lem:betainc}), the maximum over $i$ is $\beta(P)$. For box dimension, covering the union by covering each member gives
+\[
+ \overline{\dim}_B\Psi\le\max_i\overline{\dim}_B\Phi_{p_i^{e_i}}(t_i)=\beta(P).
+\]
+Conversely $\Psi$ contains $\Phi_{p_r^{e_r}}(t_r)$, and covering numbers are monotone under inclusion, so $\overline{\dim}_B\Psi\ge\beta(P)$. This proves the claim for upper box dimension and for Hausdorff dimension. Since $\dimH\le\underline{\dim}_B\le\overline{\dim}_B$ for every bounded set, the lower box dimension equals $\beta(P)$ as well.
+\end{proof}
+
+\begin{theorem}[Growth dimension and the value predicted by Reiter]\label{thm:growth-reiter}
+Let $P$ be the largest prime factor of $M$ and let $A_M(N)$ be as in Section~\ref{sec:setup}. Then
+\[
+ \lim_{N\to\infty}\frac{\log A_M(N)}{\log N}=\log_P\frac{P(P+1)}2=\beta(P).
+\]
+Moreover every limit set in Theorem~\ref{thm:composite} has Hausdorff and upper box-counting dimensions both equal to $\beta(P)$.
+\end{theorem}
+\begin{proof}
+The first assertion is Theorem~\ref{thm:growth}; the second is Proposition~\ref{prop:limitdim}.
+\end{proof}
+
+\begin{remark}[Relation to Reiter's conjecture]\label{rem:reiter}
+Reiter \cite[Section~5]{Reiter} constructed a limiting compact set for a prime modulus using triangular covers, computed its box-counting dimension, and conjectured that a composite modulus gives the dimension corresponding to its largest prime factor. That paper does not specify a single rescaling scheme for general composite moduli. Theorem~\ref{thm:growth-reiter} proves the predicted value for the sublattice count exponent and for the Hausdorff and upper box dimensions of every Hausdorff subsequential limit of the finite pictures $F_M(N)$.
+\end{remark}

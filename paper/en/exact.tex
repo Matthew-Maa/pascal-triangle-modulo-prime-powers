@@ -1,0 +1,55 @@
+\section{Exact counting for arbitrary cutoff}\label{sec:exact}
+
+For a prime modulus there is an exact formula for $A_p(N)$, valid for every $N$.
+
+Write $N=\sum_{i\ge0}N_ip^i$ in base $p$, and put $T=T_p=p(p+1)/2$. In the formulas below a sum is over all positions with $N_i>0$ (a zero term adds nothing).
+
+\begin{theorem}[Exact count for a prime modulus]\label{thm:count}
+Let $p$ be prime and $N\ge1$. Then
+\begin{equation}\label{eq:AN}
+ A_p(N)=\sum_i\frac{N_i(N_i+1)}2\,T^{\,i}\prod_{j>i}(N_j+1).
+\end{equation}
+Consequently, for every $N\ge1$,
+\begin{equation}\label{eq:ANbound}
+ \frac{N^{\log_pT}}{T}\ \le\ A_p(N)\ \le\ T\,N^{\log_pT}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+For a row $n=\sum_jn_jp^j$, Lucas's theorem says that the entries of row $n$ not divisible by $p$ are those with $k_j\le n_j$ at every digit. Their number is $\prod_j(n_j+1)$.
+
+Classify the rows $n<N$ by the most significant position $i$ at which $n$ differs from $N$: the digits in positions $j>i$ equal $N_j$, the digit at $i$ is some $c$ with $0\le c<N_i$, and the $i$ lower digits are arbitrary. The fixed higher digits contribute $\prod_{j>i}(N_j+1)$. As $c$ runs from $0$ to $N_i-1$, the digit at $i$ contributes $\sum_{c=0}^{N_i-1}(c+1)=N_i(N_i+1)/2$. In each of the $i$ lower positions,
+\[
+ \sum_{n_j=0}^{p-1}(n_j+1)=1+2+\cdots+p=T,
+\]
+so the free lower digits contribute $T^i$ altogether. Multiplying the three factors and summing over $i$ gives \eqref{eq:AN}.
+
+For \eqref{eq:ANbound}, let $m=\lfloor\log_pN\rfloor$, so $p^m\le N<p^{m+1}$. Since $A_p$ is nondecreasing and $A_p(p^k)=T^k$ (Theorem~\ref{prop:primecount}, or all $k$ digits equal to $p-1$ in the formula), we have $T^m\le A_p(N)\le T^{m+1}$. On the other hand, $\log_pN\in[m,m+1)$, so $T^m\ge N^{\log_pT}/T$ and $T^{m+1}\le T N^{\log_pT}$. This proves the bounds.
+\end{proof}
+
+\begin{remark}[Finite-cutoff fluctuations]\label{rem:osc}
+At $N=p^k$ the count equals exactly $T^k$. At $N=p^k+1$ the extra row $n=p^k$ has only its two endpoint entries nonzero modulo $p$, so $A_p(p^k+1)=T^k+2$ for every $p$. Thus $A_p(N)$ is not a pure power at adjacent cutoffs, and the two-sided bound \eqref{eq:ANbound} is what the growth theorem uses.
+\end{remark}
+
+\begin{remark}[Finite verification]\label{rem:verifycount}
+For $p=2$, $N=5=101_2$, the formula gives $2+9=11$, while the rows $0,1,2,3,4$ contribute $1+2+2+4+2=11$. For $p=2$ and $N=4=100_2$ it gives $9$, against $1+2+2+4=9$. An independent digit-dynamic-program check, counting pairs $(a,b)$ by carries directly without using \eqref{eq:AN}, verified \eqref{eq:AN} and \eqref{eq:ANbound} for $p\in\{2,3,5\}$ and $1\le N\le300$, and for $p\in\{7,11,13\}$ and $1\le N\le120$: $1260$ cases in all, with no discrepancy.
+\end{remark}
+
+
+\subsection{The power-row formula for every $e$}
+
+For every prime $p$, $e\ge1$ and $k\ge1$,
+\begin{equation}\label{eq:Sefull}
+ \frac{A_{p^e}(p^k)}{A_p(p^k)}
+ =1+\sum_{j=1}^{e-1}\sum_{r=1}^{j}
+ \binom{j-1}{r-1}\binom{k-j}{r}\Bigl(\frac UT\Bigr)^{2r},
+\end{equation}
+with the convention $\binom{m}{r}=0$ whenever $m<r$ (in particular for $m<0$). For $k\ge e-1$ the finite double sum is a polynomial in $k$ of degree $e-1$ with leading coefficient
+\[
+ \bigl((U/T)^2\bigr)^{e-1}/(e-1)!.
+\]
+For $e=2$ the displayed formula becomes
+\[
+ \frac{A_{p^2}(p^k)}{A_p(p^k)}=1+(k-1)\Bigl(\frac{p-1}{p+1}\Bigr)^2,
+ \qquad\text{in particular}\qquad
+ \frac{A_4(2^k)}{A_2(2^k)}=1+\frac{k-1}{9}.
+\]

@@ -1,0 +1,269 @@
+\section{有理切片}\label{sec:rat}
+
+本节及接下来两节中，$q=p^e$，并且我们始终把归一化写明白。对 $t>0$，令
+\[
+ S(t)=\{x\in[0,t]:(x,t-x)\in\Lambda_q\},
+\]
+\[
+ C_t^{(e)}=\{x/t:x\in S(t)\}=\{c\in[0,1]:(c,1-c)\in\Phi_q(t)\}.
+\]
+因此 $S(t)$ 是 $\Lambda_q$ 自身的切片，而 $C_t^{(e)}\subset[0,1]$ 是它按 $t$ 缩放后的结果。由 $p\Lambda_q=\Lambda_q$ 以及正数缩放，
+\begin{equation}\label{eq:slice-scale}
+ S(p^m t)=p^m S(t)\quad(m\in\Z),\qquad p^m C_{p^m t}^{(e)}=C_t^{(e)}.
+\end{equation}
+我们还将使用以下初等原则：$\R$ 中具有有限正 Hausdorff 测度的子集，其维数等于该测度的指数；可数并的维数等于各成员维数的上确界；双 Lipschitz 映射保持维数。为完整起见，下文用到的质量分布估计在定理~\ref{thm:dim} 的证明中被化归为这些原则。
+
+\subsection{无界数字串上的进位}
+
+对有限词 $w=w_0\cdots w_n$，当 $i>n$ 时令 $w_{k,i}=0$。$[0,p)$ 中的点在位置 $i\ge0$ 上有数字，位置 $i$ 的权重为 $p^{-i}$：位置 $0$ 是个位，位置 $i\ge1$ 是小数位。在乘积空间
+\[
+ \mathcal A=\{0,\ldots,p-1\}^{\N},\qquad
+ \operatorname{ev}(X)=\sum_{i\ge0}X_i p^{-i},
+\]
+上，令 $\mathcal K$ 为满足下式的三元组 $(X,Y,c)$ 的集合：
+\begin{equation}\label{eq:digitbox}
+\begin{gathered}
+ c_0=0,\qquad c_i\in\{0,1\},\qquad
+ Z_i:=X_i+Y_i+c_{i+1}-p c_i\in\{0,\ldots,p-1\}\quad(i\ge0),\\
+ \sum_{i\ge0}c_i\le e-1 .
+\end{gathered}
+\end{equation}
+每个坐标条件都是闭的，而最后一个条件只允许有限多个 $1$，所以 $\mathcal K$ 是紧的。把各等式乘以 $p^{-i}$ 后求和，由于 $c_0=0$ 且充分大的 $i$ 有 $c_i=0$，得到
+\begin{equation}\label{eq:telescope}
+ \operatorname{ev}(X)+\operatorname{ev}(Y)=\operatorname{ev}(Z)=t.
+\end{equation}
+
+\begin{lemma}[数字描述]\label{lem:digits}
+设 $0\le x,y<p$ 且 $x+y<p$。则 $(x,y)\in\Lambda_q$ 当且仅当存在 $(X,Y,c)\in\mathcal K$ 使 $(x,y)=(\operatorname{ev}X,\operatorname{ev}Y)$。
+\end{lemma}
+\begin{proof}
+对 $\Leftarrow$，取 $M$ 大于所有满足 $c_i=1$ 的指标，并在 $n>M$ 处截断 $X,Y$。令 $A_n=\sum_{i=0}^n X_i p^{n-i}$，类似地定义 $B_n$。等式~\eqref{eq:digitbox} 说明，普通整数加法 $A_n+B_n$ 中的进位为 $c_1,\ldots,c_n$，且由于 $c_0=0$，最高位之外没有进位。进位至多有 $e-1$ 个，所以 $(A_n,B_n)\in\Omega_{p^e}$。此外 $(A_n/p^n,B_n/p^n)\to(x,y)$，而每个这样的点都属于 $p^{-n}\Omega_{p^e}\subset\Lambda_q$。因此极限在 $\Lambda_q$ 中。
+
+对 $\Rightarrow$，取 $(a_j/p^{K_j},b_j/p^{K_j})\in p^{-K_j}\Omega_{p^e}$ 趋于 $(x,y)$。当 $j$ 充分大时，坐标和小于 $p$，所以 $a_j/p^{K_j}$ 的 $p$ 进制展开在负位置没有数字，可以补零成为 $\mathcal A$ 中的序列。令 $c_{j,i}$ 为它们的进位，$c_{j,0}=0$。其中 $1$ 的个数为 $v_p\binom{a_j+b_j}{a_j}<e$。由 $\mathcal A^2\times\{0,1\}^{\N}$ 的紧性，存在子列极限 $(X,Y,c)$，满足每个有限条件以及 $1$ 的个数的一致上界。求值映射连续，所以 $(x,y)=(\operatorname{ev}X,\operatorname{ev}Y)$。
+\end{proof}
+
+\subsection{有限展开不增加新的切片点}
+
+\begin{theorem}[任意 $e$ 下的有理切片]\label{thm:rat-e}
+设 $p$ 为素数，$e\ge1$，$t=u/p^k$，其中 $p\nmid u$，整数 $u\ge1$，$k\ge0$。则
+\[
+ S(t)=\bigcup_{\substack{0\le j\le u-1\\ v_p\binom{u-1}{j}<e}}
+ \left[\frac{j}{p^k},\frac{j+1}{p^k}\right],
+ \qquad
+ C_t^{(e)}=\bigcup_{\substack{0\le j\le u-1\\ v_p\binom{u-1}{j}<e}}
+ \left[\frac{j}{u},\frac{j+1}{u}\right].
+\]
+因此 $S(t)$ 是端点属于 $p^{-k}\Z$ 的有限个闭区间之并，而 $C_t^{(e)}$ 是端点属于 $u^{-1}\Z$ 的有限个闭区间之并。特别地，两者都非空且没有孤立点：$j=0$ 这一项始终存在。
+\end{theorem}
+\begin{proof}
+由~\eqref{eq:slice-scale}，把 $t$ 换成 $p^mt$ 会把 $S(t)$ 缩放 $p^m$。令 $r=\lfloor\log_p u\rfloor$，$t_0=u/p^r\in[1,p)$。则 $t=p^{r-k}t_0$，而指标集合 $\{j:0\le j\le u-1,\ v_p\binom{u-1}{j}<e\}$ 对 $t$ 与 $t_0$ 相同。因此只需在 $t_0$ 处证明所展示的公式，于是可以假设 $1\le t<p$。
+
+\emph{$t$ 的两种展开。} 写 $t=\sum_{i\ge0}Z_ip^{-i}$，其中 $0\le Z_i\le p-1$。有限展开 $Z^0$ 满足 $i>k$ 时 $Z^0_i=0$，且 $Z^0_k\ne0$（若 $k=0$，这就是个位数字）。恰有另一个展开
+\[
+ Z^1_i=Z^0_i\ (i<k),\qquad Z^1_k=Z^0_k-1,\qquad Z^1_i=p-1\ (i>k).
+\]
+两者都是合法的数字串。由引理~\ref{lem:digits}，每个 $x\in S(t)$ 都有一个表示；其和数字串 $Z$ 必是这两种展开之一。
+
+\emph{一段进位连串。} 设 $c_a=\cdots=c_b=1$ 是可容许进位序列中一段极大的连续 $1$，其中 $1\le a\le b$。则 $c_{a-1}=c_{b+1}=0$。在 $a-1$ 与 $b$ 处计算~\eqref{eq:digitbox} 得
+\begin{equation}\label{eq:run-end}
+ Z_{a-1}\ge1,\qquad Z_b\le p-2.
+\end{equation}
+特别地 $a\le b\le a+e-2$：这段连串的长度至多为总进位预算 $e-1$。
+
+\emph{有限数字串。} 先设 $Z=Z^0$。由于 $i>k$ 时 $Z^0_i=0$，\eqref{eq:run-end} 推出 $a-1\le k$，从而 $b\le a+e-2\le k+e-1$。因此所有进位都局限在不超过 $k+e-1$ 的位置，且 $i>k+e-1$ 时 $X_i=Y_i=0$：两条数字串都只有有限支撑。
+
+令 $j$ 为 $X$ 或 $Y$ 非零的最大指标；必要时交换两者，可设 $X_j\ge1$。定义
+\[
+ X'_j=X_j-1,\qquad X'_i=p-1\quad(i>j),\qquad X'_i=X_i\quad(i<j),
+\]
+并保持 $Y$ 不变。则 $\operatorname{ev}(X')=\operatorname{ev}(X)$。在位置 $i>j$ 有 $Y_i=0$，所以新的和数字为 $p-1$ 且没有进位；在 $j$ 处数字和减一。从右向左定义新的传出进位，并利用 $c\mapsto\lfloor(u+c)/p\rfloor$ 的单调性，可知所有新进位在同一位置都不大于旧进位。因此新的总数至多为 $e-1$，新的和数字串合法且取值为 $t$。它不最终为零（对所有 $i>j$ 都是 $p-1$），所以它是 $Z^1$。因此每个具有有限数字串的点，也有一个以 $Z^1$ 表示的可容许表示。
+
+\emph{非有限数字串。} 剩下的是写出 $Z=Z^1$ 的点。由~\eqref{eq:run-end}，一段终止于 $b$ 的进位连串满足 $Z_b\le p-2$；由于 $i>k$ 时 $Z_i=p-1$，必有 $b\le k$。因此对所有 $i>k$ 有 $c_i=0$，特别地 $c_{k+1}=0$。对 $i>k$，数字等式变成 $X_i+Y_i=p-1$；于是 $X$ 的尾部可以在 $\{0,\ldots,p-1\}$ 中自由取数字，而 $Y$ 的尾部由它决定。其取值填满整个区间 $[0,p^{-k}]$。
+
+\emph{头部。} 令
+\[
+ J_X=\sum_{i=0}^k X_i p^{k-i},\qquad J_Y=\sum_{i=0}^k Y_i p^{k-i}.
+\]
+把~\eqref{eq:digitbox} 乘以 $p^{k-i}$ 并对 $0\le i\le k$ 求和，由于 $c_0=c_{k+1}=0$，所有中间的进位都相消。$Z^1$ 的头部表示整数 $u-1$：事实上 $t=\sum_{i=0}^kZ^1_i p^{-i}+\sum_{i>k}(p-1)p^{-i}=(\sum_{i=0}^kZ^1_i p^{k-i}+1)p^{-k}$。因此
+\begin{equation}\label{eq:sum-head}
+ J_X+J_Y=u-1.
+\end{equation}
+令 $j=J_X$；则 $0\le j\le u-1$。数字 $X_0,\ldots,X_k$ 与 $Y_0,\ldots,Y_k$ 分别是 $j$ 与 $u-1-j$ 的 $p$ 进制数字，补足为 $k+1$ 位，而进位 $c_1,\ldots,c_k$ 正是整数加法 $j+(u-1-j)$ 中的进位。因此由 Kummer 定理，它们的个数为 $v_p\binom{u-1}{j}$。反过来，对任意满足此不等式的 $j$，$j$ 与 $u-1-j$ 的头部数字、由它们诱导的整数进位，以及 $X$ 的任意尾部数字（对 $i>k$ 令 $Y_i=p-1-X_i$）给出 $\mathcal K$ 中的一个点。它能取的值恰好组成 $[j/p^k,(j+1)/p^k]$。这就证明了 $S(t)$ 的公式；除以 $t$ 即得 $C_t^{(e)}$ 的公式。
+\end{proof}
+
+\begin{corollary}[$e=1$ 的情形与端点]\label{cor:rat-end}
+设 $1\le t<p$ 为满足 $t\in\Z[1/p]$ 的有理数，并写 $t=n/p^r$，其中 $p\nmid n$，$r\ge0$。则
+\[
+ C_t^{(e)}=\bigcup_{\substack{0\le j\le n-1\\ v_p\binom{n-1}{j}<e}}[j/n,(j+1)/n].
+\]
+每个端点都落在 $n^{-1}\Z$ 中。下面的对应表是精确的：
+\begin{enumerate}
+\item $C_t^{(e)}=[0,1]$ 当且仅当 $r<e$。
+\item 若 $e\le r$，则 $p^r/n$ 是 $C_t^{(e)}$ 的一个真正端点，其约分后的分母为 $n$，且 $C_t^{(e)}$ 所有端点约分后的分母的最小公倍数为 $n$。因此当 $C_t^{(e)}$ 不是整个区间时，它确定 $n$，继而确定 $r=\lfloor\log_p n\rfloor$，最后确定 $t$。
+\end{enumerate}
+当 $e=1$ 时，第一个公式就是 Lucas 的数位条件 $j_i\le(n-1)_i$（逐位）。若 $e\le r$，端点 $p^r/n$ 落在 $(0,1)$ 中，并且是被删去的区间 $[(p^r-1)/n,p^r/n]$ 与保留的区间 $[p^r/n,(p^r+1)/n]$ 的公共端点。
+\end{corollary}
+\begin{proof}
+所展示的公式就是定理~\ref{thm:rat-e} 中的公式，取 $u=n$、$k=r$ 重写而成。所有端点都是 $1/n$ 的倍数。
+
+若 $r<e$，则 $n<p^{r+1}$，所以 $n-1<p^{r+1}$。在把 $j$ 与 $n-1-j$ 相加时，没有从 $p^r$ 位向外的进位，因此至多有 $r$ 次进位，且 $v_p\binom{n-1}{j}\le r<e$。每个 $j$ 都被允许，故 $C_t^{(e)}=[0,1]$。
+
+现在设 $e\le r$。由于 $p\nmid n$ 且 $t\ge1$，有 $n>p^r$。对 $j=p^r$，Lucas 定理给出 $v_p\binom{n-1}{p^r}=0$：$n-1$ 在 $p^r$ 位的数字为正。对 $j=p^r-1$，利用恒等式
+\[
+ \binom{n-1}{p^r-1}=\frac{p^r}{n}\binom n{p^r}.
+\]
+Lucas 定理给出 $p\nmid\binom n{p^r}$，因为 $p\nmid n$，且 $t\ge1$ 保证 $n$ 的 $p^r$ 位数字为正。因此
+\[
+ v_p\binom{n-1}{p^r-1}=r-v_p(n)+0=r\ge e.
+\]
+于是 $j=p^r-1$ 的区间被删去，而 $j=p^r$ 的区间保留。这就证明了 $p^r/n<1$ 是真正的端点。它的分子与 $p$ 互素，且 $p\nmid n$，所以它约分后的分母为 $n$。其他每个端点约分后的分母都整除 $n$。因此最小公倍数为 $n$。最后一些论断由此推出：$p^r\le n<p^{r+1}$，且当 $r\ge1$ 时 $n>p^r$；注意 $e\le r$ 与 $e\ge1$ 迫使 $r\ge1$。
+\end{proof}
+
+\begin{remark}[例外相位]\label{rem:recovery}
+迹并不总是确定相位。若 $r<e$，则对每个满足 $1\le t<p$ 且 $p\nmid n$ 的 $t=n/p^r$，都有 $C_t^{(e)}=[0,1]$。对固定 $p,e$，这类相位的个数为
+\[
+ (p-1)+\sum_{r=1}^{e-1}p^{r-1}(p-1)^2=(p-1)p^{e-1}.
+\]
+它们都给出相同的迹 $[0,1]$。例如 $p=3,e=1$ 时，相位 $t=1$ 与 $t=2$ 都给出 $[0,1]$。$p=2,e=2$ 时，相位 $t=1$ 与 $t=3/2$ 都给出 $[0,1]$。在这个有限例外类之外，由最后一个推论，迹确实确定 $t$。
+\end{remark}
+
+\begin{corollary}[随 $e$ 严格增长]\label{cor:strict-slice}
+对每个素数 $p$、每个 $e\ge1$ 以及
+\[
+ t=1+p^{-e}=\frac{p^e+1}{p^e},
+\]
+有 $C_t^{(e)}\subsetneq C_t^{(e+1)}$ 与 $S^{(e)}(t)\subsetneq S^{(e+1)}(t)$。因此对每个 $e$，当允许的进位预算从 $e$ 增加到 $e+1$ 时，在一个明确给定的有理相位处，切片严格变大。
+\end{corollary}
+\begin{proof}
+这里 $r=e$，$n=p^e+1$，且 $v_p\binom{n-1}{1}=v_p(p^e)=e$。在预算 $e$ 下，区间 $[1/n,2/n]$ 不在其中；在预算 $e+1$ 下，其指标 $j=1$ 被允许。所有其他满足 $v_p<e$ 的项由于条件放宽而保留，所以并严格变大。乘以 $t$ 即得关于 $S$ 的断言。
+\end{proof}
+
+\section{逆命题与 Hausdorff 维数}\label{sec:converse}
+
+\begin{theorem}[逆命题]\label{thm:rat-conv}
+设 $p$ 为素数，$e\ge1$，$t>0$。则 $S(t)$ 是有限个正长度闭区间之并，当且仅当 $t\in\Z[1/p]$。若 $t\notin\Z[1/p]$，则 $S(t)$ 不可数、闭、无处稠密，且 Lebesgue 测度为零。
+\end{theorem}
+\begin{proof}
+蕴涵 $t\in\Z[1/p]\Rightarrow$ 有限并就是定理~\ref{thm:rat-e}，该定理还表明此时 $S(t)$ 是非空的有限个闭区间之并。现固定 $t\notin\Z[1/p]$；下面的论证将表明 $S(t)$ 不可数、无处稠密且测度为零，因而并非有限个区间之并。利用~\eqref{eq:slice-scale}，对适当的整数 $m$ 把 $t$ 换成 $p^{-m}t\in(0,1)$；这保持所述性质，并使 $S(t)$ 成为 $[0,1]$ 的子集。于是 $t$ 有唯一的 $p$ 进制展开 $t=\sum_{i\ge1}Z_ip^{-i}$，它既不最终为 $0$，也不最终为 $p-1$。因此有无穷多个 $Z_i$ 属于 $\{1,\ldots,p-1\}$，也有无穷多个属于 $\{0,\ldots,p-2\}$。
+
+\emph{测度为零。} 由引理~\ref{lem:digits}，$S(t)$ 的每一点都是某个 $(X,Y,c)\in\mathcal K$ 的投影。可能的进位序列 $c$ 只有可数多个（每个都只有有限多个 $1$）。固定 $c$。若 $c=0$，令 $M=0$；否则令 $M$ 为满足 $c_M=1$ 的最后一个指标。对 $i>M$ 有 $c_i=c_{i+1}=0$，所以 $X_i+Y_i=Z_i$，从而各 $X_i$ 可在 $0\le X_i\le Z_i$ 中独立选取。位置 $0,\ldots,M$ 上的头部数字只有有限多种选择。尾部落在
+\[
+ T_{c,Z}=\Bigl\{\sum_{i>M}X_i p^{-i}:0\le X_i\le Z_i\Bigr\}.
+\]
+在深度 $n>M$ 处，它被 $\prod_{i=M+1}^n(Z_i+1)$ 个长度为 $p^{-n}$ 的闭区间覆盖。总长度为
+\[
+ p^{-n}\prod_{i=M+1}^n(Z_i+1)
+ =p^{-M}\prod_{i=M+1}^n\frac{Z_i+1}{p}.
+\]
+每个因子至多为 $1$，且有无穷多个至多为 $(p-1)/p<1$；乘积趋于零。因此 $T_{c,Z}$、从而 $S(t)$ 中每个固定 $c$ 的部分，测度为零。可数个零测集的并仍为零测集，所以 $S(t)$ 是零测集。它是闭集，作为 $[0,t]$ 的闭子集，因而是紧的。紧的零测集内部为空，因此无处稠密。
+
+\emph{不可数性。} 取 $c=0$。在每个满足 $i\ge1$ 且 $Z_i\ge1$ 的位置，让 $X_i$ 在 $\{0,1\}$ 中独立取值；在其他位置令 $X_i=0$。令 $Y_i=Z_i-X_i$。则 $0\le Y_i\le p-1$，没有进位，且每种选择都给出 $S(t)$ 中一点。两条不同的数字串只有在一条最终为 $0$、另一条由把最后一个非零数字减一并在此后全取 $p-1$ 得到时，才表示同一个实数。涉及的两类实数都只有可数多个。因此其像不可数。这就证明了所有论断。
+\end{proof}
+
+\begin{theorem}[Hausdorff 维数]\label{thm:dim}
+设 $p$ 为素数，$e\ge1$，$t>0$。若 $t\in\Z[1/p]$，则 $\dimH S(t)=1$。若 $t\notin\Z[1/p]$，把 $t$ 的 $p$ 进制小数数字记作 $Z_1Z_2\ldots$，并令
+\[
+ d(t)=\liminf_{n\to\infty}\frac1n\sum_{i=1}^n\log_p(Z_i+1)\in[0,1].
+\]
+则 $\dimH S(t)=d(t)$。特别地，这个值与 $e$ 无关。
+\end{theorem}
+\begin{proof}
+$t\in\Z[1/p]$ 的情形由定理~\ref{thm:rat-e} 得出。对 $t\notin\Z[1/p]$，缩放到 $0<t<1$ 只会给小数数字串插入一个有限块，不改变 $d(t)$ 或维数。因此假设 $0<t<1$。
+
+称序列 $c=(c_0,c_1,\ldots)\in\{0,1\}^{\N}$ 为可容许的，若 $c_0=0$，对充分大的 $i$ 有 $c_i=0$，并且整数
+\[
+ S_i=Z_i+p c_i-c_{i+1},\qquad N_i=\min(S_i+1,\,2p-1-S_i)
+\]
+对每个 $i\ge0$ 都满足 $0\le S_i\le2p-2$。对这样的 $c$，数字等式说明 $S_i=X_i+Y_i$，而 $X$ 的允许数字为
+\[
+ I_i(c)=\{\max(0,S_i-p+1),\ldots,\min(p-1,S_i)\},
+\]
+且 $\#I_i(c)=N_i\in\{1,\ldots,p\}$。集合 $D_c$ 由满足 $X_i\in I_i(c)$ 且各 $X_i$ 独立选取的数 $\sum_{i\ge1}X_i p^{-i}$ 组成。由引理~\ref{lem:digits} 以及展开的唯一性，
+\begin{equation}\label{eq:sliceunion}
+ S(t)=\bigcup_{c\ \mathrm{admissible}}D_c ,
+\end{equation}
+这是可数个紧集 $D_c$ 的并。
+
+\emph{单个 $D_c$ 的维数。} 令
+\[
+ s(c)=\liminf_{n\to\infty}\frac1n\sum_{i=1}^n\log_p N_i .
+\]
+在第 $n$ 层，$D_c$ 被 $N_1\cdots N_n$ 个区间 $[w/p^n,(w+1)/p^n]$ 覆盖；这可由数字的独立性对 $n$ 归纳得到。取子列 $n_j$ 使平均趋于 $s(c)$。对每个 $\varepsilon>0$，该子列中各区间的总 $s(c)+\varepsilon$ 内容至多为
+\[
+ (p^{-n_j})^{s(c)+\varepsilon}\prod_{i=1}^{n_j}N_i
+ =p^{-n_j(s(c)+\varepsilon-a_{n_j})}\longrightarrow0 .
+\]
+因此 $\mathcal H^{s(c)+\varepsilon}(D_c)=0$，且 $\dimH D_c\le s(c)$。
+
+为证反向不等式，在每个第 $n$ 层数字柱上赋予概率 $\prod_{i=1}^nN_i^{-1}$，并把它平均分给各子柱。这在 $D_c$ 上定义了一个 Borel 概率测度 $\mu_c$。对充分大的 $n$，下极限性质给出 $\sum_{i=1}^n\log_pN_i\ge n(s(c)-\delta)$。若 $p^{-n-1}\le r<p^{-n}$，长度为 $r$ 的区间至多与两个第 $n$ 层数字柱相交，所以
+\[
+ \mu_c(I)\le\frac{2}{\prod_{i=1}^nN_i}
+ \le 2p^{-n(s(c)-\delta)}
+ \le C\,r^{s(c)-2\delta}
+\]
+其中 $\delta$ 取小于 $s(c)/3$；其他情形 $s(c)=0$ 或 $r$ 很小时，增大 $C$ 后即可直接得到。由质量分布原理（下文回顾的覆盖论证），对每个 $\delta>0$ 有 $\dimH D_c\ge s(c)-2\delta$。因此 $\dimH D_c=s(c)$。
+
+\emph{与 $c$ 无关。} 对 $i>M$，其中 $M$ 为满足 $c_i=1$ 的最后一个指标，有 $S_i=Z_i$ 与 $N_i=Z_i+1$。因此两个序列 $\log_pN_i$ 与 $\log_p(Z_i+1)$ 只在有限多个指标处不同。每项都在 $[0,1]$ 中，所以它们在初始段上的平均只相差 $O(1/n)$，从而下极限相等。因此对每个可容许的 $c$，$\dimH D_c=d(t)$。可数稳定性与~\eqref{eq:sliceunion} 给出
+\[
+ \dimH S(t)=\sup_c\dimH D_c=d(t).
+\]
+\end{proof}
+
+为完整起见，这里写出上面用到的初等覆盖步骤。若 $E\subset\R$ 上的概率测度 $\mu$ 对所有长度不超过一的区间 $I$ 满足 $\mu(I)\le C|I|^\theta$，其中 $0<\theta\le1$，取任意由长度不超过一的区间 $I_j$ 组成的覆盖。贪心地选取与尚未覆盖部分相交的区间，得到两两不交的区间 $I_{j_k}$，并对适当的 $k$ 有 $I_j\subset5I_{j_k}$。于是，由于区间 $5I_{j_k}$ 覆盖 $E$，有
+\[
+ 1=\mu(E)\le \sum_k\mu(5I_{j_k})\le C5^\theta\sum_k|I_{j_k}|^\theta\le C5^\theta\sum_j|I_j|^\theta .
+\]
+令覆盖的网格趋于零，即得 $\mathcal H^\theta(E)\ge(5^\theta C)^{-1}>0$，从而 $\dimH E\ge\theta$。当 $s(c)>0$ 时，我们取 $\theta=s(c)-2\delta$ 与测度 $\mu_c$，其中 $\delta<s(c)/4$；长度大于一的区间可以细分为有界多个长度不超过一的区间，而 $s(c)=0$ 的情形只要求平凡下界 $0$。
+
+\begin{corollary}\label{cor:dim}
+(i) 若 $t\notin\Z[1/p]$ 是有理数，则其数字最终周期，且一个周期中含有至多为 $p-2$ 的数字，并且 $d(t)<1$。因此对有理数 $t\in(0,\infty)$，$\dimH S(t)=1$ 当且仅当 $t\in\Z[1/p]$。
+
+(ii) $d(t)$ 可以在无理数 $t$ 处等于 $1$，而此时 $S(t)$ 仍然测度为零：当 $i$ 是 $2$ 的幂时取 $Z_i=p-2$，否则取 $Z_i=p-1$。
+
+(iii) $d(t)$ 可以等于 $0$：当 $i$ 是 $2$ 的幂时取 $Z_i=1$，否则取 $Z_i=0$。
+
+(iv) 对 Lebesgue 几乎处处的 $t$，$d(t)=\log_p(p!)/p$；当 $p=2$ 时为 $1/2$，当 $p=3$ 时为 $0.5436\ldots$。
+\end{corollary}
+\begin{proof}
+(i) 展开最终为 $p-1$ 的有理数属于 $\Z[1/p]$，所以循环周期中含有一个至多为 $p-2$ 的数字。一个周期上的平均严格小于 $1$，而初始平均的下极限就是这个周期平均。
+
+(ii) 在 $1,\ldots,n$ 中至多有 $\lfloor\log_2n\rfloor+1$ 个例外位置，每个位置从最大贡献 $1$ 中减去 $\log_p\bigl(p/(p-1)\bigr)$。因此平均为 $1-O(\log n/n)\to1$。该展开不最终为常数，所以 $t$ 是无理数，由定理~\ref{thm:rat-conv} 知测度为零。
+
+(iii) 等于 $\log_p2$ 的项有 $O(\log n)$ 个，所以平均为 $O(\log n/n)\to0$。同样，该值是无理数。
+
+(iv) 几乎每个展开的数字都独立且均匀分布。由强大数定律，平均收敛到 $\frac1p\sum_{z=0}^{p-1}\log_p(z+1)=\log_p(p!)/p$。
+\end{proof}
+
+\section{Cantor 例子与两种迹的概念}\label{sec:cantor}
+
+以下两种情形都是定理~\ref{thm:rat-conv} 的直接推论；我们明确把它们记下来，并给出关于测度与基数论断的简短直接理由。
+
+\begin{corollary}[两个 Cantor 迹]\label{prop:cantor}
+设 $p\in\{3,5\}$，$e=2$，$t=3/2$。则 $S(t)$ 与 $C_t^{(2)}$ 不可数、内部为空，且为 Lebesgue 零测集。特别地，两者都不是有限个区间之并。只要 $0<t\notin\Z[1/p]$，对每个素数 $p$ 与每个 $e\ge1$ 同样的结论都成立；上面的陈述只用到指定的这两种情形。
+\end{corollary}
+\begin{proof}
+由于对 $p\in\{3,5\}$ 有 $3/2\notin\Z[1/p]$，定理~\ref{thm:rat-conv} 适用。要在这两种情形下直接得到包含关系，使用有限展开 $3/2=1.1\cdots1_3=1.2\cdots2_5$，并取满足 $x\in[0,3/2]$、其 $p$ 进制数字落在 $\{0,\ldots,(p-1)/2\}$ 中的点 $x$。缩放至公分母 $p^m$ 后，每条这样的截断数字串都可以不进位地加到相应的、数字至多为另一半的数字串上；取极限即得 $S(3/2)$ 的一个子集。这个子集在无穷多个位置各有至少两个数字可选，因此不可数。一般定理已经给出零测性与空内部。
+\end{proof}
+
+\begin{proposition}[闭迹与离散迹]\label{prop:e2min}
+设 $t=n/p^r$，其中 $p\nmid n$，$1\le t<p$，并令 $z_r=n\bmod p\in\{1,\ldots,p-1\}$。令 $C_t^{(e)}=\{c\in[0,1]:(c,1-c)\in\Phi_{p^e}(t)\}$，并置
+\[
+ D_t^{(e)}=\{u\in\Z[1/p]\cap[0,t]:\ (u,t-u)\text{ 的有限展开相加时进位少于 }e\text{ 次}\}.
+\]
+则：
+\begin{enumerate}
+\item 对每个 $e\ge1$，$C_t^{(e)}$ 包含 $[0,z_r/n]$，因此没有最小正元素；
+\item 在按 $t$ 归一化之前的坐标 $u$ 中，$\min(D_t^{(e)}\setminus\{0\})=p^{-(r+e-1)}$。
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(i) 在推论~\ref{cor:rat-end} 的公式中，$j=0,\ldots,z_r-1$ 在 $e=1$ 时就已经被允许：它们的数字除最低位外都为零，而最低位不超过 $n-1$ 的最低数字 $z_r-1$（若 $z_r=1$，则只有 $j=0$）。因此 $[0,z_r/n]\subset C_t^{(e)}$。其长度 $z_r/n$ 为正。
+
+(ii) 设 $0<u\in D_t^{(e)}$，并令 $s$ 为使 $u$ 在位置 $s$（权重 $p^{-s}$）上的数字非零的最小指标。则 $u\ge p^{-s}$。若 $s\le r$，则 $u\ge p^{-r}\ge p^{-(r+e-1)}$，无需再证。若 $s>r$，从右向左考察有限加法 $u+(t-u)=t$。$u$ 在位置 $s$ 以下的数字全为零，$t$ 在 $r$ 以下的数字全为零，所以在 $s$ 处没有传入进位。在位置 $s$，$t$ 的数字为零而 $u$ 的数字为正；因此 $t-u$ 在该位的数字为 $p-u_s$，并产生一个向位置 $s-1$ 的进位。在位置 $s-1,\ldots,r+1$ 的每一位，$t$ 的数字均为零且有传入进位，所以进位持续下去。这是 $s-r$ 次互不相同的进位，而由于 $u\in D_t^{(e)}$，有 $s-r<e$。因此 $s\le r+e-1$，且 $u\ge p^{-s}\ge p^{-(r+e-1)}$。
+
+该界在 $u=p^{-(r+e-1)}$ 处达到。事实上，此时 $t-u$ 的有限数字与 $t$ 的数字相同，只是位置 $r$ 上的数字减一，而位置 $r+1,\ldots,r+e-1$ 上的数字为 $p-1$，此后为零。加上 $u$ 恰好在位置 $r+1,\ldots,r+e-1$ 产生 $e-1$ 次进位，此外没有别的进位。这就证明了最小值。
+\end{proof}
+
+\begin{remark}[在 $t=3/2$ 处的归一化]\label{rem:twotraces}
+例子 $p=2,e=2,t=3/2$ 中，$n=3$，$r=1$，$C_{3/2}^{(2)}=[0,1]$，而 $S(3/2)=[0,3/2]$。命题~\ref{prop:e2min} 中的最小值在坐标 $u$ 中为 $p^{-(r+e-1)}=1/4$；按 $t$ 归一化后为 $1/(p^{e-1}n)=1/6$。闭迹没有最小正元素，而离散迹 $D_t^{(e)}$ 具有上面指出的最小值。
+\end{remark}

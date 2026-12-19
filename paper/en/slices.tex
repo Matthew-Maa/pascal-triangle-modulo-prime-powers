@@ -1,0 +1,267 @@
+\section{Rational slices}\label{sec:rat}
+
+In this and the next two sections $q=p^e$, and we keep the normalization explicit. For $t>0$ put
+\[
+ S(t)=\{x\in[0,t]:(x,t-x)\in\Lambda_q\},\qquad
+ C_t^{(e)}=\{x/t:x\in S(t)\}=\{c\in[0,1]:(c,1-c)\in\Phi_q(t)\}.
+\]
+Thus $S(t)$ is the slice of $\Lambda_q$ itself, while $C_t^{(e)}\subset[0,1]$ is its rescaling by $t$. From $p\Lambda_q=\Lambda_q$ and positive scaling,
+\begin{equation}\label{eq:slice-scale}
+ S(p^m t)=p^m S(t)\quad(m\in\Z),\qquad p^m C_{p^m t}^{(e)}=C_t^{(e)}.
+\end{equation}
+We will also use the following elementary principles: a subset of $\R$ of finite positive Hausdorff measure has dimension equal to its exponent; a countable union has dimension equal to the supremum of its members; and bi-Lipschitz maps preserve dimension. For completeness, the mass-distribution estimate used below is reduced to these principles in the proof of Theorem~\ref{thm:dim}.
+
+\subsection{Carries on unbounded digit strings}
+
+For a finite word $w=w_0\cdots w_n$, write $w_{k,i}=0$ for $i>n$. A point of $[0,p)$ has digits in positions $i\ge0$, with weight $p^{-i}$: position $0$ is the units place and positions $i\ge1$ are fractional. On the product space
+\[
+ \mathcal A=\{0,\ldots,p-1\}^{\N},\qquad
+ \operatorname{ev}(X)=\sum_{i\ge0}X_i p^{-i},
+\]
+let $\mathcal K$ be the set of triples $(X,Y,c)$ satisfying
+\begin{equation}\label{eq:digitbox}
+ c_0=0,\qquad c_i\in\{0,1\},\qquad
+ Z_i:=X_i+Y_i+c_{i+1}-p c_i\in\{0,\ldots,p-1\}\quad(i\ge0),
+\qquad \sum_{i\ge0}c_i\le e-1 .
+\end{equation}
+Each coordinate condition is closed, and the last condition allows only finitely many ones, so $\mathcal K$ is compact. Summing the equations with weights $p^{-i}$ gives, since $c_0=0$ and $c_i=0$ for large $i$,
+\begin{equation}\label{eq:telescope}
+ \operatorname{ev}(X)+\operatorname{ev}(Y)=\operatorname{ev}(Z)=t.
+\end{equation}
+
+\begin{lemma}[Digit description]\label{lem:digits}
+Let $0\le x,y<p$ and $x+y<p$. Then $(x,y)\in\Lambda_q$ if and only if $(x,y)=(\operatorname{ev}X,\operatorname{ev}Y)$ for some $(X,Y,c)\in\mathcal K$.
+\end{lemma}
+\begin{proof}
+For $\Leftarrow$, let $M$ be larger than every index with $c_i=1$, and truncate $X,Y$ after $n>M$. Put
+$A_n=\sum_{i=0}^n X_i p^{n-i}$ and similarly $B_n$. The equations \eqref{eq:digitbox} say that the carries in the ordinary integer addition of $A_n$ and $B_n$ are $c_1,\ldots,c_n$, with no carry beyond the leading digit since $c_0=0$. There are at most $e-1$ of them, so $(A_n,B_n)\in\Omega_{p^e}$. Also $(A_n/p^n,B_n/p^n)\to(x,y)$ and each such point lies in $p^{-n}\Omega_{p^e}\subset\Lambda_q$. Hence the limit is in $\Lambda_q$.
+
+For $\Rightarrow$, take $(a_j/p^{K_j},b_j/p^{K_j})\in p^{-K_j}\Omega_{p^e}$ tending to $(x,y)$. For large $j$ the sum is below $p$, so the base-$p$ expansions of $a_j/p^{K_j}$ have no digits in negative positions and can be padded with zeros to sequences in $\mathcal A$. Let $c_{j,i}$ be their carries, with $c_{j,0}=0$. The number of ones is $v_p\binom{a_j+b_j}{a_j}<e$. Compactness of $\mathcal A^2\times\{0,1\}^{\N}$ gives a subsequential limit $(X,Y,c)$ satisfying each finite condition and the uniform bound on the number of ones. Evaluation is continuous, so $(x,y)=(\operatorname{ev}X,\operatorname{ev}Y)$.
+\end{proof}
+
+\subsection{The terminating expansion adds no new slice points}
+
+\begin{theorem}[Rational slice, every $e$]\label{thm:rat-e}
+Let $p$ be prime, $e\ge1$, and let $t=u/p^k$ with $p\nmid u$ and integers $u\ge1$, $k\ge0$. Then
+\[
+ S(t)=\bigcup_{\substack{0\le j\le u-1\\ v_p\binom{u-1}{j}<e}}
+ \left[\frac{j}{p^k},\frac{j+1}{p^k}\right],
+ \qquad
+ C_t^{(e)}=\bigcup_{\substack{0\le j\le u-1\\ v_p\binom{u-1}{j}<e}}
+ \left[\frac{j}{u},\frac{j+1}{u}\right].
+\]
+Thus $S(t)$ is a finite union of closed intervals with endpoints in $p^{-k}\Z$, and $C_t^{(e)}$ is a finite union of closed intervals with endpoints in $u^{-1}\Z$. In particular both are nonempty and have no isolated points: the term $j=0$ is always present.
+\end{theorem}
+\begin{proof}
+By \eqref{eq:slice-scale}, replacing $t$ by $p^m t$ scales $S(t)$ by $p^m$. Put $r=\lfloor\log_p u\rfloor$ and $t_0=u/p^r\in[1,p)$. Then $t=p^{r-k}t_0$, and the index set $\{j:0\le j\le u-1,\ v_p\binom{u-1}{j}<e\}$ is the same for $t$ and $t_0$. Hence it is enough to prove the displayed formula at $t_0$, and we may assume $1\le t<p$.
+
+\emph{The two expansions of $t$.} Write $t=\sum_{i\ge0}Z_i p^{-i}$, with $0\le Z_i\le p-1$. The terminating expansion $Z^0$ has $Z^0_i=0$ for $i>k$ and $Z^0_k\ne0$ (if $k=0$ this is the units digit). There is exactly one other expansion,
+\[
+ Z^1_i=Z^0_i\ (i<k),\qquad Z^1_k=Z^0_k-1,\qquad Z^1_i=p-1\ (i>k).
+\]
+Both are valid digit strings. Every $x\in S(t)$ has a representation from Lemma~\ref{lem:digits}; its sum digit string $Z$ is one of these two expansions.
+
+\emph{A carry run.} Let $c_a=\cdots=c_b=1$ be a maximal run of ones in an admissible carry sequence, with $1\le a\le b$. Then $c_{a-1}=c_{b+1}=0$. Evaluating \eqref{eq:digitbox} at $a-1$ and $b$ gives
+\begin{equation}\label{eq:run-end}
+ Z_{a-1}\ge1,\qquad Z_b\le p-2.
+\end{equation}
+In particular $a\le b\le a+e-2$: the run has length at most the total carry budget $e-1$.
+
+\emph{The terminating string.} Suppose first that $Z=Z^0$. Since $Z^0_i=0$ for $i>k$, \eqref{eq:run-end} implies $a-1\le k$, hence $b\le a+e-2\le k+e-1$. Thus all carries are confined to positions at most $k+e-1$, and $X_i=Y_i=0$ for $i>k+e-1$: both digit strings have finite support.
+
+Let $j$ be the largest index at which $X$ or $Y$ is nonzero; interchanging the two if needed, assume $X_j\ge1$. Define
+\[
+ X'_j=X_j-1,\qquad X'_i=p-1\quad(i>j),\qquad X'_i=X_i\quad(i<j),
+\]
+and leave $Y$ unchanged. Then $\operatorname{ev}(X')=\operatorname{ev}(X)$. At positions $i>j$ we have $Y_i=0$, so the new sum digit is $p-1$ with no carry; at $j$ the digit sum drops by one. Defining the new outgoing carries from the right and using monotonicity of $c\mapsto\lfloor(u+c)/p\rfloor$ shows that all new carries are no larger than the old ones at the same position. Hence the new total is at most $e-1$, and the new sum digit string is valid and has value $t$. It is not eventually zero (it is $p-1$ for all $i>j$), so it is $Z^1$. Thus every point with the terminating string also has an admissible representation with $Z^1$.
+
+\emph{The nonterminating string.} It remains to write a point with $Z=Z^1$. By \eqref{eq:run-end}, a carry run ending at $b$ has $Z_b\le p-2$; since $Z_i=p-1$ for $i>k$, necessarily $b\le k$. Hence $c_i=0$ for all $i>k$, in particular $c_{k+1}=0$. For $i>k$ the digit equation becomes $X_i+Y_i=p-1$; thus the tail of $X$ ranges freely over digits in $\{0,\ldots,p-1\}$, and the tail of $Y$ is determined. Its value fills the whole interval $[0,p^{-k}]$.
+
+For the head put
+\[
+ J_X=\sum_{i=0}^k X_i p^{k-i},\qquad J_Y=\sum_{i=0}^k Y_i p^{k-i}.
+\]
+Multiplying \eqref{eq:digitbox} by $p^{k-i}$ and summing over $0\le i\le k$ cancels all intermediate carries because $c_0=c_{k+1}=0$. The head of $Z^1$ represents the integer $u-1$: indeed $t=\sum_{i=0}^kZ^1_i p^{-i}+\sum_{i>k}(p-1)p^{-i}=(\sum_{i=0}^kZ^1_i p^{k-i}+1)p^{-k}$. Hence
+\begin{equation}\label{eq:sum-head}
+ J_X+J_Y=u-1.
+\end{equation}
+Put $j=J_X$; then $0\le j\le u-1$. The digits $X_0,\ldots,X_k$ and $Y_0,\ldots,Y_k$ are the base-$p$ digits of $j$ and $u-1-j$, padded to $k+1$ digits, and the carries $c_1,\ldots,c_k$ are exactly the carries in the integer addition $j+(u-1-j)$. Therefore their number is $v_p\binom{u-1}{j}$, by Kummer's theorem. Conversely, for any $j$ satisfying this inequality, the head digits of $j$ and $u-1-j$, the induced integer carries, and arbitrary tail digits of $X$ (with $Y_i=p-1-X_i$ for $i>k$) give a point of $\mathcal K$. Its possible values form exactly $[j/p^k,(j+1)/p^k]$. This proves the formula for $S(t)$; dividing by $t$ gives the formula for $C_t^{(e)}$.
+\end{proof}
+
+\begin{corollary}[The $e=1$ case and endpoints]\label{cor:rat-end}
+Let $1\le t<p$ be rational with $t\in\Z[1/p]$, and write $t=n/p^r$ with $p\nmid n$ and $r\ge0$. Then
+\[
+ C_t^{(e)}=\bigcup_{\substack{0\le j\le n-1\\ v_p\binom{n-1}{j}<e}}[j/n,(j+1)/n].
+\]
+Every endpoint lies in $n^{-1}\Z$. The following dictionary is exact:
+\begin{enumerate}
+\item $C_t^{(e)}=[0,1]$ if and only if $r<e$.
+\item If $e\le r$, then $p^r/n$ is a genuine endpoint of $C_t^{(e)}$, its reduced denominator is $n$, and the least common multiple of the reduced denominators of all endpoints of $C_t^{(e)}$ is $n$. Hence $C_t^{(e)}$, when it is not the whole interval, determines $n$, then $r=\lfloor\log_p n\rfloor$, and then $t$.
+\end{enumerate}
+For $e=1$ the first formula is the Lucas digit condition $j_i\le(n-1)_i$ digitwise. If $e\le r$ the endpoint $p^r/n$ lies in $(0,1)$ and is the common endpoint of an omitted interval $[(p^r-1)/n,p^r/n]$ and an included interval $[p^r/n,(p^r+1)/n]$.
+\end{corollary}
+\begin{proof}
+The displayed formula is the one in Theorem~\ref{thm:rat-e}, rewritten with $u=n$ and $k=r$. All endpoints are multiples of $1/n$.
+
+If $r<e$, then $n<p^{r+1}$, so $n-1<p^{r+1}$. In adding $j$ and $n-1-j$ there is no carry out of the $p^r$-place, hence at most $r$ carries and $v_p\binom{n-1}{j}\le r<e$. Every $j$ is admitted and $C_t^{(e)}=[0,1]$.
+
+Now suppose $e\le r$. Since $p\nmid n$ and $t\ge1$, we have $n>p^r$. For $j=p^r$, Lucas's theorem gives
+$v_p\binom{n-1}{p^r}=0$: the digit of $n-1$ in the $p^r$-place is positive. For $j=p^r-1$, use the identity
+\[
+ \binom{n-1}{p^r-1}=\frac{p^r}{n}\binom n{p^r}.
+\]
+Lucas's theorem gives $p\nmid\binom n{p^r}$ because $p\nmid n$ and $t\ge1$ ensures that the $p^r$-digit of $n$ is positive. Hence
+\[
+ v_p\binom{n-1}{p^r-1}=r-v_p(n)+0=r\ge e.
+\]
+Thus the interval with $j=p^r-1$ is omitted and the one with $j=p^r$ is present. This proves that $p^r/n<1$ is a genuine endpoint. Its numerator is coprime to $p$, and $p\nmid n$, so it is reduced with denominator $n$. Every other reduced endpoint denominator divides $n$. Therefore the least common multiple is $n$. The last assertions follow because $p^r\le n<p^{r+1}$ and $n>p^r$ when $r\ge1$; note that $e\le r$ with $e\ge1$ forces $r\ge1$.
+\end{proof}
+
+\begin{remark}[Exceptional phases]\label{rem:recovery}
+The trace does not always determine the phase. If $r<e$ then $C_t^{(e)}=[0,1]$ for every $t=n/p^r$ with $1\le t<p$ and $p\nmid n$. For fixed $p,e$, the number of such phases is
+\[
+ (p-1)+\sum_{r=1}^{e-1}p^{r-1}(p-1)^2=(p-1)p^{e-1}.
+\]
+They all give the identical trace $[0,1]$. For example, with $p=3$ and $e=1$ the phases $t=1$ and $t=2$ both give $[0,1]$. With $p=2$ and $e=2$, the phases $t=1$ and $t=3/2$ both give $[0,1]$. Outside this finite exceptional class the trace does determine $t$, by the last corollary.
+\end{remark}
+
+\begin{corollary}[Strict growth with $e$]\label{cor:strict-slice}
+For every prime $p$, every $e\ge1$, and
+\[
+ t=1+p^{-e}=\frac{p^e+1}{p^e},
+\]
+one has $C_t^{(e)}\subsetneq C_t^{(e+1)}$ and $S^{(e)}(t)\subsetneq S^{(e+1)}(t)$. Thus for every $e$ the slice at an explicitly specified rational phase strictly grows when the allowed carry budget increases from $e$ to $e+1$.
+\end{corollary}
+\begin{proof}
+Here $r=e$, $n=p^e+1$, and $v_p\binom{n-1}{1}=v_p(p^e)=e$. At budget $e$ the interval $[1/n,2/n]$ is absent; at budget $e+1$ its index $j=1$ is admitted. All other terms with vp<e persist because the condition is relaxed, so the union is strictly larger. Multiplying by $t$ gives the assertion for $S$.
+\end{proof}
+
+\section{The converse and Hausdorff dimension}\label{sec:converse}
+
+\begin{theorem}[Converse]\label{thm:rat-conv}
+Let $p$ be prime, $e\ge1$ and $t>0$. Then $S(t)$ is a finite union of closed intervals of positive length if and only if $t\in\Z[1/p]$. If $t\notin\Z[1/p]$, then $S(t)$ is uncountable, closed, nowhere dense and of Lebesgue measure zero.
+\end{theorem}
+\begin{proof}
+The implication $t\in\Z[1/p]\Rightarrow$ finite union is Theorem~\ref{thm:rat-e}, which also shows that then $S(t)$ is a nonempty finite union of closed intervals. Fix $t\notin\Z[1/p]$; the argument below shows that $S(t)$ is uncountable, nowhere dense and of measure zero, hence not a finite union of intervals. Use \eqref{eq:slice-scale} to replace $t$ by $p^{-m}t\in(0,1)$ for a suitable integer $m$; this preserves the stated properties and makes $S(t)$ a subset of $[0,1]$. Then $t$ has a unique base-$p$ expansion $t=\sum_{i\ge1}Z_i p^{-i}$, neither eventually $0$ nor eventually $p-1$. Thus infinitely many $Z_i$ belong to $\{1,\ldots,p-1\}$ and infinitely many belong to $\{0,\ldots,p-2\}$.
+
+\emph{Measure zero.} By Lemma~\ref{lem:digits}, every point of $S(t)$ is the projection of some $(X,Y,c)\in\mathcal K$. There are countably many possible carry sequences $c$ (each has finitely many ones). Fix $c$. If $c=0$, put $M=0$; otherwise let $M$ be the last index with $c_M=1$. For $i>M$ we have $c_i=c_{i+1}=0$, so $X_i+Y_i=Z_i$ and hence $0\le X_i\le Z_i$ independently. The head digits at positions $0,\ldots,M$ have only finitely many choices. The tail lies in
+\[
+ T_{c,Z}=\Bigl\{\sum_{i>M}X_i p^{-i}:0\le X_i\le Z_i\Bigr\}.
+\]
+At depth $n>M$ this is covered by $\prod_{i=M+1}^n(Z_i+1)$ closed intervals of length $p^{-n}$. Their total length is
+\[
+ p^{-n}\prod_{i=M+1}^n(Z_i+1)
+ =p^{-M}\prod_{i=M+1}^n\frac{Z_i+1}{p}.
+\]
+Every factor is at most $1$, and infinitely many are at most $(p-1)/p<1$; the product tends to zero. Hence $T_{c,Z}$, and therefore each fixed-$c$ part of $S(t)$, has measure zero. A countable union of null sets is null, so $S(t)$ is null. It is compact, as a closed subset of $[0,t]$. A compact null set has empty interior and is nowhere dense.
+
+\emph{Uncountability.} Take $c=0$. At every position $i\ge1$ with $Z_i\ge1$, let $X_i$ range independently over $\{0,1\}$; at all other positions put $X_i=0$. Put $Y_i=Z_i-X_i$. Then $0\le Y_i\le p-1$, there are no carries, and every such choice gives a point of $S(t)$. Two different digit strings give the same real number only when one is eventually $0$ and the other is obtained by decreasing the last nonzero digit and putting $p-1$ afterwards. There are only countably many real numbers of either type involved. Hence the image is uncountable. This proves all assertions.
+\end{proof}
+
+\begin{theorem}[Hausdorff dimension]\label{thm:dim}
+Let $p$ be prime, $e\ge1$ and $t>0$. If $t\in\Z[1/p]$, then $\dimH S(t)=1$. If $t\notin\Z[1/p]$, write $Z_1Z_2\ldots$ for the fractional base-$p$ digits of $t$ and put
+\[
+ d(t)=\liminf_{n\to\infty}\frac1n\sum_{i=1}^n\log_p(Z_i+1)\in[0,1].
+\]
+Then $\dimH S(t)=d(t)$. In particular this value does not depend on $e$.
+\end{theorem}
+\begin{proof}
+The case $t\in\Z[1/p]$ follows from Theorem~\ref{thm:rat-e}. For $t\notin\Z[1/p]$, scaling to $0<t<1$ changes the fractional digit string only by inserting a finite block, and does not change $d(t)$ or the dimension. Thus assume $0<t<1$.
+
+Call a sequence $c=(c_0,c_1,\ldots)\in\{0,1\}^{\N}$ admissible if $c_0=0$, $c_i=0$ for all sufficiently large $i$, and the integers
+\[
+ S_i=Z_i+p c_i-c_{i+1},\qquad N_i=\min(S_i+1,\,2p-1-S_i)
+\]
+satisfy $0\le S_i\le2p-2$ for every $i\ge0$. For such $c$ the digit equation says $S_i=X_i+Y_i$, and the allowed digits of $X$ are
+\[
+ I_i(c)=\{\max(0,S_i-p+1),\ldots,\min(p-1,S_i)\},
+\]
+with $\#I_i(c)=N_i\in\{1,\ldots,p\}$. The set $D_c$ consists of the numbers $\sum_{i\ge1}X_i p^{-i}$ with $X_i\in I_i(c)$ independently. By Lemma~\ref{lem:digits} and the uniqueness of the expansion,
+\begin{equation}\label{eq:sliceunion}
+ S(t)=\bigcup_{c\ \mathrm{admissible}}D_c ,
+\end{equation}
+a countable union with each $D_c$ compact.
+
+\emph{Dimension of one $D_c$.} Put
+\[
+ s(c)=\liminf_{n\to\infty}\frac1n\sum_{i=1}^n\log_p N_i .
+\]
+At level $n$, $D_c$ is covered by $N_1\cdots N_n$ intervals $[w/p^n,(w+1)/p^n]$; this follows by induction in $n$ from the independent digits. Take a subsequence $n_j$ for which the average tends to $s(c)$. For every $\varepsilon>0$ the intervals in that subsequence have total $s(c)+\varepsilon$ content at most
+\[
+ (p^{-n_j})^{s(c)+\varepsilon}\prod_{i=1}^{n_j}N_i
+ =p^{-n_j(s(c)+\varepsilon-a_{n_j})}\longrightarrow0 .
+\]
+Therefore $\mathcal H^{s(c)+\varepsilon}(D_c)=0$ and $\dimH D_c\le s(c)$.
+
+For the reverse inequality put probability $\prod_{i=1}^n N_i^{-1}$ on every level-$n$ digit cylinder and split it equally among its children. This defines a Borel probability measure $\mu_c$ on $D_c$. For $n$ large, the liminf property gives $\sum_{i=1}^n\log_p N_i\ge n(s(c)-\delta)$. If $p^{-n-1}\le r<p^{-n}$, an interval of length $r$ meets at most two level-$n$ cylinders, so
+\[
+ \mu_c(I)\le\frac{2}{\prod_{i=1}^nN_i}
+ \le 2p^{-n(s(c)-\delta)}
+ \le C\,r^{s(c)-2\delta}
+\]
+for $\delta$ chosen smaller than $s(c)/3$; the other cases $s(c)=0$ or small $r$ are immediate after increasing $C$. By the mass-distribution principle (the covering argument recalled below), $\dimH D_c\ge s(c)-2\delta$ for every $\delta>0$. Hence $\dimH D_c=s(c)$.
+
+\emph{Independence of $c$.} For $i>M$, where $M$ is the last index with $c_i=1$, we have $S_i=Z_i$ and $N_i=Z_i+1$. Thus the two sequences $\log_pN_i$ and $\log_p(Z_i+1)$ differ at only finitely many indices. Since each term is in $[0,1]$, their averages over initial segments differ by $O(1/n)$, so their liminfs are equal. Hence $\dimH D_c=d(t)$ for every admissible $c$. Countable stability and \eqref{eq:sliceunion} give
+\[
+ \dimH S(t)=\sup_c\dimH D_c=d(t).
+\]
+\end{proof}
+
+For completeness, here is the elementary covering step used above. If a probability measure $\mu$ on a subset $E\subset\R$ satisfies $\mu(I)\le C|I|^\theta$ for all intervals $I$ of length at most one, where $0<\theta\le1$, take any cover by intervals $I_j$ of length at most one. A greedy selection of intervals intersecting the still-uncovered part produces disjoint intervals $I_{j_k}$ with $I_j\subset5I_{j_k}$ for suitable $k$. Then, since the intervals $5I_{j_k}$ cover $E$,
+\[
+ 1=\mu(E)\le \sum_k\mu(5I_{j_k})\le C5^\theta\sum_k|I_{j_k}|^\theta\le C5^\theta\sum_j|I_j|^\theta .
+\]
+Letting the mesh of the covers tend to zero shows $\mathcal H^\theta(E)\ge(5^\theta C)^{-1}>0$, hence $\dimH E\ge\theta$. We apply this with $\theta=s(c)-2\delta$ and the measure $\mu_c$ when $s(c)>0$, taking $\delta<s(c)/4$; intervals of length above one can be subdivided into a bounded number of intervals of length at most one, and the case $s(c)=0$ only asks for the trivial lower bound $0$.
+
+\begin{corollary}\label{cor:dim}
+(i) If $t\notin\Z[1/p]$ is rational, then its digits are eventually periodic with a period containing a digit at most $p-2$, and $d(t)<1$. Thus for rational $t\in(0,\infty)$, $\dimH S(t)=1$ if and only if $t\in\Z[1/p]$.
+
+(ii) The value $d(t)$ can equal $1$ at an irrational $t$, and then $S(t)$ still has measure zero: take $Z_i=p-2$ when $i$ is a power of $2$, and $Z_i=p-1$ otherwise.
+
+(iii) The value $d(t)$ can equal $0$: take $Z_i=1$ when $i$ is a power of $2$, and $Z_i=0$ otherwise.
+
+(iv) For Lebesgue-almost every $t$, $d(t)=\log_p(p!)/p$; this is $1/2$ for $p=2$ and $0.5436\ldots$ for $p=3$.
+\end{corollary}
+\begin{proof}
+(i) A rational whose expansion is eventually $p-1$ belongs to $\Z[1/p]$, so the repeating period contains a digit at most $p-2$. The average over one period is strictly less than $1$, and the liminf of the initial averages is that period average.
+
+(ii) There are at most $\lfloor\log_2n\rfloor+1$ exceptional positions among $1,\ldots,n$, each costing $\log_p\bigl(p/(p-1)\bigr)$ from the maximal contribution $1$. Thus the average is $1-O(\log n/n)\to1$. The expansion is not eventually constant, so $t$ is irrational, and Theorem~\ref{thm:rat-conv} gives measure zero.
+
+(iii) There are $O(\log n)$ terms equal to $\log_p2$, so the average is $O(\log n/n)\to0$. Again the value is irrational.
+
+(iv) Almost every expansion consists of independent uniformly distributed digits. By the strong law of large numbers, the averages converge to $\frac1p\sum_{z=0}^{p-1}\log_p(z+1)=\log_p(p!)/p$.
+\end{proof}
+
+\section{Cantor examples and two notions of trace}\label{sec:cantor}
+
+The following two cases are immediate consequences of Theorem~\ref{thm:rat-conv}; we record them explicitly and give the short direct reason for the measure and cardinality statements.
+
+\begin{corollary}[Two Cantor traces]\label{prop:cantor}
+Let $p\in\{3,5\}$, $e=2$ and $t=3/2$. Then $S(t)$ and $C_t^{(2)}$ are uncountable, have empty interior, and are Lebesgue-null. In particular neither is a finite union of intervals. The same conclusions hold for every prime $p$ and every $e\ge1$ whenever $0<t\notin\Z[1/p]$; the statement above uses only the two specified cases.
+\end{corollary}
+\begin{proof}
+Since $3/2\notin\Z[1/p]$ for $p\in\{3,5\}$, Theorem~\ref{thm:rat-conv} applies. For a direct inclusion in these two cases, use the terminating expansions $3/2=1.1\cdots1_3=1.2\cdots2_5$ and take points $x\in[0,3/2]$ whose base-$p$ digits lie in $\{0,\ldots,(p-1)/2\}$. After scaling to the common denominator $p^m$, each such truncated string adds without a carry to the corresponding digit string with digits at most the other half; passing to the limit gives a subset of $S(3/2)$. This subset is a product of at least two digits at infinitely many places, hence is uncountable. The general theorem already supplies nullity and empty interior.
+\end{proof}
+
+\begin{proposition}[Closed and discrete traces]\label{prop:e2min}
+Let $t=n/p^r$ with $p\nmid n$, $1\le t<p$, and let $z_r=n\bmod p\in\{1,\ldots,p-1\}$. Let $C_t^{(e)}=\{c\in[0,1]:(c,1-c)\in\Phi_{p^e}(t)\}$, and put
+\[
+ D_t^{(e)}=\{u\in\Z[1/p]\cap[0,t]:\ (u,t-u)\text{ has fewer than }e\text{ carries for its terminating expansions}\}.
+\]
+Then:
+\begin{enumerate}
+\item for every $e\ge1$, $C_t^{(e)}$ contains $[0,z_r/n]$ and therefore has no smallest positive element;
+\item $\min(D_t^{(e)}\setminus\{0\})=p^{-(r+e-1)}$ in the coordinate $u$ before normalization by $t$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(i) In the formula of Corollary~\ref{cor:rat-end}, $j=0,\ldots,z_r-1$ are admitted already for $e=1$: their digits are zero except possibly in the lowest position, where they do not exceed the lowest digit $z_r-1$ of $n-1$ (if $z_r=1$ only $j=0$). Thus $[0,z_r/n]\subset C_t^{(e)}$. Its length $z_r/n$ is positive.
+
+(ii) Let $0<u\in D_t^{(e)}$ and let $s$ be the least index such that the digit of $u$ in position $s$ (weight $p^{-s}$) is nonzero. Then $u\ge p^{-s}$. If $s\le r$, then $u\ge p^{-r}\ge p^{-(r+e-1)}$ and there is nothing to prove. If $s>r$, consider the terminating addition $u+(t-u)=t$ from right to left. All digits of $u$ below position $s$ are zero, and all digits of $t$ below $r$ are zero, so there is no incoming carry at s. At position $s$ the digit of $t$ is zero while that of $u$ is positive; hence the digit of $t-u$ is $p-u_s$ and a carry to position $s-1$ is produced. At each of the positions $s-1,\ldots,r+1$ the digit of $t$ is zero and there is an incoming carry, so the carry persists. These are $s-r$ distinct carries, and $s-r<e$ because $u\in D_t^{(e)}$. Thus $s\le r+e-1$, and $u\ge p^{-s}\ge p^{-(r+e-1)}$.
+
+The bound is attained at $u=p^{-(r+e-1)}$. Indeed $t-u$ then has terminating digits equal to those of $t$ except that the digit at $r$ is reduced by one, with digit $p-1$ in positions $r+1,\ldots,r+e-1$ and zero afterwards. Adding $u$ produces exactly the $e-1$ carries in positions $r+1,\ldots,r+e-1$, and no others. This proves the minimum.
+\end{proof}
+
+\begin{remark}[Normalization at $t=3/2$]\label{rem:twotraces}
+The example $p=2$, $e=2$, $t=3/2$ has $n=3$, $r=1$, and $C_{3/2}^{(2)}=[0,1]$, while $S(3/2)=[0,3/2]$. The minimum in Proposition~\ref{prop:e2min} is $p^{-(r+e-1)}=1/4$ in the coordinate $u$; after normalizing by $t$ this is $1/(p^{e-1}n)=1/6$. The closed trace has no smallest positive element, whereas the discrete trace $D_t^{(e)}$ has the indicated minimum.
+\end{remark}

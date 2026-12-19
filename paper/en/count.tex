@@ -1,0 +1,258 @@
+\section{Counting entries by their carries}\label{sec:setup}
+
+The entry in row $n$ and column $a$ of Pascal's triangle is $\binom na$, with both indices starting at zero; put $b=n-a$. The first $N$ rows therefore correspond to the lattice points $a,b\ge0$ with $a+b<N$. We write $\N=\{0,1,2,\dots\}$ and take logarithms to the base $e$ unless a base is indicated.
+
+For an integer $q\ge2$ put
+\[
+ \Omega_q=\Bigl\{(a,b)\in\N^2:\ q\nmid\binom{a+b}{a}\Bigr\},\qquad
+ A_q(N)=\#\bigl\{(a,b)\in\Omega_q:\ a+b<N\bigr\}.
+\]
+
+\begin{theorem}[Reiter]\label{thm:growth}
+Let $M=p_1^{e_1}\cdots p_r^{e_r}$ with distinct primes $p_1,\dots,p_r$ and integers $e_i\ge1$, and let $P$ be the largest of the $p_i$. Then
+\[
+ \lim_{N\to\infty}\frac{\log A_M(N)}{\log N}=\log_P\frac{P(P+1)}2.
+\]
+\end{theorem}
+
+For a prime $p$ put
+\[
+ \beta(p)=\log_p\frac{p(p+1)}2=1+\log_p\frac{p+1}2 .
+\]
+
+\subsection*{Preliminaries}
+
+For a prime $p$ and a positive integer $m$, let $v_p(m)$ be the largest $h\in\N$ with $p^h\mid m$; put $v_p(1)=0$. Every $n\in\N$ has a unique expansion
+\[
+ n=\sum_{i\ge0}n_ip^i,\qquad n_i\in\{0,1,\dots,p-1\},
+\]
+with all but finitely many $n_i$ zero; write $s_p(n)=\sum_i n_i$. By Legendre's formula and Kummer's theorem \cite{Kummer},
+\[
+ v_p(n!)=\sum_{h\ge1}\Bigl\lfloor\frac{n}{p^h}\Bigr\rfloor=\frac{n-s_p(n)}{p-1},\qquad
+ v_p\binom{a+b}{a}=\frac{s_p(a)+s_p(b)-s_p(a+b)}{p-1},
+\]
+and the latter is the number of carries in the base-$p$ addition of $a$ and $b$.
+
+Explicitly, let $c_i$ be the carry out of position $i$, with $c_{-1}=0$, and let $n_i$ be the digit of $n=a+b$ at position $i$. Then
+\[
+ a_i+b_i+c_{i-1}=n_i+p\,c_i,\qquad c_i=\Bigl\lfloor\frac{a_i+b_i+c_{i-1}}{p}\Bigr\rfloor\in\{0,1\}.
+\]
+Hence $(a,b)\in\Omega_{p^e}$ precisely when the addition has at most $e-1$ carries.
+
+\section{Prime moduli}\label{sec:prime}
+
+Put
+\[
+ T=T_p=\frac{p(p+1)}2,\qquad U=U_p=\frac{p(p-1)}2 .
+\]
+
+\begin{lemma}\label{lem:nocarry}
+Let $p$ be prime. The number of pairs $(x,y)$ with $0\le x,y\le p-1$ and $x+y\le p-1$ is $T$.
+\end{lemma}
+
+\begin{proof}
+For a fixed sum $s\in\{0,\dots,p-1\}$ there are $s+1$ ordered pairs $(x,y)$ with $x+y=s$. Hence the total is
+\[
+ \sum_{s=0}^{p-1}(s+1)=1+2+\cdots+p=\frac{p(p+1)}2=T. \qedhere
+\]
+\end{proof}
+
+\begin{proposition}\label{prop:primecount}
+For every $k\in\N$, $A_p(p^k)=T^k$.
+\end{proposition}
+
+\begin{proof}
+The inequality $a+b<p^k$ forces $a,b<p^k$, so $a$ and $b$ have $k$ base-$p$ digits, allowing leading zeros. By Kummer's theorem we need every carry to vanish. Starting from incoming carry $0$, this is equivalent to $a_i+b_i\le p-1$ at each position; conversely these inequalities imply $c_i=0$ for all $i$. By Lemma~\ref{lem:nocarry} each of the $k$ positions offers $T$ choices, independently of the others. The digit strings determine the pair $(a,b)$ uniquely, and every pair arises in this way. For $k=0$ the empty digit string gives $(0,0)$.
+\end{proof}
+
+For $k\ge1$ this gives $\log A_p(p^k)/\log(p^k)=\beta(p)$. To admit carries, the two possible values of the incoming carry are kept as a state.
+
+
+\section{Prime powers}\label{sec:pp}
+
+Fix $e,k\ge1$. Let $a,b<p^k$, with base-$p$ digits $a_0,\dots,a_{k-1}$ and $b_0,\dots,b_{k-1}$.
+
+\subsection{Carry strings}
+
+Let $c_0,\dots,c_{k-1}\in\{0,1\}$ be the carries of the addition of $a$ and $b$, so $c_i$ is the carry out of position $i$, and $c_{-1}=0$. The digit of $a+b$ at position $k$ is $c_{k-1}$, so
+\[
+ a+b<p^k\quad\Longleftrightarrow\quad c_{k-1}=0.
+\]
+The number of carries is $j:=\sum_{i=0}^{k-1}c_i$. By Kummer's theorem,
+\[
+ p^e\nmid\binom{a+b}{a}\quad\Longleftrightarrow\quad j\le e-1.
+\]
+
+\subsection{The number of digit pairs for a given transition}
+
+\begin{lemma}\label{lem:transition}
+Let $x,y\in\{0,\dots,p-1\}$, let $c\in\{0,1\}$ be an incoming carry, and let $c'=\lfloor(x+y+c)/p\rfloor$ be the outgoing carry. The numbers of pairs $(x,y)$ giving each transition are:
+\begin{center}
+\begin{tabular}{c|c|c}
+$(c,c')$ & condition & number of pairs\\ \hline
+$(0,0)$ & $x+y\le p-1$ & $T=\dfrac{p(p+1)}{2}$\\[1mm]
+$(0,1)$ & $x+y\ge p$ & $U=\dfrac{p(p-1)}{2}$\\[1mm]
+$(1,0)$ & $x+y\le p-2$ & $U$\\[1mm]
+$(1,1)$ & $x+y\ge p-1$ & $T$
+\end{tabular}
+\end{center}
+\end{lemma}
+
+\begin{proof}
+The case $(0,0)$ is Lemma~\ref{lem:nocarry}. For $(1,0)$ the condition is $x+y\le p-2$, and the number is $\sum_{s=0}^{p-2}(s+1)=1+\cdots+(p-1)=U$. For $(0,1)$ we need $x+y\ge p$, which excludes the $T$ pairs of $(0,0)$ from all $p^2$ pairs: $p^2-T=U$. For $(1,1)$ we need $x+y\ge p-1$, which excludes the $U$ pairs of $(1,0)$: $p^2-U=T$.
+\end{proof}
+
+\subsection{The weight of a carry string}
+
+\begin{lemma}\label{lem:pattern}
+Let $c=(c_0,\dots,c_{k-1})\in\{0,1\}^k$ with $c_{k-1}=0$, and $c_{-1}=0$. Put
+\[
+ s(c)=\#\{i\in\{0,\dots,k-1\}:\ c_i\ne c_{i-1}\}.
+\]
+Then exactly $U^{s(c)}T^{k-s(c)}$ pairs $(a,b)$ with $0\le a,b<p^k$ produce the carry string $c$.
+\end{lemma}
+
+\begin{proof}
+Given $c$, the digit pair $(a_i,b_i)$ at position $i$ must satisfy $\lfloor(a_i+b_i+c_{i-1})/p\rfloor=c_i$. This is one of the four transitions of Lemma~\ref{lem:transition}: $T$ choices when $c_i=c_{i-1}$ and $U$ choices when $c_i\ne c_{i-1}$. The positions are independent, so the total is $U^{s(c)}T^{k-s(c)}$.
+\end{proof}
+
+\subsection{Counting the carry strings}
+
+\begin{lemma}\label{lem:strcount}
+The number of strings $c_0,\dots,c_{k-1}\in\{0,1\}$ with $c_{-1}=0$, $c_{k-1}=0$, exactly $j\ge1$ ones, and exactly $r$ runs of ones is
+\[
+ \binom{j-1}{r-1}\binom{k-j}{r}.
+\]
+\end{lemma}
+
+\begin{proof}
+Let $l_1,\dots,l_r\ge1$ be the lengths of the runs. Then $l_1+\cdots+l_r=j$; choosing the $r-1$ break points among the $j-1$ gaps between consecutive ones gives $\binom{j-1}{r-1}$ such tuples.
+
+The $j$ ones leave $k-j$ zeros. Let $z_0\ge0$ be the number of zeros before the first run, $z_i\ge1$ ($1\le i\le r-1$) the number between the $i$-th and the $(i+1)$-st run, and $z_r\ge1$ the number after the last run. The last inequality holds because the string ends with $c_{k-1}=0$. Thus $z_0+\cdots+z_r=k-j$. Putting $z_i'=z_i-1$ for $1\le i\le r$ gives $r+1$ nonnegative integers $z_0,z_1',\dots,z_r'$ with sum $k-j-r$. Their number is
+\[
+ \binom{(k-j-r)+(r+1)-1}{(r+1)-1}=\binom{k-j}{r}.
+\]
+Multiplying the two counts gives the assertion. In particular $k-j\ge r$.
+\end{proof}
+
+A string with $j$ ones in $r$ runs has $s(c)=2r$: each run starts with a change $0\to1$ and ends with a change $1\to0$, because $c_{-1}=0$ and $c_{k-1}=0$.
+
+\subsection{Exact count at powers of the base}
+
+\begin{proposition}\label{prop:mass}
+For every $k\ge1$,
+\begin{equation}\label{eq:Se}
+ A_{p^e}(p^k)=T^k+\sum_{j=1}^{e-1}\sum_{r=1}^{j}
+ \binom{j-1}{r-1}\binom{k-j}{r}U^{2r}T^{k-2r},
+\end{equation}
+where the term for $(j,r)$ is defined as $0$ when $k-j<r$.
+\end{proposition}
+
+\begin{proof}
+A carry string is $c_0\cdots c_{k-1}$ with $c_{-1}=0$, $c_{k-1}=0$ and at most $e-1$ ones. By Lemma~\ref{lem:pattern} its weight is $U^{s(c)}T^{k-s(c)}$, where $s(c)$ is the number of indices $i$ with $c_i\ne c_{i-1}$. Let $j$ be the number of ones and $r$ the number of runs.
+
+The all-zero string contributes $T^k$ to $A_{p^e}(p^k)$. Fix $j\ge1$; then $j\le e-1$, and $j\le k-1$ because $c_{k-1}=0$. Fix also $r\ge1$. By Lemma~\ref{lem:strcount} there are $\binom{j-1}{r-1}\binom{k-j}{r}$ strings with these $j,r$, and each has $s(c)=2r$. Hence the contribution of this class is
+\[
+ \binom{j-1}{r-1}\binom{k-j}{r}U^{2r}T^{k-2r}.
+\]
+Summing over $j$ and $r$, and adding $T^k$, gives \eqref{eq:Se}. \end{proof}
+
+\subsection{Polynomial bound}
+
+\begin{lemma}\label{lem:polybound}
+There is a constant $C_e$, depending only on $p$ and $e$, such that for all $k\ge1$
+\[
+ T^k\ \le\ A_{p^e}(p^k)\ \le\ C_e\,k^{e-1}T^k .
+\]
+\end{lemma}
+
+\begin{proof}
+The lower bound follows from $A_{p^e}(p^k)\ge A_p(p^k)=T^k$. For the upper bound every term in \eqref{eq:Se} is nonnegative, and
+\[
+ \binom{k-j}{r}\le k^r\le k^{e-1},\qquad
+ \binom{j-1}{r-1}\le2^{j-1}\le2^{e-1},\qquad
+ U^{2r}T^{k-2r}\le T^k .
+\]
+There are at most $1+\frac{e(e+1)}2$ terms, so
+\[
+ A_{p^e}(p^k)\le T^k\Bigl[1+\frac{e(e+1)}2\,2^{e-1}k^{e-1}\Bigr]\le C_e k^{e-1}T^k .
+\]
+\end{proof}
+
+\subsection{Passing to arbitrary row cutoffs}
+
+\begin{corollary}\label{cor:primepower}
+For a fixed prime $p$ and integer $e\ge1$,
+\[
+ \lim_{N\to\infty}\frac{\log A_{p^e}(N)}{\log N}=\beta(p).
+\]
+\end{corollary}
+
+\begin{proof}
+$A_{p^e}(N)$ is nondecreasing in $N$. Given $N\ge1$, choose $k$ so that $p^k\le N<p^{k+1}$ (so $k=\lfloor\log_pN\rfloor$). Then
+\[
+ A_{p^e}(p^k)\le A_{p^e}(N)\le A_{p^e}(p^{k+1}).
+\]
+By Lemma~\ref{lem:polybound},
+\[
+ T^k\le A_{p^e}(N)\le C_e(k+1)^{e-1}T^{k+1}.
+\]
+Taking logarithms and dividing by $\log N$, we use
+\[
+ \frac{k\log p}{\log N}\ge\frac{\log N-\log p}{\log N}\to1,\qquad
+ \frac{(k+1)\log p}{\log N}\le\frac{\log N+\log p}{\log N}\to1 ,
+\]
+which gives $\log T^k/\log N\to\log T/\log p=\beta(p)$ and $\log T^{k+1}/\log N\to\beta(p)$. Moreover $\log\bigl(C_e(k+1)^{e-1}\bigr)/\log N\to0$, since $k+1\le N$. The assertion follows by comparison.
+\end{proof}
+
+
+\section{General moduli}\label{sec:modulus}
+
+Let $M=p_1^{e_1}\cdots p_r^{e_r}$ with distinct primes $p_i$ and $e_i\ge1$.
+
+\begin{lemma}\label{lem:split}
+$M\mid\binom{a+b}{a}$ if and only if $p_i^{e_i}\mid\binom{a+b}{a}$ for every $i$.
+\end{lemma}
+
+\begin{proof}
+The implication $\Rightarrow$ is immediate. Conversely, the numbers $p_i^{e_i}$ are pairwise coprime; if each of them divides an integer, then so does their product $M$.
+\end{proof}
+
+Taking complements,
+\[
+ \Omega_M=\bigcup_{i=1}^{r}\Omega_{p_i^{e_i}},\qquad
+ \max_i A_{p_i^{e_i}}(N)\le A_M(N)\le\sum_{i=1}^{r}A_{p_i^{e_i}}(N).
+\]
+
+\begin{lemma}\label{lem:betainc}
+The function $\beta(x)=1+\log((x+1)/2)/\log x$ is strictly increasing on $x>1$.
+\end{lemma}
+
+\begin{proof}
+Consider $F(x)=\log\frac{x+1}{2}/\log x$. Its derivative is
+\[
+ F'(x)=\frac{\frac1{x+1}\log x-\frac1x\log\frac{x+1}{2}}{(\log x)^2}.
+\]
+After multiplication by $x(x+1)$ the numerator becomes
+\[
+ A(x)=x\log x-(x+1)\log\frac{x+1}{2}.
+\]
+Now $A(2)=2\log2-3\log\frac32=\log\frac{32}{27}>0$, and
+\[
+ A'(x)=(\log x+1)-\Bigl(\log\frac{x+1}{2}+1\Bigr)=\log\frac{2x}{x+1}>0\quad(x\ge2).
+\]
+Hence $A(x)>0$ on $[2,\infty)$, so $F'(x)>0$ there, and $F$, hence $\beta$, is strictly increasing.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:growth}]
+By Corollary~\ref{cor:primepower}, $\log A_{p_i^{e_i}}(N)/\log N\to\beta(p_i)$ for each $i$. By Lemma~\ref{lem:betainc}, $\beta(p_i)\le\beta(P)$ with equality only for $p_i=P$, so $\max_i\beta(p_i)=\beta(P)$.
+
+From the union bounds,
+\[
+ \max_i A_{p_i^{e_i}}(N)\le A_M(N)\le\sum_i A_{p_i^{e_i}}(N).
+\]
+Taking logarithms and dividing by $\log N$, the left side tends to $\max_i\beta(p_i)=\beta(P)$. For the right side, $\log\sum_iA_{p_i^{e_i}}(N)\le\log r+\log\max_iA_{p_i^{e_i}}(N)$, so it also tends to $\beta(P)$. Hence
+\[
+ \lim_{N\to\infty}\frac{\log A_M(N)}{\log N}=\beta(P)=\log_P\frac{P(P+1)}2 .
+\]
+\end{proof}

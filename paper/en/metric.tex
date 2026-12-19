@@ -1,0 +1,77 @@
+\section{Separation on the parameter circle}\label{sec:c}
+
+Fix a prime $p$, $e\ge1$ and $q=p^e$. All distances in this section are Euclidean Hausdorff distances. Write
+\[
+ g=p^{-e},\quad h=pg,\quad a_0=1-1/\sqrt2,\qquad
+ c_q=\inf_{\rho(t,s)>0}\frac{\dH(\Phi_q(t),\Phi_q(s))}{\rho(t,s)}.
+\]
+Two meshes are needed: $g$ in $\Delta_1$ and $h$ in $\Delta_p$.
+
+\begin{lemma}[Grid and covering radius]\label{lem:grid}
+In $\Delta_1$ all edges cut out by $u,v,u+v\in g\Z$ (one condition at a time) lie in $\Lambda_q$. For $m\in\Z$ and $0<s\le p^m$ a multiple of $p^mg$, every point of $\Delta_s$ is within $a_0p^mg$ of $\Lambda_q\cap\Delta_s$.
+\end{lemma}
+\begin{proof}
+Take nonnegative integers $A,B$ with $A+B<p^e$. Their addition has at most $e-1$ carries since there is no overflow. Starting at $(Ag,Bg)$, append fractional digits after place $e$ to the two coordinates. Taking one tail zero gives the left and bottom edges of the cell of side $g$; taking complementary tail digits gives the diagonal with sum $(A+B+1)g$. Indeed each tail can range from zero to $g$, including the all-$(p-1)$ endpoint. Truncation at depth $n>e$ gives no new carries: the complementary tails sum to $g-p^{-n}$, not $g$. Passing to the limit gives all three closed edges. These cells account for every edge. Scale by $p^m$ and use the mesh condition on $s$: the smaller triangle is tiled by right isosceles triangles of leg $p^mg$. Their inradius is $a_0p^mg$ by area divided by semiperimeter.
+\end{proof}
+
+\begin{theorem}[Upper estimates]\label{thm:cup}
+For every $p,e$ as above, $c_q\le2\sqrt2\,p^{1/2-e}$. When $h\Z\cap(1,p)$ is nonempty,
+\[
+ c_q\le a_0h\min_{t\in h\Z\cap(1,p)}\frac{1}{t\rho(1,t)}.
+\]
+For fixed $p$ this gives
+\[
+ \limsup_{e\to\infty}p^ec_{p^e}\le K_p=
+ \begin{cases}(2-\sqrt2)\sqrt p,&p\le7,\\
+ a_0\exp(1)\log p,&p\ge11.
+ \end{cases}
+\]
+\end{theorem}
+\begin{proof}
+The covering radii in $\Delta_1$ of $\Phi_q(1)$ and $\Phi_q(t)$ are at most $a_0g$ and $a_0h/t$, respectively: apply the lemma with $m=0$ to $s=1$, and with $m=1$ to $s=t$ (which is a multiple of $h$ by assumption). The larger of these bounds controls both directed distances. Divide by $\rho(1,t)$.
+
+If $e\ge2$, a nearest multiple $t$ of $h$ to $\sqrt p$ has $|t/\sqrt p-1|\le1/(4\sqrt2)$. Thus $p^{-3/10}<t/\sqrt p<p^{3/10}$ (compare at $p=2$), so $\rho(1,t)>1/5$ and $t>3\sqrt p/4$. Since $20a_0/3<2\sqrt2$, this proves the coarse bound. For $e=1$, $p\ge3$, round $\sqrt p$ upwards to an integer. For $p\ge5$, $\sqrt p+1\le p^{4/5}$ (divide by $\sqrt p$ and compare at 5); for $p=3$ use $2<3^{4/5}$. This again suffices. For $p=2,e=1$, use the circular Lipschitz estimate of Theorem~\ref{thm:lip}: $c_q\le\sqrt2\log2<2=2\sqrt2\,p^{1/2-e}$.
+
+Finally put $t=p^x$. Before rounding, the scaled objective is $a_0p^{1-x}/\min(x,1-x)$. It decreases up to $1/2$; on the second half minimise $p^y/y$ for $y=1-x\in(0,1/2]$. Its logarithmic derivative is $\log p-1/y$. Thus the two candidate choices are $\sqrt p$ and, when $p\ge11$, $p/\exp(1)$. Rounding each to a nearest multiple of $h$ perturbs the objective by a relative $O_p(h/\sqrt p)$ and $O_p(h/p)$, respectively, as $e\to\infty$, by local Lipschitz continuity. This proves the limsup, not equality.
+\end{proof}
+
+\begin{lemma}[A band of holes]\label{lem:band}
+For integers $M\ge1$, $a,b\ge0$ with $a+b=Mp^{e-1}-1$, the open triangle
+\[
+ u<(a+1)g,\qquad v<(b+1)g,\qquad u+v>M/p
+\]
+misses $\Lambda_q$.
+\end{lemma}
+\begin{proof}
+Let $(u,v)\in D_q$ and put $U=u/g$, $V=v/g$. The inequalities force $U>a$ and $V>b$: for example, $U\le a$ and $V<b+1$ would give $U+V<a+b+1=M/p/g$. Thus the fractional parts of $U$ and $V$ lie in $(0,1)$ and have sum greater than one. In the addition of the terminating base-$p$ digits of $u$ and $v$ this produces a carry into the units column (the column of weight $g$).
+
+If $e=1$, this single carry already gives the one required carry and the proof stops. Let $e\ge2$. Then $a+b+1=Mp^{e-1}$ has its lowest $e-1$ base-$p$ digits equal to zero. At column $0$ the incoming carry is one, so the digit sum plus the incoming carry is a positive multiple of $p$ not exceeding $2p-1$; it equals $p$. Thus the outgoing carry is again one and $a_0+b_0=p-1$. The same argument at columns $1,\ldots,e-2$ shows that the carry continues through all these positions. Hence there are the initial fractional-to-integer carry and $e-1$ further carries, at least $e$ in total. Since the triangle is open, exclusion of the scaled lattice excludes its closure.
+\end{proof}
+
+\begin{theorem}[Lower estimate]\label{thm:c}
+For every prime $p$ and $e\ge1$,
+\[
+ c_q\ge\frac{p^{-e-1}}{2(1+\sqrt2)}.
+\]
+\end{theorem}
+\begin{proof}
+By interchanging the phases and multiplying them independently by powers of $p$, write the pair as $t,\lambda t$ with $1\le t<p$, $\lambda=p^\rho$, $0<\rho\le1/2$. Work in units before division by $t$. We will put a point of $\lambda^{-1}\Lambda_q$ in a hole of $\Lambda_q$, with its sum at most $1/\lambda$.
+
+Take $k=\lceil\lambda/4\rceil$, $\phi=k/\lambda$ and $d=\rho/[2(1+\sqrt2)]$. Then $1/4\le\phi<1$. If $\lambda\ge4$ then $\phi\le1/2$; otherwise $\phi=1/\lambda$ and $1-\phi\ge1-2^{-\rho}\ge\rho/2$, by concavity on $[0,1]$. Thus $1-\phi\ge d$ and $\phi\ge(1+\sqrt2)d$. Put
+\[
+ z=(g\phi,\ 1/p-g\phi+\sqrt2\,gd).
+\]
+The distances to the right, upper and diagonal supporting lines of the preceding triangle with $M=1,a=0,b=p^{e-1}-1$ are respectively $g(1-\phi),g(\phi-\sqrt2d),gd$, all at least $gd$ on the inside. Also
+\[
+ z_1+z_2\le (1+\sqrt2d)/p\le1/\sqrt p\le1/\lambda.
+\]
+Since $\lambda z$ lies on the vertical grid line $u=kg$ in $\Delta_1$, it belongs to $\Lambda_q$. Hence $z/t\in\Phi_q(\lambda t)$ is at distance at least $gd/t$ from $\Phi_q(t)$. Divide by $\rho$ and use $t<p$.
+\end{proof}
+
+\begin{corollary}\label{cor:moderate}
+For fixed $p$ and sufficiently large $e$, the infimum is attained, and minimising pairs have circular distance bounded away from zero uniformly in those $e$.
+\end{corollary}
+\begin{proof}
+Suppose $e\to\infty$, $\rho\to0$ and the quotient divided by $g$ stays bounded. In the last proof take $b_0=1-1/\lambda$, $J=\lfloor p^{e-1}/2\rfloor$ and $k=\min(J,\lfloor1/(2b_0)\rfloor)$. Eventually $k\ge1$, and $k/\lambda=k-1+\phi$ with $\phi=1-kb_0\ge1/2$. Use the triangle with $M=1,a=k-1,b=p^{e-1}-k$ and take $d=kb_0/4$. The same point construction, now with first coordinate $gk/\lambda$ and second coordinate $1/p-gk/\lambda+\sqrt2gd$, works: $1-\phi\ge d$, $\phi\ge(1+\sqrt2)d$ and $1+\sqrt2d\le\sqrt p$. The scaled quotient is at least $kb_0/(4p\rho)\to\infty$ since $k\to\infty$ and $b_0/\rho\to\log p$. This contradicts boundedness. Thus for large $e$ all pairs with quotient at most twice the coarse upper bound stay uniformly off the diagonal. Continuity on the resulting compact set gives attainment.
+\end{proof}
+

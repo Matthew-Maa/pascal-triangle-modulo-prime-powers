@@ -1,0 +1,77 @@
+\section{参数圆周上的分离}\label{sec:c}
+
+固定素数 $p$、$e\ge1$ 与 $q=p^e$。本节中所有距离都是欧氏 Hausdorff 距离。记
+\[
+ g=p^{-e},\quad h=pg,\quad a_0=1-1/\sqrt2,\qquad
+ c_q=\inf_{\rho(t,s)>0}\frac{\dH(\Phi_q(t),\Phi_q(s))}{\rho(t,s)}.
+\]
+需要两种网格：$\Delta_1$ 中的 $g$ 与 $\Delta_p$ 中的 $h$。
+
+\begin{lemma}[网格与覆盖半径]\label{lem:grid}
+在 $\Delta_1$ 中，由 $u,v,u+v\in g\Z$（每次只取一个条件）所截出的所有边都落在 $\Lambda_q$ 中。对 $m\in\Z$ 以及满足 $0<s\le p^m$ 的 $p^mg$ 的倍数 $s$，$\Delta_s$ 中每一点到 $\Lambda_q\cap\Delta_s$ 的距离都不超过 $a_0p^mg$。
+\end{lemma}
+\begin{proof}
+取非负整数 $A,B$ 使 $A+B<p^e$。由于没有溢出，它们的相加至多有 $e-1$ 次进位。从 $(Ag,Bg)$ 出发，在两个坐标的第 $e$ 位之后附加小数位。一条尾数取零，得到边长为 $g$ 的网格单元的左边与底边；尾数取互补数字，得到坐标和为 $(A+B+1)g$ 的对角线。事实上每条尾数都可以从零取到 $g$，包括全为 $(p-1)$ 的端点。在深度 $n>e$ 处截断不会产生新的进位：两条互补尾数之和为 $g-p^{-n}$，而不是 $g$。取极限即得三条闭边。这些单元涵盖了所有的边。按 $p^m$ 缩放，并利用关于 $s$ 的网格条件：较小的三角形被直角边长为 $p^mg$ 的等腰直角三角形铺满。由面积除以半周长，它们的内切圆半径为 $a_0p^mg$。
+\end{proof}
+
+\begin{theorem}[上界估计]\label{thm:cup}
+对如上每个 $p,e$，有 $c_q\le2\sqrt2\,p^{1/2-e}$。当 $h\Z\cap(1,p)$ 非空时，
+\[
+ c_q\le a_0h\min_{t\in h\Z\cap(1,p)}\frac{1}{t\rho(1,t)}.
+\]
+固定 $p$ 时，这给出
+\[
+ \limsup_{e\to\infty}p^ec_{p^e}\le K_p=
+ \begin{cases}(2-\sqrt2)\sqrt p,&p\le7,\\
+ a_0\exp(1)\log p,&p\ge11.
+ \end{cases}
+\]
+\end{theorem}
+\begin{proof}
+$\Phi_q(1)$ 与 $\Phi_q(t)$ 在 $\Delta_1$ 中的覆盖半径分别至多为 $a_0g$ 与 $a_0h/t$：对 $s=1$ 取 $m=0$ 应用引理，对 $s=t$（由假设，$t$ 是 $h$ 的倍数）取 $m=1$ 应用引理。这两个界中较大者控制两个有向距离。除以 $\rho(1,t)$。
+
+若 $e\ge2$，取 $h$ 的最接近 $\sqrt p$ 的倍数 $t$，则 $|t/\sqrt p-1|\le1/(4\sqrt2)$。于是 $p^{-3/10}<t/\sqrt p<p^{3/10}$（在 $p=2$ 处比较即可），从而 $\rho(1,t)>1/5$ 且 $t>3\sqrt p/4$。由于 $20a_0/3<2\sqrt2$，这就证明了粗略的界。对 $e=1$，$p\ge3$，把 $\sqrt p$ 向上取整到整数。对 $p\ge5$，有 $\sqrt p+1\le p^{4/5}$（除以 $\sqrt p$ 后在 $5$ 处比较）；对 $p=3$ 用 $2<3^{4/5}$。这同样足够。对 $p=2,e=1$，使用定理~\ref{thm:lip} 的圆 Lipschitz 估计：$c_q\le\sqrt2\log2<2=2\sqrt2\,p^{1/2-e}$。
+
+最后令 $t=p^x$。取整之前，缩放后的目标函数为 $a_0p^{1-x}/\min(x,1-x)$。它在 $x\le1/2$ 上递减；在后半段，令 $y=1-x\in(0,1/2]$，只需极小化 $p^y/y$。其对数导数为 $\log p-1/y$。因此两个候选选择是 $\sqrt p$，以及当 $p\ge11$ 时的 $p/\exp(1)$。当 $e\to\infty$ 时，把两者分别取整到最接近的 $h$ 的倍数，由局部 Lipschitz 连续性，目标函数的相对扰动分别为 $O_p(h/\sqrt p)$ 与 $O_p(h/p)$。这证明了上极限，而不是等式。
+\end{proof}
+
+\begin{lemma}[一条空洞带]\label{lem:band}
+对整数 $M\ge1$ 与 $a,b\ge0$ 且 $a+b=Mp^{e-1}-1$，开三角形
+\[
+ u<(a+1)g,\qquad v<(b+1)g,\qquad u+v>M/p
+\]
+不与 $\Lambda_q$ 相交。
+\end{lemma}
+\begin{proof}
+令 $(u,v)\in D_q$，并记 $U=u/g$，$V=v/g$。这些不等式迫使 $U>a$ 且 $V>b$：例如，若 $U\le a$ 且 $V<b+1$，就会有 $U+V<a+b+1=M/p/g$。因此 $U$ 与 $V$ 的小数部分都落在 $(0,1)$ 中，且两者之和大于一。在把 $u$ 与 $v$ 的有限 $p$ 进制数字相加时，这就向个位（权重为 $g$ 的那一列）产生一个进位。
+
+若 $e=1$，这一次进位已经给出了所需的那一次进位，证明便结束。设 $e\ge2$。此时 $a+b+1=Mp^{e-1}$ 的最低 $e-1$ 个 $p$ 进制数字全为零。在第 $0$ 列，传入进位为一，所以数字和加上传入进位是一个不超过 $2p-1$ 的 $p$ 的正倍数；它等于 $p$。因此传出进位仍为一，且 $a_0+b_0=p-1$。对第 $1,\ldots,e-2$ 列作同样的论证，可知进位持续经过所有这些位置。于是共有最初那个从小数部分进到整数部分的进位，以及另外 $e-1$ 次进位，总共至少 $e$ 次。由于三角形是开的，排除缩放后的格点也就排除了它的闭包。
+\end{proof}
+
+\begin{theorem}[下界估计]\label{thm:c}
+对每个素数 $p$ 与 $e\ge1$，
+\[
+ c_q\ge\frac{p^{-e-1}}{2(1+\sqrt2)}.
+\]
+\end{theorem}
+\begin{proof}
+交换两个相位并分别乘以 $p$ 的幂，可把这一对写成 $t,\lambda t$，其中 $1\le t<p$，$\lambda=p^\rho$，$0<\rho\le1/2$。在除以 $t$ 之前，先在原单位下讨论。我们将把 $\lambda^{-1}\Lambda_q$ 的一个点放进 $\Lambda_q$ 的一个空洞中，并使它的坐标和至多为 $1/\lambda$。
+
+取 $k=\lceil\lambda/4\rceil$，$\phi=k/\lambda$，$d=\rho/[2(1+\sqrt2)]$。则 $1/4\le\phi<1$。若 $\lambda\ge4$，则 $\phi\le1/2$；否则 $\phi=1/\lambda$，由 $[0,1]$ 上的凹性，$1-\phi\ge1-2^{-\rho}\ge\rho/2$。因此 $1-\phi\ge d$ 且 $\phi\ge(1+\sqrt2)d$。令
+\[
+ z=(g\phi,\ 1/p-g\phi+\sqrt2\,gd).
+\]
+到上述三角形（取 $M=1$、$a=0$、$b=p^{e-1}-1$）的右边界、上边界与对角线这三条支撑直线的距离分别为 $g(1-\phi)$、$g(\phi-\sqrt2d)$、$gd$，在内部都至少为 $gd$。并且
+\[
+ z_1+z_2\le (1+\sqrt2d)/p\le1/\sqrt p\le1/\lambda.
+\]
+由于 $\lambda z$ 落在 $\Delta_1$ 中的竖直网格线 $u=kg$ 上，它属于 $\Lambda_q$。因此 $z/t\in\Phi_q(\lambda t)$ 到 $\Phi_q(t)$ 的距离至少为 $gd/t$。除以 $\rho$，并利用 $t<p$。
+\end{proof}
+
+\begin{corollary}\label{cor:moderate}
+对固定 $p$ 与充分大的 $e$，下确界可以取到，并且极小化对的圆距离关于这些 $e$ 一致地远离零。
+\end{corollary}
+\begin{proof}
+假设 $e\to\infty$，$\rho\to0$，且商除以 $g$ 后保持有界。在最后一个证明中取 $b_0=1-1/\lambda$，$J=\lfloor p^{e-1}/2\rfloor$，$k=\min(J,\lfloor1/(2b_0)\rfloor)$。最终 $k\ge1$，且 $k/\lambda=k-1+\phi$，其中 $\phi=1-kb_0\ge1/2$。使用 $M=1,a=k-1,b=p^{e-1}-k$ 的三角形，并取 $d=kb_0/4$。同样的点构造（现在第一个坐标为 $gk/\lambda$，第二个坐标为 $1/p-gk/\lambda+\sqrt2gd$）同样有效：$1-\phi\ge d$，$\phi\ge(1+\sqrt2)d$，且 $1+\sqrt2d\le\sqrt p$。缩放后的商至少为 $kb_0/(4p\rho)\to\infty$，因为 $k\to\infty$ 且 $b_0/\rho\to\log p$。这与有界性矛盾。因此对大的 $e$，所有商不超过粗略上界两倍的对都一致地远离对角线。在所得紧集上的连续性给出可达性。
+\end{proof}
+

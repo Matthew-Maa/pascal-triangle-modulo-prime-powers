@@ -1,0 +1,193 @@
+\section{From finite pictures to a periodic family}\label{sec:shapes}
+
+Write $q=p^e$. For $t>0$ and an integer $N\ge1$ put
+\[
+ \Delta_t=\{(u,v)\in[0,\infty)^2:u+v\le t\},\qquad
+ F_M(N)=\{(a/N,b/N):(a,b)\in\Omega_M,\ a+b<N\}.
+\]
+The strict cutoff counts rows $0$ through $N-1$. To model all possible
+scales for the prime power $q$, set
+\begin{equation}\label{eq:Lambda}
+ D_q=\bigcup_{j\ge0}p^{-j}\Omega_q,\qquad
+ \Lambda_q=\overline{D_q}.
+\end{equation}
+Appending a zero to both base-$p$ strings preserves the number of
+carries. Thus the sets in this union are nested, and retaining just the
+indices divisible by $e$ gives the same union. In particular,
+\begin{equation}\label{eq:inv}
+ p\Lambda_q=\Lambda_q.
+\end{equation}
+Both nonnegative coordinate axes lie in $\Lambda_q$ by density of the
+scaled axis points. The set is unbounded, but the following normalized
+sections are nonempty compact subsets of $\Delta_1$:
+\begin{equation}\label{eq:Phi}
+ \Phi_q(t)=t^{-1}(\Lambda_q\cap\Delta_t),\qquad \Phi_q(pt)=\Phi_q(t).
+\end{equation}
+We represent a phase either by $1\le t<p$ or by $\log_p t$ modulo $1$.
+The distance between phases is
+\[
+ \rho(t,s)=\min_{n\in\Z}|\log_p(t/s)-n|.
+\]
+For nonempty compact sets $B,C$ let $d_{H,r}(B,C)$ be the larger of
+$\max_{x\in B}\min_{y\in C}\|x-y\|_r$ and the same expression with
+$B,C$ interchanged. Write $\dH=d_{H,2}$.
+
+\begin{proposition}[Approximation for every cutoff]\label{prop:finite}
+Let $t_p(N)=Np^{-\lfloor\log_p N\rfloor}$. For $r=1,2,\infty$,
+\[
+ F_q(N)\subset\Phi_q(t_p(N)),\qquad
+ d_{H,r}(F_q(N),\Phi_q(t_p(N)))\le 2/N.
+\]
+\end{proposition}
+\begin{proof}
+By periodicity the comparison set is $\Phi_q(N)$, so inclusion is
+immediate. Given $z\in\Lambda_q\cap\Delta_N$, take $y_j\in D_q$ tending
+to $z$. The coordinatewise integer part $b_j=\lfloor y_j\rfloor$ belongs
+to $\Omega_q$: deleting the low digits of both integer summands discards
+their carries and starts the retained columns with zero incoming carry.
+Since each outgoing carry is nondecreasing in the incoming one, no new
+carry can result. The bounded integer vectors $b_j$ are constant, say $b$,
+along a subsequence. Then $0\le z_i-b_i\le1$ for each coordinate.
+If $b_1+b_2<N$, this gives the desired estimate in $\ell^1$. Otherwise
+$b_1+b_2=N$ and $z=b$. By Pascal's identity at least one predecessor,
+obtained by subtracting $1$ from a positive coordinate, is in $\Omega_q$:
+if every predecessor coefficient were divisible by $q$, so would be
+their sum (out-of-range terms are zero). This costs only one unit.
+Divide by $N$ and use $\|\cdot\|_r\le\|\cdot\|_1$.
+\end{proof}
+
+\begin{lemma}[Staircase]\label{lem:stair}
+For $z\in\Lambda_q$ and $0\le t\le z_1+z_2$ there is $w\in\Lambda_q$
+with $w\le z$ coordinatewise and $w_1+w_2=t$.
+\end{lemma}
+\begin{proof}
+Choose $z_j=p^{-m_j}(a_j,b_j)\to z$ from $D_q$, taking $m_j\to\infty$
+by appending zeros. Repeatedly take an admissible predecessor as in
+Proposition~\ref{prop:finite}, stopping at the integer level
+$\min(a_j+b_j,\lfloor p^{m_j}t\rfloor)$. After rescaling, the resulting
+points are bounded by $z_j$ and their coordinate sums tend to $t$.
+Any subsequential limit has the required properties.
+\end{proof}
+
+\section{Holes and sharp Lipschitz bounds}\label{sec:lip}
+
+\begin{lemma}[A hole and its vertical edge]\label{lem:hole}
+Let $A\ge1$ and $m$ be integers, $c=Ap^{-m}$ and $h=p^{1-e-m}$. Then
+\[
+ \Lambda_q\cap\{(u,v):u<c,\ v<h,\ u+v>c\}=\varnothing,
+ \qquad \{c\}\times[0,p^{-m}]\subset\Lambda_q.
+\]
+\end{lemma}
+\begin{proof}
+By \eqref{eq:inv} take $m=0$. A point $(a,b)/p^K$ of $D_q$ in the open
+region, with $K\ge e$ as we may assume, would satisfy
+\[
+ Ap^K-b<a<Ap^K,\qquad b<p^{K-e+1}.
+\]
+For every $j=K-e+1,\ldots,K$, the integer $Ap^K$ is a multiple of $p^j$,
+and $0<Ap^K-a<b<p^j$. Thus $(a\bmod p^j)+(b\bmod p^j)>p^j$.
+These are $e$ distinct carries across digit boundaries, a contradiction.
+Openness excludes the closure as well. For the edge, $Ap^K$ and any
+integer $0\le b<p^K$ occupy disjoint digit positions. Rescale and take
+the closure, including the upper endpoint.
+\end{proof}
+
+\begin{theorem}[Sharp Lipschitz constants]\label{thm:lip}
+Put $C_r=\|(1,-1)\|_r$, so $C_1=2$, $C_2=\sqrt2$ and $C_\infty=1$.
+For $0<t<s$ and $r=1,2,\infty$,
+\begin{equation}\label{eq:lipstrong}
+ d_{H,r}(\Phi_q(t),\Phi_q(s))\le C_r\frac{s-t}{s}.
+\end{equation}
+On $1\le t<s\le p$ the supremum of the distance divided by $s-t$ is
+$C_r$, and it is never attained. On the phase circle the corresponding
+supremum with denominator $\rho(t,s)>0$ is $C_r\log p$, also unattained.
+\end{theorem}
+\begin{proof}
+Write $d=(s-t)/s$. For $w\in\Lambda_q\cap\Delta_t$ match $w/t$ to
+$w/s$ at $\ell^1$ cost at most $d$. In the other direction let
+$x\in\Lambda_q\cap\Delta_s$. If $x\in\Delta_t$ use the same pair;
+otherwise choose $w\le x$ of sum $t$ by Lemma~\ref{lem:stair}. Then
+\[
+ \frac{x}{s}-\frac{w}{t}=\frac{x-w}{s}-\frac{(s-t)w}{st}.
+\]
+The two vectors on the right are nonnegative, each of $\ell^1$ norm at
+most $d$. Their difference has sup norm at most $d$, $\ell^1$ norm at
+most $2d$, and squared Euclidean norm at most $2d^2$ since their inner
+product is nonnegative. This proves \eqref{eq:lipstrong}. For $1\le t<s$ we have $d=(s-t)/s<s-t$ because $s>1$, so the inequality is strict when the right side is written with $s-t$. Choosing lifts of distinct phases with
+$s/t=p^{\rho(t,s)}$ gives $d=1-p^{-\rho(t,s)}<\rho(t,s)\log p$, again strictly for $\rho>0$. Thus the suprema are not attained.
+
+For sharpness set $h=p^{1-e}$, $0<\theta<h/4$, $s=1+\theta$,
+$t=1+3\theta/4$. By Lemma~\ref{lem:hole}, $x=(1,\theta)$ belongs to
+$\Lambda_q$. Compare $y=tx/s=(1-d,t-1+d)$ with
+$z\in\Lambda_q\cap\Delta_t$. At least one of the following holds:
+\begin{itemize}
+\item $z_1\ge1$. Then $z_2\le t-1$ and both absolute coordinate
+differences are at least $d$; $(1,t-1)$ realizes equality.
+\item $z_2\ge h$. Then $z_2-y_2\ge h-\theta>2d$.
+\item $z_1+z_2\le1$. Then $\|y-z\|_1\ge t-1>2d$, so
+$\|y-z\|_r\ge C_r\|y-z\|_1/2>C_rd$.
+\end{itemize}
+Thus the distance from $x/s$ to $\Phi_q(t)$ is $C_rd/t$.
+As $\theta\downarrow0$, $d/(t(s-t))=1/(st)\to1$ and
+$(s-t)/\rho(t,s)\to\log p$, giving both suprema.
+\end{proof}
+
+In particular, whenever the phases of $N_j\to\infty$ tend to the phase
+of $t$, Proposition~\ref{prop:finite} and Theorem~\ref{thm:lip} give
+$F_q(N_j)\to\Phi_q(t)$. Every phase occurs this way: take
+$N_j=\lfloor tp^j\rfloor$ for $1\le t<p$.
+
+\section{Vertical segments determine the phase}\label{sec:fibres}
+
+For compact $K\subset\R^2$ define
+\[
+ X(K)=\{x:\{x\}\times[a,b]\subset K\text{ for some }a<b\},\qquad
+ \Z[1/p]=\{A/p^m:A\in\Z,\ m\ge0\text{ integral}\}.
+\]
+This test detects a segment, not just two distinct points of a fibre.
+
+\begin{proposition}[Fibre support]\label{prop:fibre}
+For every $t>0$,
+\[
+ X(\Phi_q(t))=t^{-1}\Z[1/p]\cap[0,1).
+\]
+\end{proposition}
+\begin{proof}
+Work before normalization, at abscissa $u=tx$. The axis covers $u=0$;
+if $0<u=Ap^{-m}<t$, Lemma~\ref{lem:hole} supplies a segment from zero
+to $\min(p^{-m},t-u)$ in the clipped fibre. At $u=t$ only zero remains.
+
+Suppose $0<u<t$ is not in $\Z[1/p]$. In any proposed nondegenerate
+vertical interval choose a closed grid cell
+$[k p^{-L},(k+1)p^{-L}]$ in its interior, with $k,L\ge0$ integers.
+Choose $L<j_1<\cdots<j_e=J$ such that the digits $a_i$ of $u$ at
+places $p^{-j_i}$ are nonzero; there are infinitely many such places.
+Set
+\[
+ v=k p^{-L}+\sum_{i=1}^e(p-a_i)p^{-j_i}+p^{-J-1}.
+\]
+This is interior to the cell, and neither $u$ nor $v$ belongs to
+$p^{-J}\Z$. In a neighbourhood of $(u,v)$ the digits through place
+$p^{-J}$ of both coordinates are fixed, using terminating expansions
+at grid points. Any point of $D_q$ there, written with a common
+denominator $p^K$ for $K>J$, would force a carry in each chosen
+column regardless of the incoming carry. The neighbourhood therefore
+misses $D_q$, so $(u,v)\notin\Lambda_q$. This excludes the interval.
+\end{proof}
+
+\begin{theorem}[Injectivity]\label{thm:inj}
+The map from $\R/\Z$ taking $\log_p t\bmod 1$ to $\Phi_q(t)$ is a
+topological embedding. Its image is a Jordan curve in the space of
+nonempty compact subsets of $\Delta_1$ with the Hausdorff metric.
+\end{theorem}
+\begin{proof}
+The part of $G=t^{-1}\Z[1/p]$ in $(0,1)$ generates $G$ additively:
+divide any positive element by a sufficiently large power of $p$, then
+take integer multiples and negatives. Hence equal shapes give equal
+groups by Proposition~\ref{prop:fibre}. For two parameters $t,s$, this
+implies both $t/s$ and $s/t$ lie in $\Z[1/p]$. In lowest terms the
+numerator and denominator of $t/s$ are therefore powers of $p$, giving
+equal phases. Continuity follows from Theorem~\ref{thm:lip}; a continuous
+injection from a compact space into a metric space is a homeomorphism
+onto its image.
+\end{proof}

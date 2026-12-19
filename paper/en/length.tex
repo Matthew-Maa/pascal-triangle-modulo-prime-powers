@@ -1,0 +1,37 @@
+\section{Local motion and the length of the curve}\label{sec:length}
+
+For $t\ge1$ let $V(t)$ be the length of the curve $s\mapsto\Phi_{p^e}(s)$ on $[1,t]$ in the Hausdorff metric:
+\[
+ V(t)=\sup_{1=t_0<\cdots<t_N=t}\ \sum_{j=0}^{N-1}\dH(\Phi_{p^e}(t_j),\Phi_{p^e}(t_{j+1})) .
+\]
+\begin{theorem}\label{prop:length}
+For every prime $p$ and $e\ge1$ put $F(t)=\Phi_{p^e}(t)$, $t>0$. In Euclidean Hausdorff distance,
+\[
+ \log p\le D(t):=\liminf_{\lambda\to1}\frac{\dH(F(t),F(\lambda t))}{|\log_p\lambda|}\le\sqrt2\log p.
+\]
+For almost every $t$ the limit exists and equals $\sqrt2\log p$. The length of $F$ over $[1,p]$ is $\sqrt2\log p$.
+\end{theorem}
+\begin{proof}
+For $0<r<s$ Theorem~\ref{thm:lip} and scaling give
+\[
+ \dH(F(r),F(s))\le\sqrt2(s-r)/s\le\sqrt2\log(s/r).
+\]
+This proves both upper bounds, by summation for the length.
+
+Use the hole of Lemma~\ref{lem:hole} with right side $u=A$, top $v=H$, and lower boundary $u+v=A$, where $A=j p^{-m}>0$ and $H=p^{1-e-m}$. The segment $(A,v)$, $0\le v\le H$, belongs to $\Lambda_{p^e}$. First fix $A<t$ and $0<v<\min(H,t-A)$. For $r<s$ both tending to $t$, $(A,v)/s\in F(s)$. In units of $r$ this point is $(r/s)(A,v)$, inside the hole for close enough parameters. Its distances to the upper and diagonal lines stay positive in the limit, whereas the distance to the right side is $A(1-r/s)$. Thus
+\[
+ \dH(F(r),F(s))\ge A(s-r)/(rs).
+\]
+Take one parameter equal to $t$, pass to the liminf, and then take $A\uparrow t$ through grid values. This proves the lower bound on $D$.
+
+For the sharper bound suppose $A<t<A+H$. Now use $(A,s-A)/s\in F(s)$ for $r<s$ close to $t$. After multiplication by $r$ its sum is $r$, so the distances to the upper and diagonal lines again have positive limits. A competitor in $\Lambda_{p^e}\cap\Delta_r$ not beyond either of those lines must have first coordinate at least $A$ and second coordinate at most $r-A$. Both coordinates therefore differ from the test point by at least $A(1-r/s)$. It follows that
+\[
+ \dH(F(r),F(s))\ge\sqrt2 A(s-r)/(rs)
+\]
+for all sufficiently close $r,s$, with $A$ fixed.
+
+Almost every $t$ has arbitrarily large $m$ for which the next $e$ fractional digits after position $m$ are zero and the remaining tail is nonzero. Indeed, look at $n$ disjoint blocks of $e$ consecutive digits: the probability that none of them is the all-zero word is $(1-p^{-e})^n\to0$. Letting the starting position and $n$ vary gives arbitrarily large $m$ almost surely; excluding the countable set of terminating expansions makes the tail nonzero. For such $m$, $A=p^{-m}\lfloor p^mt\rfloor$ satisfies $0<t-A\le p^{-m-e}<H$. Letting these $A$ tend to $t$ after taking the local limit gives speed $\sqrt2/t$ in the original parameter.
+
+Recall that $V(t)$ is the supremum of partition sums on $[1,t]$. Appending an interval shows $V(s)-V(r)\ge\dH(F(r),F(s))$; inserting $r$ in partitions gives the upper bound $\sqrt2\log(s/r)$ on this difference. Thus $V$ is Lipschitz and $V'(t)=\sqrt2/t$ almost everywhere. Integration gives the claimed length.
+\end{proof}
+

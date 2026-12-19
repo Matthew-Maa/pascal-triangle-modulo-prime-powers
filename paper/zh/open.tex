@@ -1,0 +1,45 @@
+\section{公开问题}\label{sec:open}
+
+\begin{enumerate}[leftmargin=2.2em,itemsep=0.8em]
+\item \textbf{$c_q$ 的精确值。} 对固定的 $p$ 与 $e$，
+\[
+ c_{p^e}=\inf_{t\ne s}\frac{\dH(\Phi_{p^e}(t),\Phi_{p^e}(s))}{\rho(t,s)} .
+\]
+定理~\ref{thm:c} 给出
+\[
+ \frac{p^{-e-1}}{2(1+\sqrt2)}\le c_{p^e}\le 2\sqrt2\,p^{1/2-e}\quad(e\ge1),
+\]
+而定理~\ref{thm:cup} 对固定 $p$ 在 $e\to\infty$ 时把上界改进为
+\[
+ \limsup_{e\to\infty}p^ec_{p^e}\le K_p,
+ \qquad
+ K_p=
+ \begin{cases}
+ (2-\sqrt2)\sqrt p,&p\le7,\\
+ (1-1/\sqrt2)\exp(1)\log p,&p\ge11.
+ \end{cases}
+\]
+这里 $K_p$ 是覆盖半径上包络 $a_0p^{1-x}/\min(x,1-x)$ 的最小值，其中 $a_0=1-1/\sqrt2$。
+对每个固定 $p$ 与所有充分大的 $e$，下确界可以取到，且其极小化点与对角线保持一致的圆距离（推论~\ref{cor:moderate}）。
+
+在 $(p,e)=(2,2)$ 处的一次扫描（格点层到 $6$，$1024^2$ 栅格，倒角距离）找到 $c\,p^e\approx0.73<K_2=0.8284\ldots$ 的最小值，圆距离约 $0.45$--$0.5$，两个相位都远离 $1$。$\lim_{e\to\infty}p^ec_{p^e}$ 是否存在、等于多少，都是公开问题。
+
+\item \textbf{两个不进位集合的算术交。} 对素数 $p$，令 $\mathcal E_p$ 为所有这样的 $(u,v)\in[0,1]^2$ 的集合：存在 $p$ 进制展开 $u=\sum_{i\ge1}u_ip^{-i}$，$v=\sum_{i\ge1}v_ip^{-i}$，其中 $u_i,v_i\in\{0,\dots,p-1\}$，并且对每个 $i$ 都有 $u_i+v_i\le p-1$。其维数为 $\log_p\frac{p(p+1)}2$（定理~\ref{thm:multi} 的 $k=2$ 情形）；边界边 $u=1$ 或 $v=1$ 不改变维数。
+\[
+ \dimH(\mathcal E_2\cap\mathcal E_3)
+\]
+的值是公开问题。常被引用的启发式值为
+\[
+ \log_2 3+\log_3 6-2=1.215892\ldots,
+\]
+而平凡上界为 $\min(\log_23,\log_36)=\log_23=1.58496\ldots$。
+引言中引用的乘法独立基下的交结果，不能确定这个算术交。
+
+\item \textbf{合数模的二阶计数以及与 $6$ 互素的系数。} 定理~\ref{thm:growth} 中的主指数并不给出 $A_M(N)$ 的二阶渐近。对 $M=6$，令 $C_6(N)$ 为满足 $a+b<N$ 且 $\binom{a+b}{a}$ 与 $6$ 互素的数对 $(a,b)$ 的个数，则
+\[
+ A_6(N)=A_2(N)+A_3(N)-C_6(N).
+\]
+这里 $A_6$ 计数的是不被 $6$ 整除的元素，而 $C_6$ 计数的是与 $6$ 互素的元素。由于 $A_2(N)=o(A_3(N))$，$A_6$ 的主项就是 $A_3$ 的主项；差 $A_6-A_3$ 与 $C_6$ 的增长率是公开问题。Jelinek \cite{Jelinek} 给出了与 $6$ 互素的二项系数个数的一个非平凡上界。
+
+集合 $\mathcal E_2\cap\mathcal E_3$ 是 $C_6$ 的几何类比：被 $C_6(N)$ 计数的数对在 $2$ 进制与 $3$ 进制下都没有进位，而点 $(a/N,b/N)$ 不一定落在 $\mathcal E_2\cap\mathcal E_3$ 中，因为这两个条件是对同一对整数的不同缩放施加的。$C_6$ 的增长指数是否等于 $\dimH(\mathcal E_2\cap\mathcal E_3)$，是公开问题。
+\end{enumerate}
